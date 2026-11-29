@@ -2842,13 +2842,12 @@
             text('Sri Venkateswara College, University of Delhi', padX, 238, pf(500, 22), 'rgba(226,232,240,.88)');
 
             const dated = exams.filter(e => e.date);
-            const nextExam = dated.find(e => getCountdown(e.date).state !== 'past');
             const chips = [`${exams.length} exam${exams.length === 1 ? '' : 's'}`];
             if (dated.length) {
                 const a = formatDateParts(dated[0].date).dayMonth, b = formatDateParts(dated[dated.length - 1].date).dayMonth;
                 chips.push(a === b ? a : `${a} to ${b}`);
-            }
-            if (nextExam) chips.push(`Next exam: ${getCountdown(nextExam.date).text.toLowerCase()}`);
+            } 
+            
             let cx = padX;
             chips.forEach(c => { cx += pill(cx, 290, c, pf(700, 17), 'rgba(255,255,255,.10)', '#FFFFFF', { px: 18, h: 40, stroke: 'rgba(255,255,255,.2)' }) + 12; });
             const bar = ctx.createLinearGradient(0, 0, W, 0);
@@ -2922,7 +2921,7 @@
 
             logoMark(padX, fy + 44, 48);
             wordmark(padX + 48 + 14, fy + 44 + 34, 30);
-            text('Your Sri Venkateswara College', padX, fy + 126, pf(600, 19), '#CBD5E1');
+            text('Your Delhi University', padX, fy + 126, pf(600, 19), '#CBD5E1');
             text('datesheet, sorted.', padX, fy + 154, pf(600, 19), '#CBD5E1');
 
             const bx = W - padX - 440, by = fy + 36, bh = 116;
