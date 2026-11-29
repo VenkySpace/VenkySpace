@@ -853,7 +853,7 @@
                 </p>
                 <span class="sync-pill">
                     <span class="sync-dot" aria-hidden="true"></span>
-                    Last Synced with DU Exam Portal: Nov 28, 2026
+                    Last Synced with DU Exam Portal: Nov 30, 2026
                 </span>
             </div>
 
@@ -1505,7 +1505,8 @@
                     { subject: "Plant Cell and Developmental Biology",        date: "2026-12-10", shift: "M", upc: "2162522301", revised: false },
                     { subject: "Biochemistry: Basic concepts of Metabolism",  date: "2026-12-15", shift: "M", upc: "2232522301", revised: false },
                     { subject: "Wildlife Conservation and Management",        date: "2026-12-18",           shift: "M", upc: "2233012004",           revised: false, cat: "DSE" },
-                    { subject: "Evolutionary Biology of Plants",              date: "2026-12-18",           shift: "M", upc: " 2163012001",           revised: false, cat: "DSE" },
+                    { subject: "Evolutionary Biology of Plants",              date: "2026-12-18",           shift: "M", upc: " 2163012001",          revised: false, cat: "DSE" },
+                    { subject: "Chemistry of Major and Minor Biogenic Elements", date: "2026-12-18",          shift: "M",  upc: "2173522001",                     revised: false, cat: "DSE"},
                     // { subject: "Chemistry (SLS DSE III)",                     date: "",           shift: "M", upc: "",           revised: false, cat: "DSE" }
                 ],
                 "Semester V": [
@@ -1842,6 +1843,7 @@
                 { subject: "Vedic Mathematics - I",                        date: "2026-12-21", shift: "E", upc: "6967000020",              sems: ["Semester III"], revised: false },
                 { subject: "Yoga Philosophy and Practice",                 date: "2026-12-21", shift: "M", upc: "6967000021 / 6967001021", sems: ["Semester I"],   revised: false },
                 { subject: "Yoga Philosophy and Practice",                 date: "2026-12-21", shift: "E", upc: "6967000021",              sems: ["Semester III"], revised: false },
+                { subject: "Swachh Bharat",                                date: "2026-12-21", shift: "M",  upc: "6967000018",             sems: ["Semester I"],   revised: false},
                 { subject: "Swachh Bharat",                                date: "2026-12-21", shift: "E", upc: "6967000018",              sems: ["Semester III"], revised: false },
 
                 /* Newly added VAC papers from College Timetables */
@@ -1851,9 +1853,7 @@
             ],
             "AEC": [
                 { subject: "Environmental Science: Theory into Practice - I",     date: "2026-12-26", shift: "M",  upc: "2181001001", sems: ["Semester I"],   revised: false },
-                { subject: "Environmental Science: Theory into Practice - I",     date: "2026-12-26", shift: "E",  upc: "2181001001", sems: ["Semester I"],   revised: false },
                 { subject: "Environmental Science: Theory into Practice - II",    date: "2026-12-28", shift: "M",  upc: "2181002001", sems: ["Semester III"], revised: false },
-                { subject: "Environmental Science: Theory into Practice - II",    date: "2026-12-28", shift: "E",  upc: "2181002001", sems: ["Semester III"], revised: false },
 
                 { subject: "AEC: हिंदी भाषा: सम्प्रेषण और संचार (हिंदी क)",              date: "2026-12-26", shift: "",  upc: "2051001001", sems: ["Semester I"],   revised: false },
                 { subject: "AEC: व्यवहारिक हिंदी (हिन्दी क)",                         date: "2026-12-28", shift: "",  upc: "2051002001", sems: ["Semester III"], revised: false },
@@ -1881,11 +1881,8 @@
 
                 /* Newly added Sanskrit Sem III AEC papers from Sanskrit Timetable */
                 { subject: "AEC: Sanskrit A : Ancient Indian Economy",                               date: "2026-12-28", shift: "M", upc: "2131002001", sems: ["Semester III"], revised: false },
-                { subject: "AEC: Sanskrit A : Ancient Indian Economy",                               date: "2026-12-28", shift: "E", upc: "2131002001", sems: ["Semester III"], revised: false },
                 { subject: "AEC: Sanskrit B : Intermediate Administrative Structure in Kautilya's Arthashastra", date: "2026-12-28", shift: "M", upc: "2131002005", sems: ["Semester III"], revised: false },
-                  { subject: "AEC: Sanskrit B : Intermediate Administrative Structure in Kautilya's Arthashastra", date: "2026-12-28", shift: "E", upc: "2131002005", sems: ["Semester III"], revised: false },
                 { subject: "AEC: Sanskrit C : Introductory Cultural and Society",                    date: "2026-12-28", shift: "M", upc: "2131002006", sems: ["Semester III"], revised: false },
-                { subject: "AEC: Sanskrit C : Introductory Cultural and Society",                    date: "2026-12-28", shift: "E", upc: "2131002006", sems: ["Semester III"], revised: false },
 
                 { subject: "AEC (A): Translation and Interpretation in Tamil",    date: "2026-12-26", shift: "E", upc: "2081001017", sems: ["Semester I"],   revised: false },
                 { subject: "AEC (A): Journalistic Writing in Tamil",              date: "2026-12-28", shift: "E", upc: "2081002017", sems: ["Semester III"], revised: false },
@@ -2063,6 +2060,21 @@
 
         const allExamEntries = buildAllExamEntries();
         const STORAGE_KEY_PINS = 'venky-personal-datesheet-v3';
+        const EVENING_AEC_COURSES = new Set(['B.A. Programme', 'Commerce (Programme)']);
+
+        function getAecShiftForCourse(courseKey) {
+            return EVENING_AEC_COURSES.has(courseKey) ? 'E' : 'M';
+        }
+
+        function resolveCourseAwareItem(item, course) {
+            if (item.category !== 'AEC' || !course) return item;
+            const shiftKey = getAecShiftForCourse(course.key);
+            return {
+                ...item,
+                ...resolveShift(shiftKey),
+                pinId: `${item.id}::${shiftKey}`
+            };
+        }
 
         function loadPins() {
             try {
@@ -2333,16 +2345,35 @@
                 return a.subject.localeCompare(b.subject);
             });
         }
-
         function getFilteredExams() {
             const q = state.search.trim().toLowerCase();
 
             if (currentStep === 'pinned') {
-                return sortExamEntries(allExamEntries.filter(item => {
-                    const isPin = state.pinnedIds.includes(item.id);
-                    const qOk = !q || item.subject.toLowerCase().includes(q) || item.upc.toLowerCase().includes(q);
-                    return isPin && qOk;
-                }));
+                const pinnedItems = [];
+                state.pinnedIds.forEach(pinKey => {
+                    let baseId = pinKey;
+                    let forcedShift = null;
+                    if (pinKey.endsWith('::M') || pinKey.endsWith('::E')) {
+                        baseId = pinKey.slice(0, -3);
+                        forcedShift = pinKey.slice(-1);
+                    }
+
+                    const baseItem = allExamEntries.find(item => item.id === baseId);
+                    if (!baseItem) return;
+
+                    let resolvedItem = baseItem;
+                    if (baseItem.category === 'AEC') {
+                        const shiftKey = forcedShift || (state.course ? getAecShiftForCourse(state.course.key) : 'M');
+                        resolvedItem = { ...baseItem, ...resolveShift(shiftKey) };
+                    }
+                    resolvedItem = { ...resolvedItem, pinId: pinKey };
+
+                    const qOk = !q ||
+                        resolvedItem.subject.toLowerCase().includes(q) ||
+                        resolvedItem.upc.toLowerCase().includes(q);
+                    if (qOk) pinnedItems.push(resolvedItem);
+                });
+                return sortExamEntries(pinnedItems);
             }
 
             const selectedCombo = (state.course && state.course.key === 'B.A. Programme' && state.baCombo !== 'All')
@@ -2367,9 +2398,10 @@
                     (item.baDiscipline && item.baDiscipline.toLowerCase().includes(q));
 
                 return courseOk && semOk && catOk && qOk;
-            }));
+            }).map(item => resolveCourseAwareItem(item, state.course)));
         }
 
+        
         function renderDatesheet() {
             const isPinnedView = (currentStep === 'pinned');
             const isBAProg     = (!isPinnedView && state.course && state.course.key === 'B.A. Programme');
@@ -2448,7 +2480,8 @@
             list.forEach(item => {
                 const { dayMonth, weekday, isTba } = formatDateParts(item.date);
                 const countdown = getCountdown(item.date);
-                const isPinned = state.pinnedIds.includes(item.id);
+                const pinKey = item.pinId || item.id;
+                const isPinned = state.pinnedIds.includes(pinKey);
                 const catClass = (item.category === 'DSE') ? 'DSC' : item.category;
 
                 const card = document.createElement('article');
@@ -2488,7 +2521,7 @@
                     </div>
                 `;
 
-                card.querySelector('.pin-btn').addEventListener('click', () => togglePin(item.id));
+                card.querySelector('.pin-btn').addEventListener('click', () => togglePin(pinKey));
                 timelineEl.appendChild(card);
             });
         }
@@ -2688,7 +2721,22 @@
         const pf = (w, s) => `${w} ${s}px ${PNG_FONT}`;
         const PNG_CAT = { DSC: '#2563EB', DSE: '#2563EB', GE: '#0F9488', SEC: '#7C3AED', VAC: '#DB2777', AEC: '#EA580C' };
 
-        function renderDatesheetPNG(exams) {
+
+
+       const pngLogoImg = new Image();
+     pngLogoImg.src = '../assets/favicon.png';
+
+     function waitForPngLogo() {
+         if (pngLogoImg.complete) return Promise.resolve();
+         return new Promise(resolve => {
+             const done = () => resolve();
+             pngLogoImg.addEventListener('load', done, { once: true });
+             pngLogoImg.addEventListener('error', done, { once: true });
+             setTimeout(done, 1500);
+         });
+     }
+
+     function renderDatesheetPNG(exams, useCustomLogo = true) {
             const W = 1080, padX = 56, railX = 206, cardX = 236, cardW = W - padX - cardX;
             const HDR = 340, FTR = 240, GAP = 16;
 
@@ -2732,13 +2780,24 @@
                 ctx.textBaseline = 'alphabetic';
                 return w;
             };
-            const logoMark = (x, y, s) => {
-                const g = ctx.createLinearGradient(x, y, x + s, y + s);
-                g.addColorStop(0, '#60A5FA'); g.addColorStop(1, '#4F46E5');
-                ctx.fillStyle = g; drawRoundRect(ctx, x, y, s, s, s * 0.3); ctx.fill();
-                ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = s * 0.115; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-                ctx.beginPath(); ctx.moveTo(x + s * 0.27, y + s * 0.3); ctx.lineTo(x + s * 0.5, y + s * 0.72); ctx.lineTo(x + s * 0.73, y + s * 0.3); ctx.stroke();
-            };
+           const logoMark = (x, y, s) => {
+             if (useCustomLogo && pngLogoImg.complete && pngLogoImg.naturalWidth > 0) {
+                 ctx.save();
+                 drawRoundRect(ctx, x, y, s, s, s * 0.22);
+                 ctx.clip();
+                 const scale = Math.min(s / pngLogoImg.naturalWidth, s / pngLogoImg.naturalHeight);
+                 const dw = pngLogoImg.naturalWidth * scale;
+                 const dh = pngLogoImg.naturalHeight * scale;
+                 ctx.drawImage(pngLogoImg, x + (s - dw) / 2, y + (s - dh) / 2, dw, dh);
+                 ctx.restore();
+                 return;
+             }
+             const g = ctx.createLinearGradient(x, y, x + s, y + s);
+             g.addColorStop(0, '#60A5FA'); g.addColorStop(1, '#4F46E5');
+             ctx.fillStyle = g; drawRoundRect(ctx, x, y, s, s, s * 0.3); ctx.fill();
+             ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = s * 0.115; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+             ctx.beginPath(); ctx.moveTo(x + s * 0.27, y + s * 0.3); ctx.lineTo(x + s * 0.5, y + s * 0.72); ctx.lineTo(x + s * 0.73, y + s * 0.3); ctx.stroke();
+         };
             const wordmark = (x, y, size) => {
                 ctx.font = pf(800, size);
                 if ('letterSpacing' in ctx) ctx.letterSpacing = (-size * 0.03) + 'px';
@@ -2879,7 +2938,13 @@
             text('Cross-verify timings with your official DU Admit Card', padX, fy + 218, pf(500, 15), '#94A3B8');
             text(`Generated on VenkySpace, ${today}`, W - padX, fy + 218, pf(500, 15), '#94A3B8', 'right');
 
-            const dataUrl = cv.toDataURL('image/png');
+            let dataUrl;
+         try {
+             dataUrl = cv.toDataURL('image/png');
+         } catch {
+             if (useCustomLogo) return renderDatesheetPNG(exams, false);
+             throw new Error('Could not export PNG');
+         }
             const bin = atob(dataUrl.split(',')[1]);
             const arr = new Uint8Array(bin.length);
             for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
@@ -2947,7 +3012,7 @@
                 (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         }
 
-        $('download-png-btn').addEventListener('click', (ev) => {
+        $('download-png-btn').addEventListener('click', async (ev) => {
             const btn = ev.currentTarget;
             const exams = getFilteredExams();
             if (!exams.length || btn.disabled) return;
@@ -2956,8 +3021,8 @@
             btn.textContent = 'Preparing…';
 
             try {
-                const { blob, dataUrl } = renderDatesheetPNG(exams);
-                const pngFile = createPngFile(blob);
+             if (!pngLogoImg.complete) await waitForPngLogo();
+             const { blob, dataUrl } = renderDatesheetPNG(exams);
 
                 if (isIOSDevice() && canNativeShareFile(pngFile)) {
                     navigator.share({
@@ -2979,7 +3044,7 @@
             }
         });
 
-        $('share-whatsapp-btn').addEventListener('click', (ev) => {
+        $('share-whatsapp-btn').addEventListener('click', async (ev) => {
             const btn = ev.currentTarget;
             const exams = getFilteredExams();
             if (!exams.length || btn.disabled) return;
@@ -2988,7 +3053,8 @@
             btn.textContent = 'Opening…';
 
             try {
-                const { blob } = renderDatesheetPNG(exams);
+             if (!pngLogoImg.complete) await waitForPngLogo();
+             const { blob } = renderDatesheetPNG(exams);
                 const pngFile = createPngFile(blob);
                 const scheduleText = buildScheduleText(exams);
 
