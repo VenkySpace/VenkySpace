@@ -1854,9 +1854,13 @@
             }
 
             if (!filtered.length) {
-                subjectsGrid.innerHTML = `<div class="no-results-msg">No papers found matching "${filterQuery}".</div>`;
-                return;
+            const emptyMsg = document.createElement('div');
+            emptyMsg.className = 'no-results-msg';
+            emptyMsg.textContent = `No papers found matching "${filterQuery}".`;
+            subjectsGrid.replaceChildren(emptyMsg);
+            return;
             }
+
 
             filtered.forEach(sub => {
                 const card = document.createElement('div');

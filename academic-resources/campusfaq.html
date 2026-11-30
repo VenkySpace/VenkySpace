@@ -1192,7 +1192,20 @@
 
             const results = scoredItems.map(entry => entry.item);
 
-            feedbackBar.innerHTML = `Found <strong>${results.length}</strong> smart match${results.length === 1 ? '' : 'es'} for "<em>${query}</em>"`;
+            const countEl = document.createElement('strong');
+countEl.textContent = results.length;
+
+const queryEl = document.createElement('em');
+queryEl.textContent = query;
+
+feedbackBar.replaceChildren(
+    'Found ',
+    countEl,
+    ` smart match${results.length === 1 ? '' : 'es'} for "`,
+    queryEl,
+    '"'
+);
+
             renderFAQs(results, query);
         }
 
