@@ -2867,7 +2867,8 @@
                         { session: "May / June 2021 (Regular)", link: "https://drive.google.com/file/d/1s9V2yMPKKz3kbBA3en_J-qhJoZLuobxY/view?usp=drive_link" },
                         { session: "Nov / Dec 2018 (Regular)", link: "https://drive.google.com/file/d/1VQ-1eZN9a56Nbpo1v-e2pmZcDW0HrHyH/view?usp=drive_link" },
                         { session: "Nov / Dec 2018 (Regular)", link: "https://drive.google.com/file/d/1T1XWQYk1OJT1eQoZaAa932H-3bzmJE92/view?usp=drive_link" },
-                        { session: " Date UNKNOWN ", LINK: "https://drive.google.com/file/d/1-gvkEPaIRoqGEhxgyM0WXVF8MQRbxq8s/view?usp=drive_link"}
+                        { session: " Date UNKNOWN ", link: "https://drive.google.com/file/d/1-gvkEPaIRoqGEhxgyM0WXVF8MQRbxq8s/view?usp=drive_link"},
+                        { session: " Date UNKNOWN", link: "https://drive.google.com/file/d/1-gvkEPaIRoqGEhxgyM0WXVF8MQRbxq8s/view?usp=drive_link"}
                     ]
                 },
                 {
@@ -5326,8 +5327,8 @@
            STATE & DOM HANDLERS
            ===================================================================== */
         let currentStep = 'courses';
-        const state = { course: null, semester: null, category: null, combo: null, subject: null };
-
+        let currentPaperEntries = [];
+        const state = { course: null, semester: null, category: null, combo: null, subject: null, paper: null };
         const $ = (id) => document.getElementById(id);
         const screens = {
             courses:    $('screen-courses'),
@@ -5560,6 +5561,7 @@
         function renderPapers(subjectObj) {
             const container = $('papers-list-container');
             container.innerHTML = '';
+            currentPaperEntries = [];
 
             const items = preparePapers(subjectObj.papers);
             const ready = items.filter(p => p.link.isReady).length;
@@ -5573,7 +5575,13 @@
             }
 
             const groups = [];
+            const paperSlugCounts = {};
             items.forEach(p => {
+                p.urlKey = p.dupText ? `${p.label} - ${p.dupText}` : p.label;
+                const baseSlug = toSlug(p.urlKey) || 'paper';
+                paperSlugCounts[baseSlug] = (paperSlugCounts[baseSlug] || 0) + 1;
+                p.urlSlug = paperSlugCounts[baseSlug] > 1 ? `${baseSlug}-${paperSlugCounts[baseSlug]}` : baseSlug;
+
                 const last = groups[groups.length - 1];
                 if (last && last.year === p.year) last.items.push(p);
                 else groups.push({ year: p.year, items: [p] });
@@ -5604,6 +5612,7 @@
                     `;
 
                     if (p.link.isReady) {
+                        currentPaperEntries.push({ li, paper: p });
                         li.querySelector('.js-preview').addEventListener('click', () => previewPaper(li, p, subjectObj));
                     }
                     ul.appendChild(li);
@@ -5641,8 +5650,19 @@
             if (e.key === 'Escape' && viewerPanel.classList.contains('is-expanded')) setExpanded(false);
         });
 
+        function clearActivePaper() {
+            state.paper = null;
+            document.querySelectorAll('.paper.active').forEach(el => {
+                el.classList.remove('active');
+                const b = el.querySelector('.js-preview');
+                if (b) { b.classList.remove('primary'); b.textContent = 'Preview'; }
+            });
+            resetViewer();
+        }
+
         function resetViewer() {
             loadToken++;
+            state.paper = null;
             setExpanded(false);
             expandBtn.hidden = true;
             $('viewer-paper-title').textContent = 'Select a paper to preview';
@@ -5654,7 +5674,7 @@
             viewerFrame.removeAttribute('src');
         }
 
-        function previewPaper(li, p, subjectObj) {
+        function previewPaper(li, p, subjectObj, { historyMode = 'push', scroll = true } = {}) {
             document.querySelectorAll('.paper.active').forEach(el => {
                 el.classList.remove('active');
                 const b = el.querySelector('.js-preview');
@@ -5664,6 +5684,7 @@
             li.classList.add('active');
             btn.classList.add('primary');
             btn.textContent = 'Previewing';
+            state.paper = p;
 
             $('viewer-paper-title').textContent = p.label;
             $('viewer-paper-sub').textContent = subjectObj.title;
@@ -5685,13 +5706,223 @@
             viewerFrame.src = p.link.previewUrl;
             setTimeout(reveal, 10000);
 
-            const topGap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 62;
-            const top = viewerPanel.getBoundingClientRect().top;
-            const stacked = window.matchMedia('(max-width: 980px)').matches;
-            if (stacked || top < topGap || top > window.innerHeight * 0.6) {
-                viewerPanel.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+            syncUrl(historyMode);
+
+            if (scroll) {
+                const topGap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 62;
+                const top = viewerPanel.getBoundingClientRect().top;
+                const stacked = window.matchMedia('(max-width: 980px)').matches;
+                if (stacked || top < topGap || top > window.innerHeight * 0.6) {
+                    viewerPanel.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+                }
             }
         }
+
+        /* =====================================================================
+           AESTHETIC FOLDER URLs (#/dept/sem-1/cat/subject/paper) + HISTORY
+           ===================================================================== */
+        let lastBrowserUrl = '';
+
+        function toSlug(str) {
+            return String(str || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/\./g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+        }
+
+        function getSubjectSlug(subjectObj, list) {
+            const rawSlugs = (list || []).map(item => {
+                const hasDevanagari = /[\u0900-\u097F]/.test(item.title);
+                let slug = hasDevanagari ? '' : toSlug(item.title);
+                if (!slug && item.code) slug = toSlug(item.code);
+                return slug || 'subject';
+            });
+
+            const counts = {};
+            const finalSlugs = rawSlugs.map(slug => {
+                counts[slug] = (counts[slug] || 0) + 1;
+                const total = rawSlugs.filter(s => s === slug).length;
+                return total > 1 ? `${slug}-${counts[slug]}` : slug;
+            });
+
+            const index = (list || []).indexOf(subjectObj);
+            return index >= 0 ? finalSlugs[index] : (toSlug(subjectObj.title) || 'subject');
+        }
+
+        function buildUrlFromState() {
+            const parts = [];
+            if (state.course) {
+                parts.push(toSlug(state.course.key));
+                if (state.semester) {
+                    parts.push(`sem-${state.semester}`);
+                    if (state.category) {
+                        parts.push(state.category.id);
+                        if (isBAProgramme(state.course) && state.category.id === 'major-minor' && state.combo) {
+                            parts.push(toSlug(state.combo.title));
+                        }
+                        if (state.subject) {
+                            const subjectsList = getSubjectsForSelection();
+                            parts.push(getSubjectSlug(state.subject, subjectsList));
+                            if (state.paper && state.paper.urlSlug) {
+                                parts.push(state.paper.urlSlug);
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (!parts.length) {
+                return window.location.pathname + window.location.search;
+            }
+            return `${window.location.pathname}#/${parts.join('/')}`;
+        }
+
+        function syncUrl(historyMode = 'push') {
+            if (historyMode === 'none') return;
+            const nextUrl = buildUrlFromState();
+            lastBrowserUrl = nextUrl;
+            const currentUrl = window.location.pathname + window.location.search + window.location.hash;
+            if (nextUrl === currentUrl) return;
+            if (historyMode === 'replace') {
+                window.history.replaceState(null, '', nextUrl);
+            } else {
+                window.history.pushState(null, '', nextUrl);
+            }
+        }
+
+        function findPaperEntry(paperSeg) {
+            if (!paperSeg || !currentPaperEntries.length) return null;
+            const target = toSlug(paperSeg);
+            let match = currentPaperEntries.find(e => e.paper.urlSlug === target || toSlug(e.paper.label) === target);
+            if (!match && /^\d+$/.test(target)) {
+                const idx = parseInt(target, 10) - 1;
+                if (idx >= 0 && idx < currentPaperEntries.length) match = currentPaperEntries[idx];
+            }
+            return match || null;
+        }
+
+        function parseHashSegments() {
+            const raw = (window.location.hash || '').replace(/^#\/?/, '').replace(/\/+$/, '');
+            if (!raw) return [];
+            return raw.split('/').map(seg => {
+                try { return decodeURIComponent(seg); } catch (e) { return seg; }
+            });
+        }
+
+        function restoreFromUrl({ historyMode = 'none' } = {}) {
+            const segments = parseHashSegments();
+
+            if (!segments.length) {
+                const params = new URLSearchParams(window.location.search);
+                const rawStream = (params.get('cat') || params.get('stream') || '').trim().toLowerCase();
+                const mapped = Object.hasOwn(URL_CATEGORY_MAP, rawStream) ? URL_CATEGORY_MAP[rawStream] : null;
+                if (mapped) setStream(mapped);
+                goToCourses({ historyMode });
+                return;
+            }
+
+            const deptSlug = toSlug(segments[0]);
+            const course = DEPARTMENTS.find(c =>
+                toSlug(c.key) === deptSlug ||
+                toSlug(c.name) === deptSlug ||
+                toSlug(c.degree) === deptSlug
+            );
+            if (!course) {
+                goToCourses({ historyMode });
+                return;
+            }
+
+            const semSeg = segments[1] || '';
+            const semMatch = semSeg.match(/(\d+)/);
+            const semNum = semMatch ? parseInt(semMatch[1], 10) : NaN;
+            const semObj = SEMESTERS_LIST.find(s => s.num === semNum);
+            if (!semObj) {
+                selectCourse(course, { historyMode });
+                return;
+            }
+
+            const catSlug = toSlug(segments[2] || '');
+            const cards = isBAProgramme(course) ? CATEGORY_CARDS_BA_PROG : CATEGORY_CARDS_DEFAULT;
+            const cat = cards.find(c => c.id.toLowerCase() === catSlug);
+            if (!cat) {
+                state.course = course;
+                selectSemester(semObj.num, { historyMode });
+                return;
+            }
+
+            let combo = null;
+            let subjectSeg = segments[3] || '';
+            let paperSeg = segments[4] || '';
+
+            if (isBAProgramme(course) && cat.id === 'major-minor') {
+                const comboSlug = toSlug(segments[3] || '');
+                combo = BA_PROGRAMME_COMBOS.find(c =>
+                    toSlug(c.title) === comboSlug ||
+                    toSlug(c.num) === comboSlug
+                ) || null;
+
+                if (!combo) {
+                    state.course = course;
+                    state.semester = semObj.num;
+                    selectCategory(cat, { historyMode });
+                    return;
+                }
+                subjectSeg = segments[4] || '';
+                paperSeg = segments[5] || '';
+            }
+
+            // Set context so getSubjectsForSelection() finds the right subjects
+            state.course = course;
+            state.semester = semObj.num;
+            state.category = cat;
+            state.combo = combo;
+
+            const subjectsList = getSubjectsForSelection();
+            const subSlug = toSlug(subjectSeg);
+            const subjectObj = subSlug
+                ? subjectsList.find(s => getSubjectSlug(s, subjectsList) === subSlug || toSlug(s.title) === subSlug)
+                : null;
+
+            if (!subjectObj) {
+                if (combo) selectCombo(combo, { historyMode });
+                else selectCategory(cat, { historyMode });
+                return;
+            }
+
+            // Fast-path during Back/Forward if already viewing this subject
+            if (currentStep === 'vault' && state.subject === subjectObj) {
+                if (!paperSeg) {
+                    clearActivePaper();
+                } else {
+                    const entry = findPaperEntry(paperSeg);
+                    if (entry && state.paper !== entry.paper) {
+                        previewPaper(entry.li, entry.paper, subjectObj, { historyMode, scroll: false });
+                    }
+                }
+                return;
+            }
+
+            selectSubject(subjectObj, { historyMode });
+            if (paperSeg) {
+                const entry = findPaperEntry(paperSeg);
+                if (entry) {
+                    previewPaper(entry.li, entry.paper, subjectObj, { historyMode, scroll: false });
+                }
+            }
+        }
+
+        function handleBrowserNavigation() {
+            const currentUrl = window.location.pathname + window.location.search + window.location.hash;
+            if (currentUrl === lastBrowserUrl) return;
+            lastBrowserUrl = currentUrl;
+            restoreFromUrl({ historyMode: 'none' });
+        }
+
+        window.addEventListener('popstate', handleBrowserNavigation);
+        window.addEventListener('hashchange', handleBrowserNavigation);
 
         /* =====================================================================
            NAVIGATION & DYNAMIC BREADCRUMBS
@@ -5774,40 +6005,44 @@
             viewSubtitle.textContent = subtitle;
         }
 
-        function goToCourses() {
-            state.course = state.semester = state.category = state.combo = state.subject = null;
+        function goToCourses({ historyMode = 'push' } = {}) {
+            state.course = state.semester = state.category = state.combo = state.subject = state.paper = null;
             if (activeStream === 'commerce-economics') {
                 setHeading('Select Your Department', 'Showing Commerce & Economics departments.');
             } else {
                 setHeading('Select Your Department', 'Access official 10-year question papers for every undergraduate department.');
             }
             showStep('courses');
+            syncUrl(historyMode);
         }
 
-        function selectCourse(course) {
+        function selectCourse(course, { historyMode = 'push' } = {}) {
             state.course = course;
-            state.semester = state.category = state.combo = state.subject = null;
+            state.semester = state.category = state.combo = state.subject = state.paper = null;
             setHeading('Select Your Semester', `Showing semesters for ${course.degree}.`);
             renderSemesters();
             showStep('semesters');
+            syncUrl(historyMode);
         }
 
-        function selectSemester(semNum) {
+        function selectSemester(semNum, { historyMode = 'push' } = {}) {
             state.semester = semNum;
-            state.category = state.combo = state.subject = null;
+            state.category = state.combo = state.subject = state.paper = null;
             setHeading(`${state.course.name} — Semester ${semNum}`, 'Select your subject category below to explore past question papers.');
             renderCategories();
             showStep('categories');
+            syncUrl(historyMode);
         }
 
-        function selectCategory(cat) {
+        function selectCategory(cat, { historyMode = 'push' } = {}) {
             state.category = cat;
-            state.combo = state.subject = null;
+            state.combo = state.subject = state.paper = null;
 
             if (isBAProgramme(state.course) && cat.id === 'major-minor') {
                 setHeading('Select Major - Minor Combination', `${state.course.degree}, Semester ${state.semester}. Choose your college Major + Minor combination.`);
                 renderCombos();
                 showStep('combos');
+                syncUrl(historyMode);
                 return;
             }
 
@@ -5817,18 +6052,21 @@
             setHeading('Select Your Subject', `${catNote} Choose a subject to view its past papers.`);
             renderSubjects();
             showStep('subjects');
+            syncUrl(historyMode);
         }
 
-        function selectCombo(combo) {
+        function selectCombo(combo, { historyMode = 'push' } = {}) {
             state.combo = combo;
-            state.subject = null;
+            state.subject = state.paper = null;
             setHeading(combo.title, `${state.course.degree}, Semester ${state.semester}. Choose a subject to view its past papers.`);
             renderSubjects();
             showStep('subjects');
+            syncUrl(historyMode);
         }
 
-        function selectSubject(subjectObj) {
+        function selectSubject(subjectObj, { historyMode = 'push' } = {}) {
             state.subject = subjectObj;
+            state.paper = null;
             const subInfo = state.combo
                 ? `${state.course.degree} (${state.combo.title}), Semester ${state.semester}`
                 : `${state.course.degree}, Semester ${state.semester}`;
@@ -5838,6 +6076,7 @@
             resetViewer();
             renderPapers(subjectObj);
             showStep('vault');
+            syncUrl(historyMode);
         }
 
         navBackBtn.addEventListener('click', () => {
@@ -5894,16 +6133,6 @@
         searchInput.addEventListener('input', applyCourseFilters);
         streamButtons.forEach(b => b.addEventListener('click', () => setStream(b.dataset.stream)));
 
-        function applyInitialUrlFilter() {
-            const params = new URLSearchParams(window.location.search);
-            const rawCat = (params.get('cat') || params.get('stream') || '').trim().toLowerCase();
-            if (!rawCat) return;
-            const mapped = URL_CATEGORY_MAP[rawCat];
-            if (mapped) {
-                setStream(mapped);
-            }
-        }
-
         /* =====================================================================
            THEME
            ===================================================================== */
@@ -5924,9 +6153,9 @@
            STARTUP
            ===================================================================== */
         syncThemeSwitch();
-        applyInitialUrlFilter();
         applyCourseFilters();
-        showStep('courses');
+        lastBrowserUrl = window.location.pathname + window.location.search + window.location.hash;
+        restoreFromUrl({ historyMode: 'none' });
         window.scrollTo(0, 0);
         document.activeElement && document.activeElement.blur();
     </script>
