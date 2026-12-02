@@ -795,6 +795,74 @@
         .req-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
         .req-actions .btn { height: 40px; padding: 0 18px; }
         .req-actions .btn.primary:disabled { opacity: 0.45; cursor: not-allowed; filter: none; transform: none; }
+
+        /* Admit Card Auto-Fill Card (RedNote-style compact mobile-first) */
+        .autofill-card {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 14px; flex-wrap: wrap;
+            padding: 16px 20px; margin-bottom: 16px;
+            background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+            box-shadow: var(--lift);
+        }
+        .autofill-main {
+            display: flex; align-items: center; gap: 14px;
+            flex: 1 1 320px; min-width: 0;
+        }
+        .autofill-card .tile {
+            width: 44px; height: 44px; border-radius: 13px; flex: none;
+            background: var(--accent-soft); color: var(--accent); font-size: 1.25rem;
+        }
+        .autofill-copy { min-width: 0; flex: 1; }
+        .autofill-title-row {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        }
+        .autofill-title {
+            font-size: 1rem; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); line-height: 1.25;
+        }
+        .autofill-pill {
+            display: inline-flex; align-items: center; gap: 5px;
+            height: 22px; padding: 0 9px; border-radius: 999px;
+            background: var(--green-bg); border: 1px solid var(--green-bd); color: var(--green-fg);
+            font-size: 0.7rem; font-weight: 700; white-space: nowrap;
+        }
+        .autofill-pill .ic { font-size: 0.78rem; }
+        .autofill-sub {
+            margin-top: 3px; font-size: 0.82rem; color: var(--muted); line-height: 1.35;
+        }
+        .autofill-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+        .autofill-actions .btn { height: 40px; padding: 0 18px; }
+        .autofill-status {
+            width: 100%; padding: 9px 13px; border-radius: 11px;
+            font-size: 0.82rem; font-weight: 600;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+            background: var(--accent-soft); color: var(--accent-ink);
+            border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+        }
+        .autofill-status-msg { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+        .autofill-status-msg .ic { font-size: 1.05rem; }
+        .autofill-status.is-success { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+        .autofill-status.is-warn    { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+
+        /* Global UPC / Subject Search Results */
+        .global-search-wrap { margin-bottom: 24px; }
+        .global-search-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+            margin-bottom: 12px; font-size: 0.84rem; color: var(--muted);
+        }
+        .global-search-head strong { color: var(--ink); }
+
+        @media (max-width: 760px) {
+            .autofill-card { padding: 12px; border-radius: 14px; gap: 10px; margin-bottom: 12px; }
+            .autofill-main { gap: 10px; align-items: flex-start; }
+            .autofill-card .tile { width: 34px; height: 34px; border-radius: 10px; font-size: 1rem; }
+            .autofill-title { font-size: 0.86rem; }
+            .autofill-pill { height: 19px; padding: 0 7px; font-size: 0.62rem; }
+            .autofill-sub { font-size: 0.7rem; }
+            .autofill-actions { width: 100%; }
+            .autofill-actions .btn { width: 100%; height: 36px; font-size: 0.78rem; border-radius: 9px; }
+            .autofill-status { font-size: 0.74rem; padding: 8px 10px; border-radius: 9px; }
+            .autofill-status .btn { width: 100%; height: 32px; font-size: 0.74rem; }
+        }
     </style>
 
     <script type="text/javascript">
@@ -804,6 +872,8 @@
             y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         })(window, document, "clarity", "script", "zaesi27ysh");
     </script>
+    <!-- PDF.js: lets the browser read Admit Card PDFs privately on the user's device -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 </head>
 <body>
 
@@ -867,12 +937,71 @@
         </header>
 
         <!-- STEP 1: SELECT YOUR COURSE (With Search + Stream Filter) -->
+        <!-- STEP 1: SELECT YOUR COURSE (With Admit Card Auto-Fill + Global Search) -->
         <section id="screen-courses" aria-label="Select course">
+            <!-- Instant Admit Card Auto-Fill Card -->
+            <div class="autofill-card" id="admit-card-box">
+                <div class="autofill-main">
+                    <span class="tile" aria-hidden="true">
+                        <svg class="ic" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect width="10" height="8" x="7" y="8" rx="1.5"/><path d="M9.5 12h5"/></svg>
+                    </span>
+                    <div class="autofill-copy">
+                        <div class="autofill-title-row">
+                            <span class="autofill-title">Instant Auto-Fill via DU Admit Card</span>
+                            <span class="autofill-pill">
+                                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                100% Private
+                            </span>
+                        </div>
+                        <p class="autofill-sub">Scanned on your device — file is never uploaded.</p>
+                    </div>
+                </div>
+
+                <div class="autofill-actions">
+                    <input type="file" id="admit-pdf-input" accept="application/pdf,.pdf" hidden>
+                    <button type="button" class="btn primary" id="admit-upload-btn">
+                        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6M9.5 14.5 12 12l2.5 2.5"/></svg>
+                        Select Admit Card PDF
+                    </button>
+                </div>
+
+                <div class="autofill-status" id="admit-status" hidden>
+                    <span class="autofill-status-msg" id="admit-status-text"></span>
+                    <button type="button" class="btn" id="admit-view-btn" hidden>View My Datesheet &rarr;</button>
+                </div>
+            </div>
+
+
+                <div class="autofill-status" id="admit-status" hidden>
+                    <span id="admit-status-text"></span>
+                    <button type="button" class="btn" id="admit-view-btn" hidden>View My Datesheet &rarr;</button>
+                </div>
+            </div>
+
             <div class="toolbar">
                 <div class="search">
                     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                    <input type="search" id="course-search-input" placeholder="Search department (e.g. Economics, Physics, Life Sciences)" aria-label="Search courses" autocomplete="off">
+                    <input type="search" id="course-search-input" placeholder="Search department, subject name, or UPC (e.g. 2412081101)" aria-label="Search departments, subjects, or UPCs" autocomplete="off">
                 </div>
+
+                <div class="segmented" id="stream-filter" role="group" aria-label="Filter by stream">
+                    <button type="button" data-stream="all" aria-pressed="true" id="chip-all">All Departments</button>
+                    <button type="button" data-stream="Science" aria-pressed="false">Science</button>
+                    <button type="button" data-stream="Commerce" aria-pressed="false">Commerce</button>
+                    <button type="button" data-stream="Arts" aria-pressed="false">Arts</button>
+                </div>
+            </div>
+
+            <!-- Instant Subject / UPC Search Results -->
+            <div class="global-search-wrap" id="global-search-wrap" hidden>
+                <div class="global-search-head">
+                    <span id="global-search-count"></span>
+                </div>
+                <div class="timeline" id="global-search-results"></div>
+            </div>
+
+            <div class="grid" id="courses-grid"></div>
+        </section>
 
                 <div class="segmented" id="stream-filter" role="group" aria-label="Filter by stream">
                     <button type="button" data-stream="all" aria-pressed="true" id="chip-all">All Departments</button>
@@ -1846,6 +1975,7 @@
                 { subject: "Yoga Philosophy and Practice",                 date: "2026-12-21", shift: "E", upc: "6967000021",              sems: ["Semester III"], revised: false },
                 { subject: "Swachh Bharat",                                date: "2026-12-21", shift: "M",  upc: "6967000018",             sems: ["Semester I"],   revised: false},
                 { subject: "Swachh Bharat",                                date: "2026-12-21", shift: "E", upc: "6967000018",              sems: ["Semester III"], revised: false },
+                { Subject: "Reading Indian Fiction in English",            date: "2026-12-21", shift: "E",  upc: "6967000014",             sems: ["Semester III"],   revised: false},
 
                 /* Newly added VAC papers from College Timetables */
                 { subject: "Emotional Intelligence",                       date: "2026-12-21", shift: "E", upc: "6967000005",              sems: ["Semester III"], revised: false },
@@ -2267,11 +2397,20 @@
 
         function applyCourseFilters() {
             const query = courseSearchInput.value.toLowerCase().trim();
-            renderCourses(COURSES_LIST.filter(c => {
+            const matchingCourses = COURSES_LIST.filter(c => {
                 const inStream = activeStream === 'all' || c.stream === activeStream;
                 const inQuery  = c.name.toLowerCase().includes(query) || c.degree.toLowerCase().includes(query);
                 return inStream && inQuery;
-            }));
+            });
+
+            const examMatchCount = renderGlobalExamSearch(query);
+
+            // If student typed a UPC or subject name, don't show "No departments found" when exams matched
+            if (matchingCourses.length === 0 && examMatchCount > 0) {
+                coursesGrid.innerHTML = '';
+            } else {
+                renderCourses(matchingCourses);
+            }
         }
 
         function setStream(stream) {
@@ -3217,6 +3356,323 @@
             try { localStorage.setItem('venky-theme', next); } catch { /* ignore */ }
             syncThemeSwitch();
         });
+
+        /* =====================================================================
+           FEATURE 1: INSTANT ADMIT CARD AUTO-FILL (100% PRIVATE IN-BROWSER)
+           ===================================================================== */
+        const admitPdfInput  = $('admit-pdf-input');
+        const admitUploadBtn = $('admit-upload-btn');
+        const admitStatusEl  = $('admit-status');
+        const admitStatusTxt = $('admit-status-text');
+        const admitViewBtn   = $('admit-view-btn');
+
+        // Splits strings like "6967000022 / 6967001022" into individual 8-10 digit codes
+        function extractUpcTokens(upcStr) {
+            return String(upcStr || '').match(/\b\d{8,10}\b/g) || [];
+        }
+
+        // Converts "1", "3", "5", "7" or "I", "III", "V", "VII" into "Semester I", etc.
+        function normalizeSemLabel(token) {
+            const map = {
+                '1': 'Semester I',   'I': 'Semester I',
+                '3': 'Semester III', 'III': 'Semester III',
+                '5': 'Semester V',   'V': 'Semester V',
+                '7': 'Semester VII', 'VII': 'Semester VII'
+            };
+            return map[String(token || '').toUpperCase()] || null;
+        }
+
+        // Reads each row's semester (e.g. "1 SEMESTER 6967000008") AND overall Term
+        function extractUpcsWithSemFromPdf(text) {
+            const upcToSem = new Map();
+
+            // 1. Check right next to each UPC in the Admit Card table
+            const rowPattern = /\b(?:([1357]|VII|III|V|I)\s*(?:ST|RD|TH)?\s*SEM(?:ESTER)?|SEM(?:ESTER)?\s*[:\-]?\s*(VII|III|V|I|[1357]))\b[\s\S]{0,60}?\b(\d{8,10})\b/gi;
+            let m;
+            while ((m = rowPattern.exec(text)) !== null) {
+                const sem = normalizeSemLabel(m[1] || m[2]);
+                const upc = m[3];
+                if (sem && upc && !upcToSem.has(upc)) {
+                    upcToSem.set(upc, sem);
+                }
+            }
+
+            // 2. Fallback: find overall Term / Semester from the top of the Admit Card
+            let fallbackSem = null;
+            const termMatch = text.match(/\b(?:TERM\s*[:\-]?\s*([1357])\s*SEM(?:ESTER)?|([1357])\s*SEM(?:ESTER)?|SEM(?:ESTER)?\s*[:\-]?\s*(VII|III|V|I|[1357]))\b/i);
+            if (termMatch) {
+                fallbackSem = normalizeSemLabel(termMatch[1] || termMatch[2] || termMatch[3]);
+            }
+
+            // 3. Collect all 8-to-10-digit UPCs in the PDF
+            const allNumbers = text.match(/\b\d{8,10}\b/g) || [];
+            allNumbers.forEach(upc => {
+                if (!upcToSem.has(upc)) {
+                    upcToSem.set(upc, fallbackSem);
+                }
+            });
+
+            return { upcToSem, fallbackSem };
+        }
+
+        // Detects B.A. Programme / B.Com. Programme so AEC gets Evening shift (2:30 PM)
+        // Reads the student's Course from the "Programme" line at the top of the Admit Card
+        function detectCourseFromPdf(text) {
+            const progSlice = (text.match(/PROGRAMME[\s\S]{0,160}/i)?.[0] || text.slice(0, 800)).toUpperCase();
+            const isHons = /\bHONOURS\b|\bHONS\b/.test(progSlice);
+
+            if (/\bLIFE SCIENCES\b/.test(progSlice)) return 'Life Sciences';
+            if (/\bBIOLOGICAL SCIENCES\b/.test(progSlice)) return 'Biological Sciences';
+            if (/\bBACHELOR OF COMMERCE\b|\bB\.?\s*COM\b/.test(progSlice)) {
+                return isHons ? 'Commerce (Honours)' : 'Commerce (Programme)';
+            }
+            if (/\bBACHELOR OF ARTS\b|\bB\.?\s*A\.?\b/.test(progSlice)) {
+                if (!isHons) return 'B.A. Programme';
+                const arts = [
+                    ['POLITICAL SCIENCE', 'Political Science'], ['ECONOMICS', 'Economics'],
+                    ['SOCIOLOGY', 'Sociology'], ['HISTORY', 'History'],
+                    ['ENGLISH', 'English'], ['HINDI', 'Hindi'], ['SANSKRIT', 'Sanskrit']
+                ];
+                for (const [word, key] of arts) {
+                    if (progSlice.includes(word)) return key;
+                }
+            }
+            if (isHons) {
+                const sci = [
+                    ['MATHEMATICS', 'Mathematics'], ['STATISTICS', 'Statistics'],
+                    ['PHYSICS', 'Physics'], ['CHEMISTRY', 'Chemistry'],
+                    ['ELECTRONICS', 'Electronics'], ['BIOCHEMISTRY', 'Biochemistry'],
+                    ['BOTANY', 'Botany'], ['ZOOLOGY', 'Zoology']
+                ];
+                for (const [word, key] of sci) {
+                    if (progSlice.includes(word)) return key;
+                }
+            }
+            return null;
+        }
+        function isEveningAecFromPdf(text) {
+            const upper = text.toUpperCase();
+            const isBaProg   = /\bBACHELOR OF ARTS\b|\bB\.?\s*A\.?\s*\(?\s*PROG/i.test(upper) && !/\bHONOURS\b|\bHONS\b/i.test(upper);
+            const isBcomProg = /\bBACHELOR OF COMMERCE\b|\bB\.?\s*COM\.?\s*\(?\s*PROG/i.test(upper) && !/\bHONOURS\b|\bHONS\b/i.test(upper);
+            return isBaProg || isBcomProg;
+        }
+
+        function setAdmitStatus(msg, tone = '', showViewBtn = false) {
+         const statusIcon = tone === 'success'
+             ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>'
+             : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';
+         admitStatusEl.className = 'autofill-status' + (tone ? ` is-${tone}` : '');
+         admitStatusTxt.innerHTML = `${statusIcon}<span>${esc(msg)}</span>`;
+         admitViewBtn.hidden = !showViewBtn;
+         admitStatusEl.hidden = false;
+     }
+
+        admitUploadBtn.addEventListener('click', () => admitPdfInput.click());
+        admitViewBtn.addEventListener('click', openPinnedView);
+
+        admitPdfInput.addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+
+            if (!window.pdfjsLib) {
+                setAdmitStatus('PDF scanner is still loading or you are offline. Please refresh and try again.', 'warn');
+                admitPdfInput.value = '';
+                return;
+            }
+
+            const prevLabel = admitUploadBtn.innerHTML;
+            admitUploadBtn.disabled = true;
+            admitUploadBtn.textContent = 'Scanning PDF...';
+
+            try {
+                pdfjsLib.GlobalWorkerOptions.workerSrc =
+                    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+                const buffer = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument({ data: buffer, isEvalSupported: false }).promise;
+
+                let fullText = '';
+                for (let p = 1; p <= pdf.numPages; p++) {
+                    const page = await pdf.getPage(p);
+                    const content = await page.getTextContent();
+                    fullText += ' ' + content.items.map(t => t.str).join(' ');
+                }
+
+                const { upcToSem, fallbackSem } = extractUpcsWithSemFromPdf(fullText);
+                const eveningAec = isEveningAecFromPdf(fullText);
+                const pdfCourse = detectCourseFromPdf(fullText);
+                
+
+                if (upcToSem.size === 0) {
+                    setAdmitStatus('No 8–10 digit paper codes found. Make sure it is a text PDF (not a photo scan).', 'warn');
+                    return;
+                }
+
+                // Match each UPC using its exact semester from the Admit Card
+                const matchedMap = new Map();
+                upcToSem.forEach((rowSem, upc) => {
+                    let hits = allExamEntries.filter(item => extractUpcTokens(item.upc).includes(upc));
+
+                    if (hits.length > 1 && rowSem) {
+                        const semHits = hits.filter(item => item.semester === rowSem);
+                        if (semHits.length > 0) hits = semHits;
+                        if (hits.length > 1 && pdfCourse) {
+    const courseHits = hits.filter(item => item.courseKey === pdfCourse);
+    if (courseHits.length > 0) hits = courseHits;
+}
+                    }
+
+                    // Disambiguate B.A. Prog Political Science combo if needed
+                    if (hits.length > 1 && hits.every(h => h.courseKey === 'B.A. Programme')) {
+                        if (/\b(TAMIL|TELUGU)\b/i.test(fullText)) {
+                            const comboHits = hits.filter(h => (h.subject || '').includes('Tamil / Telugu'));
+                            if (comboHits.length > 0) hits = comboHits;
+                        } else if (/\bHISTORY\b/i.test(fullText)) {
+                            const comboHits = hits.filter(h => (h.subject || '').includes('History Combo'));
+                            if (comboHits.length > 0) hits = comboHits;
+                        }
+                    }
+
+                    hits.forEach(item => {
+                        const pinKey = (item.category === 'AEC')
+                            ? `${item.id}::${eveningAec ? 'E' : 'M'}`
+                            : item.id;
+                        matchedMap.set(pinKey, item);
+                    });
+                });
+
+                if (matchedMap.size === 0) {
+                    setAdmitStatus('Scanned PDF, but none of its paper codes matched the current datesheet.', 'warn');
+                    return;
+                }
+
+                let newlyPinned = 0;
+                matchedMap.forEach((item, pinKey) => {
+                    if (!state.pinnedIds.includes(pinKey)) {
+                        state.pinnedIds.push(pinKey);
+                        newlyPinned++;
+                    }
+                });
+
+                savePins();
+                updatePinCounter();
+                applyCourseFilters();
+
+                const semNote = fallbackSem ? ` (${fallbackSem})` : '';
+                const msg = newlyPinned > 0
+                 ? `Found & pinned ${newlyPinned} exam${newlyPinned === 1 ? '' : 's'}${semNote} from your Admit Card.`
+                 : `Found ${matchedMap.size} exam${matchedMap.size === 1 ? '' : 's'}${semNote} (already pinned in My Datesheet).`;
+
+                setAdmitStatus(msg, 'success', true);
+                showToast(msg);
+            } catch {
+                setAdmitStatus('Could not read this PDF. Please check that the file is not password-protected.', 'warn');
+            } finally {
+                admitUploadBtn.disabled = false;
+                admitUploadBtn.innerHTML = prevLabel;
+                admitPdfInput.value = '';
+            }
+        });
+
+        /* =====================================================================
+           FEATURE 2: DIRECT UPC / SUBJECT SEARCH ACROSS ALL DEPARTMENTS
+           ===================================================================== */
+        const globalSearchWrap    = $('global-search-wrap');
+        const globalSearchCount   = $('global-search-count');
+        const globalSearchResults = $('global-search-results');
+
+        function renderGlobalExamSearch(query) {
+            // Wait for at least 2 characters (or any digit) so 1 letter doesn't dump 200 cards
+            const shouldSearch = query.length >= 2 || /\d/.test(query);
+            if (!shouldSearch) {
+                globalSearchWrap.hidden = true;
+                globalSearchResults.innerHTML = '';
+                return 0;
+            }
+
+            const matches = sortExamEntries(allExamEntries.filter(item => {
+                const subMatch = (item.subject || '').toLowerCase().includes(query);
+                const upcMatch = (item.upc || '').toLowerCase().includes(query);
+                return subMatch || upcMatch;
+            }));
+
+            if (matches.length === 0) {
+                globalSearchWrap.hidden = true;
+                globalSearchResults.innerHTML = '';
+                return 0;
+            }
+
+            const limit = 24;
+            const visible = matches.slice(0, limit);
+            globalSearchWrap.hidden = false;
+            globalSearchCount.innerHTML = matches.length > limit
+                ? `Showing top <strong>${limit}</strong> of <strong>${matches.length}</strong> matching subjects/UPCs (type more to narrow down)`
+                : `Found <strong>${matches.length}</strong> matching subject${matches.length === 1 ? '' : 's'} / UPC${matches.length === 1 ? '' : 's'}`;
+
+            globalSearchResults.innerHTML = '';
+
+            visible.forEach(item => {
+                const { dayMonth, weekday, isTba } = formatDateParts(item.date);
+                const countdown = getCountdown(item.date);
+                const isPinned = state.pinnedIds.includes(item.id);
+                const catClass = (item.category === 'DSE') ? 'DSC' : item.category;
+
+                const card = document.createElement('article');
+                card.className = 'exam-card x-' + catClass + (isPinned ? ' is-pinned' : '') + (countdown.state === 'past' ? ' is-past' : '');
+
+                card.innerHTML = `
+                    <div class="date-box ${isTba ? 'is-tba' : ''}">
+                        <span class="date-day-month">${esc(dayMonth)}</span>
+                        <span class="date-weekday">${esc(weekday)}</span>
+                    </div>
+
+                    <div class="exam-main">
+                        <div class="exam-title-row">
+                            <h3 class="exam-title">${esc(item.subject || 'Untitled Paper')}</h3>
+                        </div>
+                        <div class="exam-sub-row">
+                            <span class="upc-badge">${item.upc ? `UPC ${esc(item.upc)}` : 'UPC TBA'}</span>
+                            <span class="shift-chip ${item.shiftKey === 'E' ? 'is-eve' : 'is-morn'}">
+                                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${SHIFTS[item.shiftKey].icon}"/></svg>
+                                <b>${esc(item.shiftName)}</b><i>${esc(item.shiftTime)}</i>
+                            </span>
+                        </div>
+                        <p class="exam-course-note">${esc(item.note)}</p>
+                    </div>
+
+                    <div class="exam-right">
+                        <div class="exam-pills">
+                            <span class="cat-badge cat-${esc(catClass)}">${esc(item.category)}</span>
+                            <span class="countdown-pill ${esc(countdown.state)}">${esc(countdown.text)}</span>
+                        </div>
+                        <button type="button" class="pin-btn" aria-pressed="${isPinned}">
+                            ${isPinned
+                                ? `<svg class="ic" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Pinned`
+                                : `<svg class="ic" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Pin`
+                            }
+                        </button>
+                    </div>
+                `;
+
+                card.querySelector('.pin-btn').addEventListener('click', () => {
+                    const idx = state.pinnedIds.indexOf(item.id);
+                    if (idx > -1) {
+                        state.pinnedIds.splice(idx, 1);
+                        showToast('Removed from My Datesheet');
+                    } else {
+                        state.pinnedIds.push(item.id);
+                        showToast('Pinned to My Datesheet');
+                    }
+                    savePins();
+                    updatePinCounter();
+                    renderGlobalExamSearch(courseSearchInput.value.toLowerCase().trim());
+                });
+
+                globalSearchResults.appendChild(card);
+            });
+
+            return matches.length;
+        }
 
         syncThemeSwitch();
         updatePinCounter();
