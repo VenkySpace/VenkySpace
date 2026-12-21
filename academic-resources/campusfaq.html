@@ -1,649 +1,465 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus FAQs &amp; Student Helpdesk — VenkySpace</title>
-    <meta name="description" content="Verified student FAQs, attendance regulations, examination schedules, administrative procedures, and campus guides — Venky.">
-    <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
-
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg-page:        #F7FAF8;
-            --bg-card:        #FFFFFF;
-            --bg-card-subtle: #F0F5F2;
-            --text-heading:   #0C1914;
-            --text-body:      #2D3F37;
-            --text-muted:     #5E7369;
-            --border-color:   #DFE8E2;
-            --border-subtle:  rgba(12, 25, 20, 0.06);
-
-            /* Aesthetic Nordic Forest Emerald */
-            --accent:         #0D7A5F;
-            --accent-hover:   #095C47;
-            --accent-subtle:  rgba(13, 122, 95, 0.08);
-
-            --font-heading: 'Plus Jakarta Sans', sans-serif;
-            --font-body:    'Inter', sans-serif;
-
-            --radius-lg: 14px;
-            --radius-md: 10px;
-            --radius-sm: 6px;
-            --shadow-card: 0 1px 3px rgba(12, 25, 20, 0.04), 0 4px 12px rgba(12, 25, 20, 0.03);
-            --shadow-hover: 0 4px 16px rgba(13, 122, 95, 0.14);
-        }
-
-        [data-theme="dark"] {
-            --bg-page:        #080D0B;
-            --bg-card:        #101714;
-            --bg-card-subtle: #15201C;
-            --text-heading:   #F3FAF6;
-            --text-body:      #C8D7CE;
-            --text-muted:     #7E958A;
-            --border-color:   #1D2B24;
-            --border-subtle:  rgba(255, 255, 255, 0.06);
-
-            /* Aesthetic Mint Jade */
-            --accent:         #34D399;
-            --accent-hover:   #6EE7B7;
-            --accent-subtle:  rgba(52, 211, 153, 0.12);
-
-            --shadow-card:    0 4px 20px rgba(0, 0, 0, 0.45);
-            --shadow-hover:   0 6px 24px rgba(52, 211, 153, 0.18);
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background-color: var(--bg-page);
-            color: var(--text-body);
-            line-height: 1.6;
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        /* Top Header Strip */
-        .vault-topbar {
-            width: 100%;
-            height: 68px;
-            background: linear-gradient(180deg, #05120E 0%, #0A1C16 100%);
-            border-bottom: 2px solid var(--accent);
-            padding: 0 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .topbar-brand {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-        }
-
-        .brand-name {
-            font-family: var(--font-heading);
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: #FFFFFF;
-            letter-spacing: -0.02em;
-        }
-
-        .brand-name span { color: var(--accent); }
-
-        .brand-sub {
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--accent);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        [data-theme="dark"] .brand-sub {
-            color: #6EE7B7;
-        }
-
-        /* Minimalist Pill Switch Theme Toggle */
-        .theme-switch-btn {
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            padding: 2px;
-            display: inline-flex;
-            align-items: center;
-            outline: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .switch-track {
-            width: 58px;
-            height: 32px;
-            background: #111E19;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 9999px;
-            padding: 3px;
-            display: flex;
-            align-items: center;
-            position: relative;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
-            transition: background 0.25s ease, border-color 0.25s ease;
-        }
-
-        .theme-switch-btn:hover .switch-track,
-        .theme-switch-btn:focus-visible .switch-track {
-            border-color: var(--accent);
-        }
-
-        .switch-thumb {
-            width: 24px;
-            height: 24px;
-            background: #FFFFFF;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #111827;
-            transform: translateX(0);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .switch-icon {
-            width: 14px;
-            height: 14px;
-            display: block;
-            stroke-width: 2.2;
-        }
-
-        .switch-icon.moon {
-            display: none;
-        }
-
-        [data-theme="dark"] .switch-thumb {
-            transform: translateX(26px);
-            background: #FFFFFF;
-            color: #0F172A;
-        }
-
-        [data-theme="dark"] .switch-icon.sun {
-            display: none;
-        }
-
-        [data-theme="dark"] .switch-icon.moon {
-            display: block;
-        }
-
-        /* Container Layout */
-        .faq-master-container {
-            max-width: 920px;
-            margin: 0 auto;
-            padding: 32px 24px 72px;
-        }
-
-        /* Top Nav Routing */
-        .faq-nav-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .back-nav-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 14px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            font-family: var(--font-heading);
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--text-heading);
-            transition: all 0.2s ease;
-            cursor: pointer;
-        }
-
-        .back-nav-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            transform: translateX(-2px);
-        }
-
-        .faq-verified-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: var(--accent-subtle);
-            color: var(--accent);
-            letter-spacing: 0.04em;
-        }
-
-        .faq-verified-pill svg {
-            width: 13px;
-            height: 13px;
-            stroke-width: 2.2;
-        }
-
-        /* Header */
-        .vault-header {
-            margin-bottom: 28px;
-        }
-
-        .college-tag {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            color: var(--accent);
-            text-transform: uppercase;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 6px;
-        }
-
-        .vault-header h1 {
-            font-family: var(--font-heading);
-            font-size: clamp(1.8rem, 2.5vw, 2.2rem);
-            font-weight: 800;
-            color: var(--text-heading);
-            letter-spacing: -0.02em;
-            margin-bottom: 6px;
-        }
-
-        .vault-header p {
-            font-size: 0.94rem;
-            color: var(--text-muted);
-            max-width: 680px;
-        }
-
-        /* Smart Search & Filter Toolbar */
-        .faq-controls-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-        }
-
-        .search-box-wrap {
-            position: relative;
-            flex: 1;
-            max-width: 400px;
-            min-width: 260px;
-        }
-
-        .search-box-wrap input {
-            width: 100%;
-            padding: 10px 38px 10px 38px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            color: var(--text-heading);
-            font-family: var(--font-body);
-            font-size: 0.88rem;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .search-box-wrap input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-subtle);
-        }
-
-        .search-icon-svg {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 16px;
-            height: 16px;
-            stroke: var(--text-muted);
-            pointer-events: none;
-        }
-
-        .search-clear-btn {
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            color: var(--text-muted);
-            padding: 4px;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            transition: all 0.15s ease;
-        }
-
-        .search-clear-btn:hover {
-            color: var(--accent);
-            background: var(--accent-subtle);
-        }
-
-        .search-clear-btn svg {
-            width: 14px;
-            height: 14px;
-        }
-
-        .category-filter-chips {
-            display: flex;
-            background: var(--bg-card-subtle);
-            padding: 3px;
-            border-radius: var(--radius-sm);
-            gap: 2px;
-            border: 1px solid var(--border-subtle);
-            overflow-x: auto;
-        }
-
-        .category-chip {
-            background: transparent;
-            border: none;
-            padding: 6px 14px;
-            font-family: var(--font-body);
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            white-space: nowrap;
-        }
-
-        .category-chip.active {
-            background: var(--bg-card);
-            color: var(--text-heading);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-        }
-
-        [data-theme="dark"] .category-chip.active {
-            background: #1D2B24;
-            color: #FFFFFF;
-        }
-
-        /* Smart Search Status Line */
-        .search-feedback-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 16px;
-            min-height: 20px;
-        }
-
-        .search-feedback-bar strong {
-            color: var(--accent);
-        }
-
-        /* FAQ Accordion Stack */
-        .faq-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            width: 100%;
-        }
-
-        .faq-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            box-shadow: var(--shadow-card);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .faq-card:hover {
-            border-color: var(--accent);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .faq-card.open {
-            border-color: var(--accent);
-        }
-
-        .faq-trigger-btn {
-            width: 100%;
-            background: none;
-            border: none;
-            padding: 18px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            text-align: left;
-            outline: none;
-            gap: 16px;
-            color: inherit;
-        }
-
-        .faq-question-group {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex: 1;
-        }
-
-        .faq-category-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            background: var(--accent-subtle);
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .faq-category-icon svg {
-            width: 18px;
-            height: 18px;
-            stroke-width: 2;
-        }
-
-        .faq-text-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-
-        .faq-category-label {
-            font-size: 0.68rem;
-            font-weight: 700;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .faq-text-meta h3 {
-            margin: 0;
-            font-family: var(--font-heading);
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: var(--text-heading);
-            line-height: 1.4;
-        }
-
-        /* Keyword Highlight styling */
-        mark.faq-highlight {
-            background: var(--accent-subtle);
-            color: var(--accent);
-            padding: 1px 4px;
-            border-radius: 3px;
-            font-weight: 700;
-        }
-
-        .faq-chevron {
-            width: 18px;
-            height: 18px;
-            color: var(--text-muted);
-            transition: transform 0.25s ease, color 0.25s ease;
-            flex-shrink: 0;
-        }
-
-        .faq-card.open .faq-chevron {
-            transform: rotate(180deg);
-            color: var(--accent);
-        }
-
-        /* Accordion Body */
-        .faq-answer-collapse {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.25s ease;
-            background: var(--bg-card-subtle);
-            border-top: 1px solid transparent;
-        }
-
-        .faq-card.open .faq-answer-collapse {
-            grid-template-rows: 1fr;
-            border-top-color: var(--border-color);
-        }
-
-        .faq-answer-inner {
-            overflow: hidden;
-            padding: 0 20px;
-            transition: padding 0.25s ease;
-        }
-
-        .faq-card.open .faq-answer-inner {
-            padding: 18px 20px 20px;
-        }
-
-        .faq-answer-text {
-            color: var(--text-body);
-            font-size: 0.9rem;
-            line-height: 1.65;
-            margin: 0;
-        }
-
-        .faq-answer-text strong {
-            color: var(--text-heading);
-            font-weight: 600;
-        }
-
-        /* Pro-Tip Box */
-        .faq-tip-box {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-left: 3px solid var(--accent);
-            border-radius: var(--radius-sm);
-            padding: 12px 14px;
-            margin-top: 14px;
-            font-size: 0.84rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-
-        .faq-tip-icon {
-            width: 15px;
-            height: 15px;
-            color: var(--accent);
-            margin-top: 2px;
-            flex-shrink: 0;
-        }
-
-        .faq-tip-box strong {
-            color: var(--text-heading);
-        }
-
-        /* Smart Empty Results Box */
-        .faq-empty-state {
-            padding: 44px 24px;
-            text-align: center;
-            background: var(--bg-card);
-            border: 1px dashed var(--border-color);
-            border-radius: var(--radius-md);
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            display: none;
-        }
-
-        .faq-empty-state svg {
-            width: 36px;
-            height: 36px;
-            stroke-width: 1.5;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-
-        .smart-suggestion-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 14px;
-        }
-
-        .suggestion-pill {
-            background: var(--bg-card-subtle);
-            border: 1px solid var(--border-color);
-            color: var(--accent);
-            padding: 4px 12px;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .suggestion-pill:hover {
-            border-color: var(--accent);
-            background: var(--accent-subtle);
-        }
-
-        @media (max-width: 768px) {
-            .faq-master-container {
-                padding: 20px 14px 48px;
-            }
-
-            .faq-controls-bar {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .search-box-wrap {
-                max-width: 100%;
-            }
-
-            .faq-trigger-btn {
-                padding: 16px;
-            }
-        }
-    </style>
-    <script type="text/javascript">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Verified student FAQs, attendance regulations, examination schedules, administrative procedures, and campus guides — VenkySpace.">
+<meta name="theme-color" content="#121E2D">
+<title>Campus FAQs &amp; Helpdesk — VenkySpace</title>
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400..700&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Calm Navy Blue & Anti-Flash White Core (Matches Homepage & Syllabus) */
+  --bg:#F2F3F5;
+  --sf:#FFFFFF;
+  --sf2:#E8ECF1;
+  --ln:#E0E5EC;
+  --ln2:#CBD4DF;
+  --navy:#121E2D;
+  --navy2:#1C2E45;
+  --ink:#121E2D;
+  --tx:#364559;
+  --mu:#627286;
+  --ac:#2B5FBA;
+  --t1:#EAF0FA;
+  --t1i:#254B8E;
+  --sb:rgba(43,95,186,.15);
+  --fc:#2B5FBA;
+
+  --ver-bg:#E4F4EC;
+  --ver-ink:#176B4A;
+
+  /* Soft Pastel Category Tints */
+  --cat-acad-bg:#E4F4EC;
+  --cat-acad-ink:#176B4A;
+  --cat-exam-bg:#E9EFFA;
+  --cat-exam-ink:#24509E;
+  --cat-admin-bg:#F4EAF1;
+  --cat-admin-ink:#833967;
+  --cat-camp-bg:#F8EFE4;
+  --cat-camp-ink:#9C591E;
+
+  --sans:'Plus Jakarta Sans','Noto Sans Devanagari',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --shadow-card:0 2px 12px -6px rgba(18,30,45,.06);
+  --shadow-hover:0 12px 26px -14px rgba(18,30,45,.16);
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --bg:#0C141F;
+  --sf:#131E2D;
+  --sf2:#1A283A;
+  --ln:#213146;
+  --ln2:#2D415B;
+  --navy:#2B5FBA;
+  --navy2:#224E9B;
+  --ink:#F2F3F5;
+  --tx:#CBD5E1;
+  --mu:#94A3B8;
+  --ac:#70A5FA;
+  --t1:rgba(96,165,250,.14);
+  --t1i:#A5C8FD;
+  --sb:rgba(112,165,250,.20);
+  --fc:#70A5FA;
+
+  --ver-bg:rgba(52,211,153,.14);
+  --ver-ink:#5EE0AD;
+
+  --cat-acad-bg:rgba(52,211,153,.14);
+  --cat-acad-ink:#6EE7B7;
+  --cat-exam-bg:rgba(96,165,250,.15);
+  --cat-exam-ink:#93C5FD;
+  --cat-admin-bg:rgba(223,162,199,.15);
+  --cat-admin-ink:#DFA2C7;
+  --cat-camp-bg:rgba(245,158,11,.14);
+  --cat-camp-ink:#F7C576;
+
+  --shadow-card:0 4px 18px rgba(0,0,0,.35);
+  --shadow-hover:0 12px 26px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--fc);outline-offset:2px}
+.vs-ic{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* =========================================================================
+   SHELL + NAVY SIDEBAR (Matches Homepage & Syllabus)
+   ========================================================================= */
+.vs-shell{display:grid;grid-template-columns:268px minmax(0,1fr);align-items:start}
+.vs-sidebar{
+  --bw:#F2F3F4;--bg2:#93C5FD;
+  position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;
+  display:flex;flex-direction:column;padding:22px 14px 16px;
+  background:#121E2D;color:#B6C3D4;z-index:60;border-right:1px solid rgba(255,255,255,.06);
+  scrollbar-width:thin;scrollbar-color:rgba(242,243,244,.16) transparent;
+}
+.vs-sidebar::-webkit-scrollbar{width:5px}
+.vs-sidebar::-webkit-scrollbar-thumb{background:rgba(242,243,244,.16);border-radius:10px}
+.vs-side-top{display:flex;align-items:center;justify-content:space-between;padding:0 8px 24px}
+.vs-brand{display:inline-flex;align-items:baseline;gap:8px;line-height:1}
+.vs-brand b{font-weight:800;font-size:1.3rem;letter-spacing:-.02em;color:var(--bw)}
+.vs-brand b i{font-style:normal;color:#60A5FA}
+.vs-brand small{font-size:.75rem;font-weight:700;letter-spacing:.06em;color:var(--bg2)}
+.vs-nav-label{padding:0 12px 8px;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7C8FA6}
+.vs-nav{display:flex;flex-direction:column;gap:3px}
+.vs-nav a{
+  position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;
+  border-radius:10px;font-weight:500;color:#B6C3D4;transition:background-color .15s,color .15s;
+}
+.vs-nav a:hover{background:rgba(242,243,244,.07);color:#F2F3F4}
+.vs-nav a[aria-current=page]{background:rgba(242,243,244,.12);color:#F2F3F4;font-weight:600}
+.vs-nav a[aria-current=page]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:#60A5FA}
+.vs-nav-more{margin-top:22px}
+.vs-side-foot{margin-top:auto;padding:18px 12px 0;border-top:1px solid rgba(242,243,244,.09);font-size:.8125rem;color:#7C8FA6}
+.vs-side-foot b{display:block;color:#E2E8F0;font-weight:600}
+.vs-side-close{display:none;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;border:1px solid rgba(242,243,244,.16);background:transparent;color:#E2E8F0;cursor:pointer;line-height:0}
+.vs-backdrop{position:fixed;inset:0;z-index:55;background:rgba(12,20,31,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.vs-backdrop.on{opacity:1;visibility:visible;transition:opacity .3s}
+
+/* =========================================================================
+   FROSTED TOPBAR (No Theme Toggle Button)
+   ========================================================================= */
+.vs-main{min-width:0;overflow-x:clip}
+.vs-topbar{
+  --bw:var(--ink);--bg2:var(--ac);
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;min-height:64px;
+  padding:0 clamp(16px,3vw,40px);background:var(--bg);border-bottom:1px solid var(--ln);
+}
+@supports (background:color-mix(in srgb,red,blue)){
+  .vs-topbar{
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    -webkit-backdrop-filter:saturate(150%) blur(12px);backdrop-filter:saturate(150%) blur(12px);
+  }
+}
+.vs-icon-btn{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;line-height:0;border-radius:12px;border:1px solid var(--ln2);background:var(--sf);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.vs-icon-btn:hover{background:var(--sf2)}
+.vs-hamburger,.vs-topbar-brand{display:none}
+.vs-topbar-crumb{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:700;color:var(--ink)}
+.vs-topbar-crumb span{color:var(--mu);font-weight:500}
+.vs-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.vs-quick{display:flex;align-items:center;gap:4px}
+.vs-quick a{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:9px;
+  font-size:.875rem;font-weight:500;color:var(--mu);transition:color .15s,background .15s;
+}
+.vs-quick a:hover{color:var(--ink);background:var(--sf2)}
+.vs-quick a .vs-ic{width:16px;height:16px;opacity:.85}
+
+/* =========================================================================
+   MAIN CONTENT CONTAINER & LANGUAGE SWITCHER
+   ========================================================================= */
+.faq-master-container{max-width:980px;margin:0 auto;padding:28px clamp(16px,3vw,40px) 72px}
+
+.faq-nav-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:20px;flex-wrap:wrap;gap:10px;
+}
+.back-nav-btn{
+  display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;
+  background:var(--sf);border:1px solid var(--ln2);border-radius:999px;
+  font-size:.82rem;font-weight:700;color:var(--ink);
+  box-shadow:0 2px 8px -5px rgba(18,30,45,.12);
+  transition:border-color .15s,color .15s,transform .15s;
+}
+.back-nav-btn:hover{border-color:var(--ac);color:var(--ac);transform:translateX(-2px)}
+.back-nav-btn:active{transform:scale(.96)}
+
+/* Cute iOS 3-Way Language Switcher */
+.lang-switcher{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:4px;border-radius:999px;
+  background:var(--sf2);border:1px solid var(--ln);
+  box-shadow:0 2px 8px -6px rgba(18,30,45,.08);
+}
+.lang-btn{
+  border:0;background:transparent;cursor:pointer;
+  padding:6px 12px;border-radius:999px;
+  font-size:.76rem;font-weight:600;color:var(--mu);
+  line-height:1.15;white-space:nowrap;
+  transition:background-color .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.lang-btn:hover{color:var(--ink)}
+.lang-btn[aria-pressed="true"]{
+  background:var(--navy);color:#FFFFFF;font-weight:700;
+  box-shadow:0 3px 10px -4px rgba(18,30,45,.38);
+}
+[data-theme=dark] .lang-btn[aria-pressed="true"]{
+  background:var(--ac);color:#0C141F;
+}
+
+/* Cute iOS App-Style Hero Card */
+.vault-header{
+  display:flex;align-items:center;gap:18px;margin-bottom:22px;
+  padding:20px 22px;border-radius:22px;background:var(--sf);border:1px solid var(--ln);
+  box-shadow:var(--shadow-card);
+}
+.vs-hero-squircle{
+  width:62px;height:62px;border-radius:18px;flex:none;overflow:hidden;
+  box-shadow:0 10px 20px -12px rgba(18,30,45,.38);
+}
+.vs-hero-squircle svg{width:62px;height:62px;display:block}
+.vault-header-copy{min-width:0;flex:1}
+.vault-kicker-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:5px}
+.college-tag{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  background:var(--t1);color:var(--t1i);font-size:.7rem;font-weight:700;letter-spacing:.02em;
+}
+.faq-verified-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;
+  background:var(--ver-bg);color:var(--ver-ink);letter-spacing:.02em;
+}
+.faq-verified-pill svg{width:12px;height:12px;stroke-width:2.4}
+.vault-header h1{font:800 clamp(1.35rem,2.4vw,1.85rem)/1.18 var(--sans);letter-spacing:-.025em;color:var(--ink)}
+.vault-header p{margin-top:4px;font-size:.86rem;font-weight:500;color:var(--mu);max-width:680px}
+
+/* =========================================================================
+   iOS SEARCH BAR & SEGMENTED CONTROL
+   ========================================================================= */
+.faq-controls-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:14px;margin-bottom:14px;flex-wrap:wrap;
+}
+.search-box-wrap{position:relative;flex:1;max-width:390px;min-width:240px}
+.search-box-wrap input{
+  width:100%;height:42px;padding:0 38px 0 40px;
+  background:var(--sf);border:1px solid var(--ln2);border-radius:14px;
+  color:var(--ink);font-size:.86rem;font-weight:500;outline:none;
+  box-shadow:0 2px 8px -6px rgba(18,30,45,.08);
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.search-box-wrap input::placeholder{color:var(--mu);font-weight:400}
+.search-box-wrap input:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--sb)}
+.search-icon-svg{
+  position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;stroke:var(--mu);pointer-events:none;
+}
+.search-clear-btn{
+  position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;border-radius:50%;border:0;background:var(--sf2);
+  color:var(--mu);display:none;align-items:center;justify-content:center;cursor:pointer;padding:0;
+}
+.search-clear-btn:hover{color:var(--ink)}
+.search-clear-btn svg{width:12px;height:12px}
+
+/* iOS Segmented Control Pills */
+.category-filter-chips{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--sf2);padding:4px;border-radius:14px;border:1px solid var(--ln);
+  max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.category-filter-chips::-webkit-scrollbar{display:none}
+.category-chip{
+  background:transparent;border:none;padding:7px 13px;min-height:34px;
+  font-size:.77rem;font-weight:600;color:var(--mu);border-radius:10px;
+  cursor:pointer;transition:all .16s ease;white-space:nowrap;flex:none;
+}
+.category-chip:hover{color:var(--ink)}
+.category-chip.active{
+  background:var(--sf);color:var(--ink);font-weight:700;
+  box-shadow:0 2px 8px -3px rgba(18,30,45,.15);
+}
+
+.search-feedback-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.79rem;font-weight:500;color:var(--mu);
+  margin:0 2px 14px;min-height:20px;
+}
+.search-feedback-bar strong{color:var(--ac);font-weight:700}
+
+/* =========================================================================
+   CUTE iOS FAQ ACCORDION CARDS
+   ========================================================================= */
+.faq-stack{display:flex;flex-direction:column;gap:12px;width:100%}
+.faq-card{
+  background:var(--sf);border:1px solid var(--ln);border-radius:20px;
+  overflow:hidden;box-shadow:var(--shadow-card);
+  transition:border-color .18s ease,box-shadow .18s ease,transform .15s ease;
+}
+@media (hover:hover){
+  .faq-card:hover{border-color:var(--ln2);box-shadow:var(--shadow-hover)}
+}
+.faq-card.open{border-color:var(--ln2);box-shadow:var(--shadow-hover)}
+
+.faq-trigger-btn{
+  width:100%;background:none;border:none;padding:17px 18px;
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;text-align:left;outline:none;gap:14px;color:inherit;
+}
+.faq-question-group{display:flex;align-items:center;gap:13px;flex:1;min-width:0}
+
+.faq-category-icon{
+  width:40px;height:40px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.faq-category-icon.cat-academics{background:var(--cat-acad-bg);color:var(--cat-acad-ink)}
+.faq-category-icon.cat-exams{background:var(--cat-exam-bg);color:var(--cat-exam-ink)}
+.faq-category-icon.cat-admin{background:var(--cat-admin-bg);color:var(--cat-admin-ink)}
+.faq-category-icon.cat-campus{background:var(--cat-camp-bg);color:var(--cat-camp-ink)}
+.faq-category-icon svg{width:19px;height:19px;stroke-width:2}
+
+.faq-text-meta{display:flex;flex-direction:column;gap:3px;min-width:0}
+.faq-category-label{
+  display:inline-flex;align-self:flex-start;
+  font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:999px;
+  letter-spacing:.02em;
+}
+.faq-category-label.cat-academics{background:var(--cat-acad-bg);color:var(--cat-acad-ink)}
+.faq-category-label.cat-exams{background:var(--cat-exam-bg);color:var(--cat-exam-ink)}
+.faq-category-label.cat-admin{background:var(--cat-admin-bg);color:var(--cat-admin-ink)}
+.faq-category-label.cat-campus{background:var(--cat-camp-bg);color:var(--cat-camp-ink)}
+
+.faq-text-meta h3{
+  margin:0;font-size:.95rem;font-weight:700;color:var(--ink);line-height:1.42;
+}
+mark.faq-highlight{
+  background:var(--t1);color:var(--t1i);padding:1px 4px;border-radius:4px;font-weight:700;
+}
+
+.faq-chev-pill{
+  width:30px;height:30px;border-radius:50%;background:var(--sf2);
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:background-color .2s ease;
+}
+.faq-card.open .faq-chev-pill{background:var(--t1)}
+.faq-chevron{width:15px;height:15px;color:var(--mu);transition:transform .24s ease,color .2s ease}
+.faq-card.open .faq-chevron{transform:rotate(180deg);color:var(--ac)}
+
+/* Accordion Collapse */
+.faq-answer-collapse{
+  display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .24s ease;
+  background:var(--bg);
+  border-top:1px solid transparent;
+}
+.faq-card.open .faq-answer-collapse{
+  grid-template-rows:1fr;
+  border-top-color:var(--ln);
+}
+.faq-answer-inner{overflow:hidden;padding:0 18px;transition:padding .24s ease}
+.faq-card.open .faq-answer-inner{padding:16px 18px 18px}
+.faq-answer-text{color:var(--tx);font-size:.88rem;line-height:1.68;margin:0}
+.faq-answer-text strong{color:var(--ink);font-weight:700}
+
+/* Senior Pro-Tip Box */
+.faq-tip-box{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--sf);border:1px solid var(--ln);border-left:3px solid var(--ac);
+  border-radius:12px;padding:11px 13px;margin-top:12px;
+  font-size:.82rem;color:var(--mu);line-height:1.55;
+}
+.faq-tip-icon{width:15px;height:15px;color:var(--ac);margin-top:2px;flex-shrink:0}
+.faq-tip-box strong{color:var(--ink);font-weight:700}
+
+/* Empty State */
+.faq-empty-state{
+  padding:42px 22px;text-align:center;
+  background:var(--sf);border:1px dashed var(--ln2);border-radius:20px;
+  color:var(--mu);font-size:.9rem;display:none;
+}
+.faq-empty-state svg{width:34px;height:34px;stroke-width:1.6;color:var(--mu);margin-bottom:10px}
+.smart-suggestion-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.suggestion-pill{
+  background:var(--t1);border:1px solid transparent;color:var(--t1i);
+  padding:6px 13px;border-radius:999px;font-size:.76rem;font-weight:700;cursor:pointer;
+  transition:opacity .15s,transform .12s;
+}
+.suggestion-pill:hover{opacity:.88;transform:translateY(-1px)}
+
+/* Mobile-Only Floating Navy Pill Dock */
+.vs-mobile-dock{display:none}
+
+/* =========================================================================
+   TABLET & MOBILE DRAWER (<= 991px)
+   ========================================================================= */
+@media (max-width:991px){
+  .vs-shell{display:block}
+  .vs-sidebar{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);transform:translateX(-102%);visibility:hidden;transition:transform .3s cubic-bezier(.16,1,.3,1),visibility 0s .3s}
+  .vs-sidebar.is-open{transform:none;visibility:visible;box-shadow:8px 0 32px rgba(0,0,0,.45);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+  .vs-side-close{display:inline-flex}
+  .vs-topbar{gap:10px;min-height:54px;padding:7px 14px}
+  .vs-hamburger{display:inline-flex;width:38px;height:38px}
+  .vs-topbar-brand{display:inline-flex;margin-right:auto}
+  .vs-topbar-crumb{display:none}
+  .vs-quick{display:none}
+}
+
+/* =========================================================================
+   MOBILE-MAJORITY LAYOUT & FLOATING DOCK (<= 768px)
+   ========================================================================= */
+@media (max-width:768px){
+  .vs-brand b{font-size:1.15rem}
+  .vs-brand small{font-size:.66rem}
+  .faq-master-container{padding:14px 12px 108px}
+
+  .faq-nav-header{margin-bottom:14px;gap:8px}
+  .back-nav-btn{min-height:34px;padding:0 11px;font-size:.75rem}
+  .lang-switcher{padding:3px}
+  .lang-btn{padding:5px 10px;font-size:.72rem}
+
+  .vault-header{padding:14px;border-radius:18px;gap:12px;margin-bottom:16px}
+  .vs-hero-squircle,.vs-hero-squircle svg{width:50px;height:50px;border-radius:15px}
+  .vault-header h1{font-size:1.22rem}
+  .vault-header p{font-size:.77rem;line-height:1.45}
+
+  .faq-controls-bar{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:10px}
+  .search-box-wrap{max-width:100%}
+  .category-filter-chips{width:100%}
+  .category-chip{padding:6px 11px;font-size:.73rem}
+
+  .faq-stack{gap:10px}
+  .faq-card{border-radius:18px}
+  .faq-trigger-btn{padding:14px;gap:10px}
+  .faq-question-group{gap:11px;align-items:flex-start}
+  .faq-category-icon{width:34px;height:34px;border-radius:11px;margin-top:2px}
+  .faq-category-icon svg{width:16px;height:16px}
+  .faq-text-meta h3{font-size:.89rem}
+  .faq-chev-pill{width:26px;height:26px;margin-top:4px}
+  .faq-chevron{width:13px;height:13px}
+  .faq-answer-inner{padding:0 14px}
+  .faq-card.open .faq-answer-inner{padding:13px 14px 15px}
+  .faq-answer-text{font-size:.83rem}
+  .faq-tip-box{font-size:.78rem;padding:10px 11px}
+
+  /* Floating Rounded Navy Pill Bottom Dock (Matches Homepage & Syllabus) */
+  .vs-mobile-dock{
+    position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:52;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
+    padding:6px;border-radius:999px;
+    background:#121E2D;border:1px solid rgba(255,255,255,.1);
+    box-shadow:0 16px 36px -10px rgba(12,20,31,.55);
+  }
+  [data-theme=dark] .vs-mobile-dock{background:#18263A;border-color:rgba(255,255,255,.14)}
+  .vs-dock-item{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1;
+    min-height:44px;padding:4px 2px;border-radius:999px;
+    font-size:.6rem;font-weight:600;color:#9FB0C4;background:transparent;border:0;
+    transition:color .15s,background .15s,transform .1s;
+  }
+  .vs-dock-item svg{width:17px;height:17px;display:block;flex:none}
+  .vs-dock-item[aria-current=page]{background:#F2F3F4;color:#121E2D;font-weight:700}
+  .vs-dock-item:active{transform:scale(.95)}
+}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<script>
+try{
+  var t=localStorage.getItem('venky-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+}catch(e){}
+</script>
+<script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -653,621 +469,1061 @@
 </head>
 <body>
 
-    <!-- Minimalist Top Navigation -->
-    <header class="vault-topbar">
-        <a href="../index.html" class="topbar-brand">
-            <span class="brand-name">VenkySpace<span>.</span></span>
-            <span class="brand-sub">Campus FAQs Hub</span>
-        </a>
+<!-- Icon Sprite -->
+<svg width="0" height="0" style="position:absolute" focusable="false" aria-hidden="true"><defs>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-vault" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/><rect width="18" height="18" x="3" y="4" rx="2"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></symbol>
+<symbol id="i-campus" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M9 11h.01M15 11h.01"/></symbol>
+<symbol id="i-dash" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+</defs></svg>
 
-        <div class="topbar-right">
-            <!-- Minimalist Pill Theme Toggle Switch -->
-            <button class="theme-switch-btn" id="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle Theme" title="Toggle Light / Dark Mode">
-                <span class="switch-track">
-                    <span class="switch-thumb">
-                        <!-- Sun Icon for Light Mode -->
-                        <svg class="switch-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="4.5"></circle>
-                            <line x1="12" y1="1" x2="12" y2="4"></line>
-                            <line x1="12" y1="20" x2="12" y2="23"></line>
-                            <line x1="4.22" y1="4.22" x2="6.34" y2="6.34"></line>
-                            <line x1="17.66" y1="17.66" x2="19.78" y2="19.78"></line>
-                            <line x1="1" y1="12" x2="4" y2="12"></line>
-                            <line x1="20" y1="12" x2="23" y2="12"></line>
-                            <line x1="4.22" y1="19.78" x2="6.34" y2="17.66"></line>
-                            <line x1="17.66" y1="6.34" x2="19.78" y2="4.22"></line>
-                        </svg>
-                        <!-- Moon Icon for Dark Mode -->
-                        <svg class="switch-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                        </svg>
-                    </span>
-                </span>
-            </button>
-        </div>
+<div class="vs-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+<div class="vs-shell">
+
+  <!-- SIDEBAR (Desktop Sticky + Mobile Drawer) -->
+  <aside class="vs-sidebar" id="workspace-sidebar" aria-label="Academic Hub Sidebar">
+    <div class="vs-side-top">
+      <a href="../index.html" class="vs-brand" aria-label="VenkySpace Home"><b>VenkySpace<i>.</i></b><small>SVC DU</small></a>
+      <button class="vs-side-close" id="sidebar-close-btn" type="button" aria-label="Close navigation menu"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="vs-nav-label">Academic Hub</div>
+    <nav class="vs-nav" aria-label="Academic Hub">
+      <a href="../index.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-dash"/></svg>Dashboard</a>
+      <a href="pyqs.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-vault"/></svg>PYQs 10-Yr Vault</a>
+      <a href="syllabus.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-scroll"/></svg>UGCF Syllabus</a>
+      <a href="timetable.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-cal"/></svg>Time Table PDFs</a>
+      <a href="notes.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-pen"/></svg>Notes Vault</a>
+      <a href="officialwagroups.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Campus Groups</a>
+      <a href="campusfaq.html" aria-current="page"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-campus"/></svg>Campus FAQs</a>
+    </nav>
+    <div class="vs-nav-more">
+      <div class="vs-nav-label">Workspace</div>
+      <nav class="vs-nav" aria-label="Workspace">
+        <a href="profile.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-user"/></svg>Student Profile</a>
+        <a href="about.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-info"/></svg>About</a>
+        <a href="contact.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-mail"/></svg>Contact</a>
+      </nav>
+    </div>
+    <div class="vs-side-foot"><b>VenkySpace v1.5</b>Built for SVC Students</div>
+  </aside>
+
+  <div class="vs-main">
+
+    <!-- FROSTED TOPBAR (No Theme Switch Button) -->
+    <header class="vs-topbar">
+      <button class="vs-icon-btn vs-hamburger" id="mobile-hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="workspace-sidebar"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+      <a href="../index.html" class="vs-brand vs-topbar-brand" aria-label="VenkySpace Home"><b>VenkySpace<i>.</i></b><small>SVC DU</small></a>
+      <div class="vs-topbar-crumb"><span>Academic Hub</span> / <b>Campus FAQs</b></div>
+
+      <div class="vs-actions">
+        <nav class="vs-quick" aria-label="Quick links">
+          <a href="../index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="profile.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-user"/></svg>Profile</a>
+        </nav>
+      </div>
     </header>
 
     <div class="faq-master-container">
 
-        <!-- Top Navigation Bar -->
-        <div class="faq-nav-header">
-            <a href="../index.html" class="back-nav-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                <span>Back to Dashboard</span>
-            </a>
+      <!-- Top Navigation Bar + Language Selector -->
+      <div class="faq-nav-header">
+        <a href="../index.html" class="back-nav-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span id="ui-back-label">Dashboard</span>
+        </a>
+
+        <!-- iOS 3-Way Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Select FAQ Language">
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">English</button>
+          <button class="lang-btn" type="button" data-lang="hi" aria-pressed="false">हिंदी</button>
+          <button class="lang-btn" type="button" data-lang="hinglish" aria-pressed="false">Hinglish</button>
+        </div>
+      </div>
+
+      <!-- Cute iOS App-Style Hero Header -->
+      <header class="vault-header">
+        <div class="vs-hero-squircle" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <defs>
+              <linearGradient id="g-faq-hero" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#22354F"/>
+                <stop offset="100%" stop-color="#121E2D"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="18" fill="url(#g-faq-hero)"/>
+            <rect x="3" y="3" width="58" height="58" rx="15.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+            <g fill="none" stroke="#F2F3F5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 46h32"/>
+              <path d="M18 28h28"/>
+              <path d="M32 16 17 26h30L32 16z"/>
+              <path d="M21 28v18M28 28v18M36 28v18M43 28v18"/>
+            </g>
+          </svg>
+        </div>
+        <div class="vault-header-copy">
+          <div class="vault-kicker-row">
+            <span class="college-tag" id="ui-kicker">SVC &bull; Student Helpdesk</span>
             <span class="faq-verified-pill">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-                VERIFIED CAMPUS DIRECTORY
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+              <span id="ui-verified-text">Verified Directory</span>
             </span>
+          </div>
+          <h1 id="ui-hero-title">Campus FAQs &amp; Helpdesk</h1>
+          <p id="ui-hero-sub">Clear, verified answers for attendance rules, exams, admin counters, library access, and campus life.</p>
+        </div>
+      </header>
+
+      <!-- Search and Filter Toolbar -->
+      <div class="faq-controls-bar">
+        <div class="search-box-wrap">
+          <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="faq-search-input" placeholder="Search wifi, admit card, 66.6%, DTC, library…" autocomplete="off">
+          <button type="button" class="search-clear-btn" id="faq-clear-btn" aria-label="Clear Search" title="Clear Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
         </div>
 
-        <!-- Hero Header -->
-        <header class="vault-header">
-            <span class="college-tag">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
-                Venky • Student Helpdesk
-            </span>
-            <h1>Campus FAQs &amp; Student Helpdesk</h1>
-            <p>Clear, verified resolutions for academic regulations, examination notifications, administrative procedures, and campus facilities.</p>
-        </header>
-
-        <!-- Search and Filter Toolbar -->
-        <div class="faq-controls-bar">
-            <div class="search-box-wrap">
-                <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                <input type="text" id="faq-search-input" placeholder="Search anything (e.g. wifi, admit card, 66.6%, DTC, library)..." autocomplete="off">
-                <button type="button" class="search-clear-btn" id="faq-clear-btn" title="Clear Search">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </button>
-            </div>
-
-            <div class="category-filter-chips">
-                <button class="category-chip active" data-category="all">All Questions</button>
-                <button class="category-chip" data-category="Academics">Academics</button>
-                <button class="category-chip" data-category="Exams">Exams &amp; Marks</button>
-                <button class="category-chip" data-category="Admin">Administration</button>
-                <button class="category-chip" data-category="Campus">Campus Life</button>
-            </div>
+        <div class="category-filter-chips" role="tablist" aria-label="Filter FAQs by category">
+          <button class="category-chip active" type="button" data-category="all">All</button>
+          <button class="category-chip" type="button" data-category="Academics">Academics</button>
+          <button class="category-chip" type="button" data-category="Exams">Exams &amp; Marks</button>
+          <button class="category-chip" type="button" data-category="Admin">Administration</button>
+          <button class="category-chip" type="button" data-category="Campus">Campus Life</button>
         </div>
+      </div>
 
-        <!-- Dynamic Feedback Text when searching -->
-        <div class="search-feedback-bar" id="search-feedback"></div>
+      <!-- Dynamic Feedback Text when searching -->
+      <div class="search-feedback-bar" id="search-feedback"></div>
 
-        <!-- Master FAQ Stack List (Populated via JS) -->
-        <div class="faq-stack" id="faq-container"></div>
+      <!-- Master FAQ Stack List -->
+      <div class="faq-stack" id="faq-container"></div>
 
-        <!-- Smart Empty Results Message with suggestions -->
-        <div class="faq-empty-state" id="faq-empty">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <p id="empty-query-msg">No exact questions found.</p>
-            <div class="smart-suggestion-row">
-                <span style="font-size: 0.8rem;">Try quick topics:</span>
-                <button class="suggestion-pill" data-query="wifi">Wi-Fi &amp; MyDU</button>
-                <button class="suggestion-pill" data-query="attendance">66.6% Attendance</button>
-                <button class="suggestion-pill" data-query="admit card">Admit Card</button>
-                <button class="suggestion-pill" data-query="verification">Document Verification</button>
-                <button class="suggestion-pill" data-query="library">Library &amp; Fines</button>
-            </div>
+      <!-- Smart Empty Results Message -->
+      <div class="faq-empty-state" id="faq-empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <p id="empty-query-msg">No exact questions found.</p>
+        <div class="smart-suggestion-row">
+          <span id="ui-try-topics" style="font-size: 0.78rem;">Try quick topics:</span>
+          <button class="suggestion-pill" type="button" data-query="wifi">Wi-Fi &amp; MyDU</button>
+          <button class="suggestion-pill" type="button" data-query="attendance">66.6% Attendance</button>
+          <button class="suggestion-pill" type="button" data-query="admit card">Admit Card</button>
+          <button class="suggestion-pill" type="button" data-query="verification">Document Verification</button>
+          <button class="suggestion-pill" type="button" data-query="library">Library &amp; Fines</button>
         </div>
+      </div>
 
     </div>
+  </div>
+</div>
 
-    <!-- =========================================================================
-         ⭐ NON-CODER FRIENDLY FAQ DATA ENGINE WITH SMART SEARCH ⭐
-         ========================================================================= -->
-    <script>
-        /*
-          TO ADD OR EDIT FAQs:
-          - category: "Academics", "Exams", "Admin", or "Campus"
-          - question: The question title
-          - answer: Detailed explanation (supports **bold text**)
-          - tip: A senior pro-tip (or leave as "" if none)
-          - keywords: Search keywords to make it easy to find
-        */
-        const faqData = [
-            {
-                category: "Campus",
-                question: "Does the college provide Wi-Fi facilities?",
-                answer: "Yes, Venky is fully equipped with Wi-Fi facilities across campus. However, connection speeds may vary depending on your specific location.",
-                tip: "The Maggi Point, the ICT Hotspot area, and the Foyer generally have the strongest connectivity.",
-                keywords: "wifi wifiso wi-fi internet eduroam net network computer lab password login ict hotspot connect connection speed"
-            },
-            { 
-                category: "Campus", 
-                question: "What is the password for the college Wi-Fi?",
-                answer: "For network security and privacy reasons, the official Wi-Fi password cannot be published online. However, you can ask your department classmates, seniors, or lab attendants on campus for the network credentials.",
-                tip: "You can also connect to the 'MyDU' Wi-Fi network using your official college email ID and password provided by the administration.",
-                keywords: "wifi wifiso wi-fi internet eduroam net network computer lab password login ict hotspot connect connection credential credentials mydu"
-            },
-            {
-                category: "Academics",
-                question: "Is the 66.6% attendance rule strictly enforced at Venky?",
-                answer: "Yes. According to Delhi University regulations, a minimum of 66.6% attendance is mandatory to remain eligible for semester examinations. While the college administration, under the Principal's discretion, may grant relaxations on a case-by-case basis, this is subject to strict institutional criteria and is never guaranteed. If your attendance falls severely below the required threshold, you risk being detained from appearing in your third Discipline Specific Core (DSC) examination.",
-                tip: "If you actively participate in college societies (such as Verve, Nexus, or Expressions), ensure your Teacher-in-Charge submits your official ECA duty slips on time to claim attendance waivers.",
-                keywords: "attendance attendence attend shortage detained detain 66.6% 75% percent medical undertaking leave absent society waiver duty slip dsc relaxation"
-            },
-            {
-                category: "Exams",
-                question: "What happens if I miss my Internal Assessment (IA) tests or assignments?",
-                answer: "Missing an IA test, assignment, or presentation directly lowers your Internal Assessment (IA) and Continuous Assessment (CA) scores. While retests are occasionally permitted under valid medical or emergency circumstances, it is strongly advised to appear on the primary scheduled date. Deadlines for assignments and presentations are determined strictly by individual subject teachers.",
-                tip: "Always retain a timestamped email or digital copy of your assignment submissions as proof in case of any discrepancy.",
-                keywords: "internal assessment ia ca test marks assignment presentation exam missed retest fail score re-exam continuous assessment"
-            },
-            {
-                category: "Exams",
-                question: "Where and when do we collect physical admit cards before examinations?",
-                answer: "Physical admit cards are typically disbursed **3 to 5 days prior to the commencement of theory exams**. The administration releases a counter schedule on college notice boards. You must ensure all pending fee and library dues are cleared before collecting and getting your admit card stamped at your department's counter in the Admin Block.",
-                tip: "Keep your student ID card or recent college fee receipt handy when standing in the counter queue to expedite verification.",
-                keywords: "admit card hall ticket hallticket entry card exam slip verification counter admin block stamped collection dates"
-            },
-            {
-                category: "Academics",
-                question: "Can I change my allotted GE, SEC, VAC, and AEC subjects in the next semester?",
-                answer: "Yes, students can change their Generic Elective (GE), Skill Enhancement Course (SEC), and Value Addition Course (VAC) subjects in subsequent semesters. Under DU NEP guidelines, SEC and VAC papers change every semester. For GE, students have the option either to continue with the discipline or switch to a new one. However, Ability Enhancement Courses (AEC)—such as Environmental Science (EVS) or an Indian Language—are allotted systematically by the college, and students cannot change them.",
-                tip: "Submit your elective preference forms promptly on the day the portal opens, as popular lab-based SEC and VAC courses fill up quickly.",
-                keywords: "ge sec vac aec elective subject paper allocation preference ranking form optional course change semester nep"
-            },
-            {
-                category: "Campus",
-                question: "Can Previous Year Question (PYQ) booklets be issued from the library?",
-                answer: "No, physical PYQ booklets cannot be issued for home checkout from the library. However, you can easily access, view, and download previous years' question papers on the **VenkySpace PYQs Vault**.",
-                tip: "You can consult physical reference question banks within the library reading hall during operational hours.",
-                keywords: "pyq pyqs previous year question paper library booklet issue download papers exams past papers question bank"
-            },
-            { 
-                category: "Campus",
-                question: "What are the opening and closing timings of the library?",
-                answer: "Under regular schedules, the library remains open from **9:00 AM to 4:30 PM** on all working weekdays. Timings are often extended during examination periods to facilitate student preparation.",
-                tip: "Arrive early during exam weeks to secure quiet study spaces and reading desks with charging points.",
-                keywords: "library timing timings opening closing hours schedule open close reading room working days"
-            },
-            {
-                category: "Campus",
-                question: "Is it safe to leave bags outside the library?",
-                answer: "Yes, dedicated bag racks are provided outside the library entrance. Security guards are deployed nearby and the entire area is monitored by 24/7 CCTV surveillance. However, leaving your bag on the racks while heading outside campus or attending lectures elsewhere is strictly prohibited.",
-                tip: "Always take your valuables—such as laptops, phones, and wallets—inside the library reading hall with you.",
-                keywords: "library bags luggage property counter racks security cctv safety belongings valuables"
-            },
-            { 
-                category: "Campus",
-                question: "Does the college have a digital library or an online catalogue?",
-                answer: "The library does not offer an online digital library for full-text downloads; however, a QR code system and OPAC terminal are available at the entrance. Scanning the QR code allows you to search the library inventory and pinpoint the exact stack, row, and shelf location of any book.",
-                tip: "Note down the call number and rack code from the digital search before entering the book stacks to quickly find your text.",
-                keywords: "digital library online catalogue catalog qr code search opac book stack rack locator shelf accession"
-            },
-            { 
-                category: "Campus",
-                question: "What rules and etiquette must be followed inside the library?",
-                answer: "Upon entering, you must enter your details and entry time in the student register at the front counter, and record your exit time when leaving. Mobile phones must be kept on silent mode at all times, absolute silence must be maintained in all reading sections.",
-                tip: "Keep your student ID card handy, as library personnel conduct periodic identity checks inside the reading rooms.",
-                keywords: "library rules etiquette entry register silent bag regulations guidelines student id decorum silence"
-            },
-            { 
-                category: "Exams",
-                question: "When will admit cards be released, and how can students get them?",
-                answer: "Admit cards are released online as per the schedule announced by Delhi University. Once you have submitted your examination form and cleared dues, your admit card will become available on the **Samarth Student Portal**. After downloading and printing it, you must visit the college admin office to get it physically verified and stamped. Carrying a verified admit card is mandatory for entry into the examination hall.",
-                tip: "Print at least two copies of your admit card—one to get stamped for the examination hall and a spare copy for your personal records.",
-                keywords: "admit card release date samarth portal download hall ticket verification stamp exam entry hall"
-            },
-            { 
-                category: "Exams",
-                question: "Where can I find the official examination datesheet?",
-                answer: "Delhi University releases a tentative datesheet on its exam portal several weeks before exams, followed by the finalized schedule. Because the university datesheet spans all courses and semesters and can be difficult to navigate, VenkySpace organizes, filters, and publishes course-specific dates on our platform as soon as they are announced.",
-                tip: "Always verify your Unique Paper Codes (UPC) against your examination form to ensure you note the exact exam dates and sessions.",
-                keywords: "datesheet date sheet exam schedule time table upc tentative final timetable du portal examination"
-            },
-            {
-                category: "Admin",
-                question: "Can I enter the college campus without an ID card if I forgot or misplaced it?",
-                answer: "Entry into the college without a student ID card is generally restricted for security reasons. However, if you have temporarily misplaced or forgotten your card, security personnel may allow entry upon presenting a valid government ID (such as an Aadhaar Card) alongside a physical or digital copy of your college fee receipt or ID acknowledgment slip.",
-                tip: "Save a clear PDF copy of your latest college fee receipt on your phone for emergency verification at the security gates.",
-                keywords: "id card entry gate security forgot lost misplaced aadhaar fee receipt entry pass verification"
-            },
-            {
-                category: "Admin",
-                question: "What are the working hours of the college admin office?",
-                answer: "The college admin office is open for student queries and submissions from **10:00 AM to 4:30 PM** on all operational working days (Monday through Friday). Staff observe a daily lunch break during this period. The administrative block remains closed on Saturdays, Sundays, and gazetted holidays.",
-                tip: "Visit the counters between 10:30 AM and 12:30 PM to avoid long queues during peak afternoon hours.",
-                keywords: "admin office timings working hours schedule windows lunch break open close administrative block counters"
-            },
-            { 
-                category: "Admin",
-                question: "Which window or counter is assigned for different tasks and courses?",
-                answer: "Different counters in the Admin Block are dedicated to specific streams (Arts, Commerce, Science) and specific student services (Admissions, Fee Inquiries, Examination Verification, and DTC Concessions). Clear directional boards and course allocations are posted prominently above each window.",
-                tip: "Check the master notice board next to Window 1 before queuing up, as counter assignments occasionally adjust during high-volume periods.",
-                keywords: "window counter admin block token course department inquiries submission marksheet verification allocation"
-            },
-            { 
-                category: "Admin",
-                question: "What is the complete procedure to get a DTC student concession bus pass?",
-                answer: "First, collect a DTC Student Bus Concession application form from any DTC bus depot (preferably the DU South Campus depot). Fill it out neatly in capital letters, affix a passport-sized photograph, and sign across the form and photo. Attach photocopies of your Aadhaar Card, college ID card, and DU admission fee receipt, then submit the packet at Admin Window 7 (or your department window) for signature and the college stamp. Finally, take the stamped form back to the DTC depot with the required concessional fare (₹115 for 1 month or ₹515 for up to 5 months) to get your photo clicked and receive your pass.",
-                tip: "Carry exact cash to the bus depot counter to prevent unnecessary delays when issuing your pass.",
-                keywords: "dtc bus pass concession student pass transport commute route depot attestation fare travel bus concession"
-            },
-            {
-                category: "Admin",
-                question: "When will physical document verification take place for 1st-semester students?",
-                answer: "Physical document verification for newly enrolled first-semester students is conducted according to official circulars issued by the college. This process typically takes place between **October and November** following the conclusion of CSAS admission rounds. Students should monitor their college email and official portal notifications for their specific department dates.",
-                tip: "Check the college notice boards regularly during your first semester so you do not miss your department's designated verification date.",
-                keywords: "document verification 1st sem first year freshers schedule dates physical verification csas admission"
-            },
-            {
-                category: "Admin",
-                question: "What is the process for physical document verification?",
-                answer: "On your assigned verification day, you will present your original academic credentials, identity proofs, and category certificates alongside a set of self-attested photocopies to your department's verification committee. Faculty members cross-examine the originals against the uploaded admission data to confirm your enrollment.",
-                tip: "Arrange all certificates in the exact sequence outlined in the official college circular to speed up your verification desk review.",
-                keywords: "document verification procedure process steps originals photocopies admission confirmation committee desk"
-            },
-            { 
-                category: "Admin",
-                question: "Where does document verification take place on campus?",
-                answer: "Document verification is held inside the college Admin Block or designated seminar rooms and departmental classrooms. Exact room numbers and stream-wise venues are posted on the main foyer notice board on the morning of verification.",
-                tip: "Report to campus 15 to 20 minutes prior to your slot to check your department's assigned room on the foyer board.",
-                keywords: "document verification location venue room admin block seminar hall foyer where verification desk"
-            },
-            { 
-                category: "Admin",
-                question: "Which documents are required for physical document verification?",
-                answer: "Students generally must bring original certificates and self-attested photocopies of: (1) NTA CUET Registration Form, (2) NTA CUET Admit Card, (3) NTA CUET Score Card, (4) CSAS Admission Registration Form, (5) CSAS Seat Allocation Letter, (6) College Admission Fee Receipt, (7) Class 10th Marksheet & Passing Certificate (from DigiLocker or Board original), (8) Class 12th Marksheet, (9) Provisional Certificate, (10) Character Certificate, (11) Class 12th Admit Card, (12) Category Certificate (SC/ST/PwBD/EWS/CW/KM/ECA/Sports, if applicable), (13) Valid OBC (Non-Creamy Layer) Certificate for the relevant financial year, (14) Mandatory Hindi passing self-certificate (if applicable), (15) Two recent passport-sized photographs, (16) Anti-Ragging Undertaking forms, and (17) Self-attested copies of passport and visa (for foreign students). *Caution: This list is tentative; always verify against the final checklist in the official college notice.*",
-                tip: "Prepare two complete sets of self-attested photocopies in separate folders along with all original documents to ensure an effortless verification.",
-                keywords: "documents required verification checklist cuet csas 10th 12th marksheet character provisional caste certificate obc ews undertaking nta"
-            },
-            {
-                category: "Campus",
-                question: "How do I issue books from the SVC Library?",
-                answer: "To borrow books, you must first register your membership at the library circulation counter using your college student ID card. Membership registration is completely free. Once registered, undergraduate students can borrow 3 to 4 books simultaneously for the prescribed lending period.",
-                tip: "Keep track of due dates stamped on the date slip inside each book, and renew them in advance to prevent overdue fines.",
-                keywords: "library books issue borrow return circulation counter lending book slip id card renewal reading room"
-            },
-            { 
-                category: "Campus",
-                question: "What is the book return deadline, and how much is the fine for late returns?",
-                answer: "When a book is issued, the librarian stamps the designated return date on the book's due slip (typically a 14-day loan period). If you return the book past the deadline without prior renewal, an overdue fine of ₹1 per day per book is charged.",
-                tip: "If you still need the book, visit the circulation desk before the due date to renew it, provided no other student has placed a hold on it.",
-                keywords: "library fine overdue late fee return date book deadline renewal charges penalty loan period"
-            }, 
-        ];
+<!-- Mobile-Only Floating Navy Pill Dock (Matches Homepage & Syllabus) -->
+<nav class="vs-mobile-dock" aria-label="Quick Mobile Navigation">
+  <a class="vs-dock-item" href="../index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+  </a>
+  <a class="vs-dock-item" href="pyqs.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+    <span>PYQs</span>
+  </a>
+  <a class="vs-dock-item" href="syllabus.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>Syllabus</span>
+  </a>
+  <a class="vs-dock-item" href="timetable.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+    <span>Timetable</span>
+  </a>
+  <a class="vs-dock-item" href="profile.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+    <span>Profile</span>
+  </a>
+</nav>
 
-        /* =========================================================================
-           SMART FUZZY SEARCH ENGINE (TOLERATES TYPOS, MISSING SPACES & SYNONYMS)
-           ========================================================================= */
+<script>
+const UI_STRINGS = {
+    en: {
+        back: "Dashboard",
+        kicker: "SVC • Student Helpdesk",
+        verified: "Verified Directory",
+        title: "Campus FAQs & Helpdesk",
+        subtitle: "Clear, verified answers for attendance rules, exams, admin counters, library access, and campus life.",
+        placeholder: "Search wifi, admit card, 66.6%, DTC, library…",
+        cats: { all: "All", Academics: "Academics", Exams: "Exams & Marks", Admin: "Administration", Campus: "Campus Life" },
+        tipLabel: "Senior Pro-Tip:",
+        showingAll: (n) => `Showing all ${n} verified answers`,
+        foundPrefix: "Found",
+        foundMid: (n) => ` smart match${n === 1 ? '' : 'es'} for "`,
+        foundEnd: '"',
+        emptyQuery: (q) => `No matching questions found for "${q}".`,
+        emptyCat: "No questions found in this category.",
+        tryTopics: "Try quick topics:"
+    },
+    hi: {
+        back: "डैशबोर्ड",
+        kicker: "SVC • छात्र सहायता केंद्र",
+        verified: "सत्यापित निर्देशिका",
+        title: "कैंपस FAQs और हेल्पडेस्क",
+        subtitle: "अटेंडेंस नियम, परीक्षा, एडमिन ऑफिस, लाइब्रेरी और कैंपस सुविधाओं से जुड़े हर सवाल का सटीक जवाब।",
+        placeholder: "Wi-Fi, एडमिट कार्ड, 66.6%, बस पास, लाइब्रेरी खोजें…",
+        cats: { all: "सभी", Academics: "पढ़ाई (Academics)", Exams: "परीक्षा व अंक", Admin: "एडमिन व दस्तावेज़", Campus: "कैंपस लाइफ" },
+        tipLabel: "सीनियर प्रो-टिप:",
+        showingAll: (n) => `सभी ${n} सत्यापित उत्तर दिखाए जा रहे हैं`,
+        foundPrefix: "कुल",
+        foundMid: () => ` मिलते-जुलते उत्तर मिले: "`,
+        foundEnd: '"',
+        emptyQuery: (q) => `"${q}" से जुड़ा कोई सवाल नहीं मिला।`,
+        emptyCat: "इस श्रेणी में कोई सवाल नहीं मिला।",
+        tryTopics: "ये विषय आज़माएँ:"
+    },
+    hinglish: {
+        back: "Dashboard",
+        kicker: "SVC • Student Helpdesk",
+        verified: "Verified Guide",
+        title: "Campus FAQs & Helpdesk",
+        subtitle: "Attendance rules, exams, admin windows, library aur campus life ke saare practical answers ek jagah.",
+        placeholder: "Search karo (jaise wifi, admit card, 66.6%, DTC, library)…",
+        cats: { all: "Sabhi", Academics: "Academics", Exams: "Exams & Marks", Admin: "Admin Office", Campus: "Campus Life" },
+        tipLabel: "Senior Pro-Tip:",
+        showingAll: (n) => `Sabhi ${n} verified answers dikh rahe hain`,
+        foundPrefix: "Total",
+        foundMid: (n) => ` match${n === 1 ? '' : 'es'} mile for "`,
+        foundEnd: '"',
+        emptyQuery: (q) => `"${q}" se match karta koi question nahi mila.`,
+        emptyCat: "Is category mein koi question nahi mila.",
+        tryTopics: "Ye quick topics try karo:"
+    }
+};
 
-        // Built-in College Synonyms Dictionary
-        const synonymDictionary = {
-            "wifi": ["wifiso", "wi-fi", "wi fi", "internet", "eduroam", "net", "network", "ict", "hotspot", "online", "mydu"],
-            "wifiso": ["wifi", "eduroam", "internet"],
-            "internet": ["wifi", "eduroam", "net", "network"],
-            "eduroam": ["wifi", "internet", "login"],
-            "admit": ["hall ticket", "hallticket", "admitcard", "exam card", "roll number", "entry card"],
-            "hallticket": ["admit card", "hall ticket"],
-            "attendance": ["attendence", "shortage", "detained", "detain", "66.6%", "75%", "medical", "undertaking", "short"],
-            "attendence": ["attendance", "75%", "66.6%"],
-            "internal": ["ia", "assignment", "ca", "retest", "test", "marks"],
-            "marks": ["score", "grade", "cgpa", "sgpa", "internal", "result", "ia"],
-            "canteen": ["food", "dosa", "coffee", "lunch", "meals", "nescafe", "maggi point"],
-            "library": ["books", "reading room", "issue", "jstor", "fine", "opac", "catalogue"],
-            "verification": ["documents", "csas", "cuet", "admission", "attestation", "10th", "12th"],
-            "travel": ["bus pass", "dtc", "metro", "railway concession", "transport"]
-        };
-
-        // Utility: Normalize text (removes special chars and extra spaces)
-        function cleanString(str) {
-            return (str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const faqData = [
+    {
+        category: "Campus",
+        keywords: "wifi wifiso wi-fi internet eduroam net network computer lab password login ict hotspot connect connection speed",
+        en: {
+            question: "Does the college provide Wi-Fi facilities?",
+            answer: "Yes, Venky is fully equipped with Wi-Fi facilities across campus. However, connection speeds may vary depending on your specific location.",
+            tip: "The Maggi Point, the ICT Hotspot area, and the Foyer generally have the strongest connectivity."
+        },
+        hi: {
+            question: "क्या कॉलेज में वाई-फाई (Wi-Fi) की सुविधा उपलब्ध है?",
+            answer: "जी हाँ, वेंकी के पूरे कैंपस में वाई-फाई की सुविधा उपलब्ध है। हालांकि, आपकी लोकेशन के अनुसार इंटरनेट की स्पीड कम या ज़्यादा हो सकती है।",
+            tip: "मैगी पॉइंट, ICT हॉटस्पॉट क्षेत्र और फ़ॉयर (Foyer) में आमतौर पर सबसे अच्छा सिग्नल मिलता है।"
+        },
+        hinglish: {
+            question: "Kya college campus mein Wi-Fi milta hai?",
+            answer: "Haan, Venky ke poore campus mein Wi-Fi available hai. Bas aapki location ke hisaab se speed thodi kam ya zyada ho sakti hai.",
+            tip: "Maggi Point, ICT Hotspot area aur Foyer ke aas-paas sabse tez Wi-Fi chalta hai."
         }
-
-        // Levenshtein Distance for typo detection
-        function getLevenshteinDistance(a, b) {
-            if (a.length === 0) return b.length;
-            if (b.length === 0) return a.length;
-            const matrix = [];
-            for (let i = 0; i <= b.length; i++) matrix[i] = [i];
-            for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
-
-            for (let i = 1; i <= b.length; i++) {
-                for (let j = 1; j <= a.length; j++) {
-                    if (b.charAt(i - 1) === a.charAt(j - 1)) {
-                        matrix[i][j] = matrix[i - 1][j - 1];
-                    } else {
-                        matrix[i][j] = Math.min(
-                            matrix[i - 1][j - 1] + 1, // substitution
-                            matrix[i][j - 1] + 1,     // insertion
-                            matrix[i - 1][j] + 1      // deletion
-                        );
-                    }
-                }
-            }
-            return matrix[b.length][a.length];
+    },
+    {
+        category: "Campus",
+        keywords: "wifi wifiso wi-fi internet eduroam net network computer lab password login ict hotspot connect connection credential credentials mydu",
+        en: {
+            question: "What is the password for the college Wi-Fi?",
+            answer: "For network security and privacy reasons, the official Wi-Fi password cannot be published online. However, you can ask your department classmates, seniors, or lab attendants on campus for the network credentials.",
+            tip: "You can also connect to the 'MyDU' Wi-Fi network using your official college email ID and password provided by the administration."
+        },
+        hi: {
+            question: "कॉलेज वाई-फाई का पासवर्ड क्या है?",
+            answer: "नेटवर्क सुरक्षा और गोपनीयता कारणों से कॉलेज वाई-फाई का पासवर्ड ऑनलाइन साझा नहीं किया जा सकता। आप कैंपस में अपने क्लासमेट्स, सीनियर्स या लैब अटेंडेंट से वाई-फाई की जानकारी पूछ सकते हैं।",
+            tip: "आप प्रशासन द्वारा दी गई अपनी आधिकारिक कॉलेज ईमेल आईडी और पासवर्ड का उपयोग करके **'MyDU'** वाई-फाई नेटवर्क से भी जुड़ सकते हैं।"
+        },
+        hinglish: {
+            question: "College Wi-Fi ka password kya hai?",
+            answer: "Security aur privacy ki wajah se official Wi-Fi password online post nahi kar sakte. Lekin campus mein aap apne department ke classmates, seniors ya lab attendant se password pooch sakte ho.",
+            tip: "Aap apne official college email ID aur password se **'MyDU'** Wi-Fi network par bhi direct login kar sakte ho."
         }
-
-        // Check if query word fuzzy-matches a target word
-        function isFuzzyMatchWord(queryWord, targetWord) {
-            const q = cleanString(queryWord);
-            const t = cleanString(targetWord);
-            if (!q || !t) return false;
-
-            // Direct substring or inclusion
-            if (t.includes(q) || q.includes(t)) return true;
-
-            // For words 4+ chars long, allow 1-2 character edits
-            const maxEdits = q.length > 5 ? 2 : 1;
-            if (Math.abs(q.length - t.length) <= maxEdits) {
-                if (getLevenshteinDistance(q, t) <= maxEdits) {
-                    return true;
-                }
-            }
-            return false;
+    },
+    {
+        category: "Academics",
+        keywords: "attendance attendence attend shortage detained detain 66.6% 75% percent medical undertaking leave absent society waiver duty slip dsc relaxation",
+        en: {
+            question: "Is the 66.6% attendance rule strictly enforced at Venky?",
+            answer: "Yes. According to Delhi University regulations, a minimum of 66.6% attendance is mandatory to remain eligible for semester examinations. While the college administration, under the Principal's discretion, may grant relaxations on a case-by-case basis, this is subject to strict institutional criteria and is never guaranteed. If your attendance falls severely below the required threshold, you risk being detained from appearing in your third Discipline Specific Core (DSC) examination.",
+            tip: "If you actively participate in college societies (such as Verve, Nexus, or Expressions), ensure your Teacher-in-Charge submits your official ECA duty slips on time to claim attendance waivers."
+        },
+        hi: {
+            question: "क्या वेंकी में 66.6% अटेंडेंस का नियम सख्ती से लागू होता है?",
+            answer: "जी हाँ। दिल्ली विश्वविद्यालय के नियमों के अनुसार, सेमेस्टर परीक्षाओं में बैठने के लिए न्यूनतम **66.6% अटेंडेंस** अनिवार्य है। यद्यपि प्रिंसिपल के विवेक पर विशेष परिस्थितियों में कुछ छूट मिल सकती है, लेकिन यह कड़े नियमों पर निर्भर करती है और इसकी कोई गारंटी नहीं होती। यदि आपकी अटेंडेंस बहुत कम रह जाती है, तो आपको तीसरे DSC पेपर की परीक्षा से रोका (Detain) जा सकता है।",
+            tip: "यदि आप कॉलेज की किसी सोसाइटी (जैसे Verve, Nexus या Expressions) में सक्रिय हैं, तो अटेंडेंस छूट पाने के लिए अपने टीचर-इन-चार्ज से समय पर आधिकारिक ECA ड्यूटी स्लिप जमा करवाएं।"
+        },
+        hinglish: {
+            question: "Kya Venky mein 66.6% attendance rule strictly follow hota hai?",
+            answer: "Haan, bilkul. DU rules ke hisaab se semester exams dene ke liye kam se kam **66.6% attendance** zaroori hai. Kabhi-kabhi Principal ke discretion par genuine cases mein thodi relaxation mil jaati hai, par iski koi guarantee nahi hoti. Agar attendance bahut kam hui, toh aapko teesre DSC exam se detain kiya ja sakta hai.",
+            tip: "Agar aap college societies (jaise Verve, Nexus, Expressions) mein active ho, toh apne Teacher-in-Charge se time par ECA duty slips submit karwana mat bhoolna."
         }
+    },
+    {
+        category: "Exams",
+        keywords: "internal assessment ia ca test marks assignment presentation exam missed retest fail score re-exam continuous assessment",
+        en: {
+            question: "What happens if I miss my Internal Assessment (IA) tests or assignments?",
+            answer: "Missing an IA test, assignment, or presentation directly lowers your Internal Assessment (IA) and Continuous Assessment (CA) scores. While retests are occasionally permitted under valid medical or emergency circumstances, it is strongly advised to appear on the primary scheduled date. Deadlines for assignments and presentations are determined strictly by individual subject teachers.",
+            tip: "Always retain a timestamped email or digital copy of your assignment submissions as proof in case of any discrepancy."
+        },
+        hi: {
+            question: "अगर मेरी इंटरनल असेसमेंट (IA) परीक्षा या असाइनमेंट छूट जाए तो क्या होगा?",
+            answer: "IA टेस्ट, असाइनमेंट या प्रेजेंटेशन छूटने से आपके IA और CA (Continuous Assessment) के अंक सीधे कम हो जाते हैं। विशेष मेडिकल या आपातकालीन स्थिति में कभी-कभी री-टेस्ट की अनुमति मिल जाती है, लेकिन तय तारीख पर ही परीक्षा देना सबसे सुरक्षित होता है। असाइनमेंट की अंतिम तिथि पूरी तरह आपके विषय के शिक्षक द्वारा तय की जाती है।",
+            tip: "किसी भी गड़बड़ी से बचने के लिए अपने असाइनमेंट जमा करने का ईमेल या डिजिटल कॉपी हमेशा सबूत के तौर पर संभाल कर रखें।"
+        },
+        hinglish: {
+            question: "Agar mera Internal Assessment (IA) test ya assignment miss ho jaye toh kya hoga?",
+            answer: "IA test, assignment ya presentation miss karne se aapke IA aur CA ke marks seedhe kam ho jaate hain. Valid medical ya emergency case mein kabhi-kabhi retest mil jaata hai, par best yahi hai ki aap pehli date par hi de dein. Deadlines purely aapke subject teacher par depend karti hain.",
+            tip: "Apne submitted assignments ka timestamped email ya PDF copy hamesha proof ke liye save rakho, taaki baad mein koi confusion na ho."
+        }
+    },
+    {
+        category: "Exams",
+        keywords: "admit card hall ticket hallticket entry card exam slip verification counter admin block stamped collection dates",
+        en: {
+            question: "Where and when do we collect physical admit cards before examinations?",
+            answer: "Physical admit cards are typically disbursed **3 to 5 days prior to the commencement of theory exams**. The administration releases a counter schedule on college notice boards. You must ensure all pending fee and library dues are cleared before collecting and getting your admit card stamped at your department's counter in the Admin Block.",
+            tip: "Keep your student ID card or recent college fee receipt handy when standing in the counter queue to expedite verification."
+        },
+        hi: {
+            question: "परीक्षाओं से पहले एडमिट कार्ड कहाँ और कब मिलते हैं?",
+            answer: "एडमिट कार्ड आमतौर पर थ्योरी परीक्षा शुरू होने से **3 से 5 दिन पहले** सत्यापित (Verify) किए जाते हैं। कॉलेज प्रशासन नोटिस बोर्ड पर इसका काउंटर शेड्यूल जारी करता है। एडमिट कार्ड पर स्टैम्प लगवाने से पहले आपकी सभी फीस और लाइब्रेरी का बकाया क्लियर होना ज़रूरी है। इसके बाद आप एडमिन ब्लॉक में अपने विभाग के काउंटर से स्टैम्प लगवा सकते हैं।",
+            tip: "काउंटर की लाइन में लगते समय अपना स्टूडेंट ID कार्ड या हाल की फीस रसीद साथ रखें ताकि काम जल्दी हो सके।"
+        },
+        hinglish: {
+            question: "Exams se pehle admit card kahan aur kab stamp karwana hota hai?",
+            answer: "Admit cards usually theory exams shuru hone se **3 se 5 din pehle** verify aur stamp hote hain. College notice board par counter schedule lag jaata hai. Admin Block mein apne department ke counter par stamp lagwane se pehle saari pending fees aur library dues clear hona zaroori hai.",
+            tip: "Line mein lagte waqt apna Student ID card ya latest fee receipt saath rakhna, verification jaldi ho jayega."
+        }
+    },
+    {
+        category: "Academics",
+        keywords: "ge sec vac aec elective subject paper allocation preference ranking form optional course change semester nep",
+        en: {
+            question: "Can I change my allotted GE, SEC, VAC, and AEC subjects in the next semester?",
+            answer: "Yes, students can change their Generic Elective (GE), Skill Enhancement Course (SEC), and Value Addition Course (VAC) subjects in subsequent semesters. Under DU NEP guidelines, SEC and VAC papers change every semester. For GE, students have the option either to continue with the discipline or switch to a new one. However, Ability Enhancement Courses (AEC)—such as Environmental Science (EVS) or an Indian Language—are allotted systematically by the college, and students cannot change them.",
+            tip: "Submit your elective preference forms promptly on the day the portal opens, as popular lab-based SEC and VAC courses fill up quickly."
+        },
+        hi: {
+            question: "क्या मैं अगले सेमेस्टर में अपने GE, SEC, VAC और AEC विषय बदल सकता हूँ?",
+            answer: "जी हाँ, छात्र अगले सेमेस्टर में अपने GE, SEC और VAC विषय बदल सकते हैं। DU NEP नियमों के तहत SEC और VAC हर सेमेस्टर में बदलते हैं। GE में आपके पास उसी विषय को जारी रखने या नया विषय चुनने का विकल्प होता है। हालांकि, **AEC** विषय (जैसे EVS या भारतीय भाषा) कॉलेज द्वारा सिस्टमैटिक तरीके से आवंटित किए जाते हैं और इन्हें बदला नहीं जा सकता।",
+            tip: "जैसे ही पोर्टल खुले, अपना इलेक्टिव प्रेफरेंस फॉर्म तुरंत भर दें क्योंकि पॉपुलर लैब-आधारित SEC और VAC सीटें बहुत जल्दी भर जाती हैं।"
+        },
+        hinglish: {
+            question: "Kya main next semester mein apne GE, SEC, VAC aur AEC subjects change kar sakta hoon?",
+            answer: "Haan, aap agle semester mein apne GE, SEC aur VAC subjects badal sakte ho. DU NEP ke hisaab se SEC aur VAC har semester naye hote hain, aur GE mein aap purana subject continue bhi kar sakte ho ya naya le sakte ho. Lekin **AEC** (jaise EVS ya Indian Language) college ke system se fix hota hai, use change nahi kar sakte.",
+            tip: "Jaise hi preference form ka portal khule, turant bhar dena kyunki achhe aur lab-based SEC/VAC subjects ki seats jaldi full ho jaati hain."
+        }
+    },
+    {
+        category: "Campus",
+        keywords: "pyq pyqs previous year question paper library booklet issue download papers exams past papers question bank",
+        en: {
+            question: "Can Previous Year Question (PYQ) booklets be issued from the library?",
+            answer: "No, physical PYQ booklets cannot be issued for home checkout from the library. However, you can easily access, view, and download previous years' question papers on the **VenkySpace PYQs Vault**.",
+            tip: "You can consult physical reference question banks within the library reading hall during operational hours."
+        },
+        hi: {
+            question: "क्या लाइब्रेरी से पिछले वर्षों के प्रश्न पत्र (PYQ) की बुकलेट घर के लिए इशू हो सकती है?",
+            answer: "नहीं, फिजिकल PYQ बुकलेट घर ले जाने के लिए इशू नहीं की जातीं। हालांकि, आप **VenkySpace PYQs Vault** पर पिछले 10 वर्षों के प्रश्न पत्र आसानी से देख और डाउनलोड कर सकते हैं।",
+            tip: "आप लाइब्रेरी के खुलने के समय के दौरान रीडिंग हॉल के भीतर बैठकर फिजिकल रेफरेंस बुकलेट देख सकते हैं।"
+        },
+        hinglish: {
+            question: "Kya library se PYQ booklets ghar ke liye issue ho sakti hain?",
+            answer: "Nahi, library se physical PYQ booklets ghar le jaane ke liye issue nahi hoti. Lekin aap **VenkySpace PYQs Vault** par pichle saalon ke question papers aaram se dekh aur download kar sakte ho.",
+            tip: "Agar physical copy dekhni ho, toh library ke reading hall mein baith kar use kar sakte ho."
+        }
+    },
+    {
+        category: "Campus",
+        keywords: "library timing timings opening closing hours schedule open close reading room working days",
+        en: {
+            question: "What are the opening and closing timings of the library?",
+            answer: "Under regular schedules, the library remains open from **9:00 AM to 4:30 PM** on all working weekdays. Timings are often extended during examination periods to facilitate student preparation.",
+            tip: "Arrive early during exam weeks to secure quiet study spaces and reading desks with charging points."
+        },
+        hi: {
+            question: "कॉलेज लाइब्रेरी के खुलने और बंद होने का समय क्या है?",
+            answer: "सामान्य दिनों में लाइब्रेरी सभी कार्यदिवसों (सोमवार से शुक्रवार) पर **सुबह 9:00 बजे से शाम 4:30 बजे** तक खुली रहती है। परीक्षाओं के समय छात्रों की सुविधा के लिए समय अक्सर बढ़ा दिया जाता है।",
+            tip: "परीक्षा के दिनों में चार्जिंग पॉइंट वाली शांत सीट पाने के लिए थोड़ा जल्दी पहुँचें।"
+        },
+        hinglish: {
+            question: "College library ki opening aur closing timings kya hain?",
+            answer: "Normal dino mein library Monday se Friday **9:00 AM se 4:30 PM** tak khuli rehti hai. Exams ke time par students ki preparation ke liye timings aksar badha di jaati hain.",
+            tip: "Exam weeks mein subah jaldi pahunch jaana taaki charging point wali shant seat mil sake."
+        }
+    },
+    {
+        category: "Campus",
+        keywords: "library bags luggage property counter racks security cctv safety belongings valuables",
+        en: {
+            question: "Is it safe to leave bags outside the library?",
+            answer: "Yes, dedicated bag racks are provided outside the library entrance. Security guards are deployed nearby and the entire area is monitored by 24/7 CCTV surveillance. However, leaving your bag on the racks while heading outside campus or attending lectures elsewhere is strictly prohibited.",
+            tip: "Always take your valuables—such as laptops, phones, and wallets—inside the library reading hall with you."
+        },
+        hi: {
+            question: "क्या लाइब्रेरी के बाहर बैग रखना सुरक्षित है?",
+            answer: "जी हाँ, लाइब्रेरी के प्रवेश द्वार के बाहर बैग रखने के लिए रैक बने हुए हैं। पास में सुरक्षा गार्ड तैनात रहते हैं और पूरा क्षेत्र 24/7 CCTV निगरानी में है। हालांकि, बैग वहां छोड़कर कैंपस से बाहर जाना या दूसरी क्लास में जाना सख्त मना है।",
+            tip: "अपनी कीमती चीज़ें—जैसे लैपटॉप, फोन और वॉलेट—हमेशा अपने साथ रीडिंग हॉल के अंदर ले जाएं।"
+        },
+        hinglish: {
+            question: "Kya library ke bahar bag rakhna safe hai?",
+            answer: "Haan, library entrance ke bahar bag racks bane hue hain. Wahan paas mein guard rehte hain aur 24/7 CCTV cameras lage hain. Lekin bag wahan chhod kar campus se bahar jaana ya class attend karna strictly mana hai.",
+            tip: "Apna laptop, phone aur wallet jaisi keemti cheezein hamesha apne saath andar reading hall mein lekar jaana."
+        }
+    },
+    {
+        category: "Campus",
+        keywords: "digital library online catalogue catalog qr code search opac book stack rack locator shelf accession",
+        en: {
+            question: "Does the college have a digital library or an online catalogue?",
+            answer: "The library does not offer an online digital library for full-text downloads; however, a QR code system and OPAC terminal are available at the entrance. Scanning the QR code allows you to search the library inventory and pinpoint the exact stack, row, and shelf location of any book.",
+            tip: "Note down the call number and rack code from the digital search before entering the book stacks to quickly find your text."
+        },
+        hi: {
+            question: "क्या कॉलेज में डिजिटल लाइब्रेरी या ऑनलाइन कैटलॉग की सुविधा है?",
+            answer: "किताबें ऑनलाइन डाउनलोड करने के लिए कोई डिजिटल लाइब्रेरी नहीं है, लेकिन प्रवेश द्वार पर QR कोड और OPAC टर्मिनल की सुविधा उपलब्ध है। QR कोड स्कैन करके आप लाइब्रेरी में मौजूद किसी भी किताब की सटीक रैक, रो और शेल्फ लोकेशन पता कर सकते हैं।",
+            tip: "बुक स्टैक में जाने से पहले डिजिटल सर्च से किताब का कॉल नंबर और रैक कोड नोट कर लें, इससे किताब तुरंत मिल जाएगी।"
+        },
+        hinglish: {
+            question: "Kya college mein digital library ya online catalogue hai?",
+            answer: "Full-text PDFs download karne ke liye digital library toh nahi hai, par entrance par QR code aur OPAC system hai. QR code scan karke aap check kar sakte ho ki kaunsi book kis stack, row aur shelf par rakhi hai.",
+            tip: "Book dhoondhne andar jaane se pehle screen se call number aur rack code note kar lena, time bach jayega."
+        }
+    },
+    {
+        category: "Campus",
+        keywords: "library rules etiquette entry register silent bag regulations guidelines student id decorum silence",
+        en: {
+            question: "What rules and etiquette must be followed inside the library?",
+            answer: "Upon entering, you must enter your details and entry time in the student register at the front counter, and record your exit time when leaving. Mobile phones must be kept on silent mode at all times, and absolute silence must be maintained in all reading sections.",
+            tip: "Keep your student ID card handy, as library personnel conduct periodic identity checks inside the reading rooms."
+        },
+        hi: {
+            question: "लाइब्रेरी के अंदर किन नियमों का पालन करना ज़रूरी है?",
+            answer: "अंदर जाते समय फ्रंट काउंटर पर रखे रजिस्टर में अपना विवरण और आने का समय दर्ज करें, और बाहर निकलते समय जाने का समय लिखें। मोबाइल फोन हमेशा साइलेंट मोड पर रखें और रीडिंग सेक्शन में पूरी शांति बनाए रखें।",
+            tip: "अपना स्टूडेंट ID कार्ड हमेशा पास रखें, क्योंकि लाइब्रेरी स्टाफ बीच-बीच में पहचान पत्र की जांच करता है।"
+        },
+        hinglish: {
+            question: "Library ke andar kaunse rules follow karne padte hain?",
+            answer: "Andar jaate waqt front counter par register mein apni details aur entry time likhna hota hai, aur nikalte time exit time. Phone hamesha silent par rakho aur reading hall mein bilkul shanti banaye rakho.",
+            tip: "Apna Student ID card jeb mein rakhna, kyunki library staff kabhi-kabhi reading room mein ID check karta hai."
+        }
+    },
+    {
+        category: "Exams",
+        keywords: "admit card release date samarth portal download hall ticket verification stamp exam entry hall",
+        en: {
+            question: "When will admit cards be released, and how can students get them?",
+            answer: "Admit cards are released online as per the schedule announced by Delhi University. Once you have submitted your examination form and cleared dues, your admit card will become available on the **Samarth Student Portal**. After downloading and printing it, you must visit the college admin office to get it physically verified and stamped. Carrying a verified admit card is mandatory for entry into the examination hall.",
+            tip: "Print at least two copies of your admit card—one to get stamped for the examination hall and a spare copy for your personal records."
+        },
+        hi: {
+            question: "एडमिट कार्ड कब जारी होते हैं और छात्र इन्हें कैसे प्राप्त कर सकते हैं?",
+            answer: "दिल्ली विश्वविद्यालय के शेड्यूल के अनुसार एडमिट कार्ड ऑनलाइन जारी किए जाते हैं। परीक्षा फॉर्म भरने और फीस बकाया क्लियर करने के बाद आपका एडमिट कार्ड **Samarth Student Portal** पर उपलब्ध हो जाता है। इसे डाउनलोड और प्रिंट करके आपको कॉलेज के एडमिन ऑफिस से मुहर (Stamp) लगवाकर सत्यापित कराना होगा। बिना स्टैम्प वाले एडमिट कार्ड के परीक्षा हॉल में प्रवेश नहीं मिलता।",
+            tip: "एडमिट कार्ड की कम से कम दो कॉपी प्रिंट करें—एक परीक्षा हॉल के लिए स्टैम्प लगवाने हेतु और एक अतिरिक्त कॉपी अपने रिकॉर्ड के लिए।"
+        },
+        hinglish: {
+            question: "Admit cards kab release hote hain aur kaise milte hain?",
+            answer: "DU ke schedule ke hisaab se admit cards online aate hain. Exam form submit karne aur dues clear karne ke baad aapka admit card **Samarth Student Portal** par aa jayega. Use download aur print karke college admin office se stamp karwana zaroori hai—bina stamped admit card ke exam hall mein entry nahi milti.",
+            tip: "Admit card ki kam se kam 2 copies print karwana—ek stamp lagwa kar exam dene ke liye aur ek backup apne paas rakhne ke liye."
+        }
+    },
+    {
+        category: "Exams",
+        keywords: "datesheet date sheet exam schedule time table upc tentative final timetable du portal examination",
+        en: {
+            question: "Where can I find the official examination datesheet?",
+            answer: "Delhi University releases a tentative datesheet on its exam portal several weeks before exams, followed by the finalized schedule. Because the university datesheet spans all courses and semesters and can be difficult to navigate, VenkySpace organizes, filters, and publishes course-specific dates on our platform as soon as they are announced.",
+            tip: "Always verify your Unique Paper Codes (UPC) against your examination form to ensure you note the exact exam dates and sessions."
+        },
+        hi: {
+            question: "आधिकारिक परीक्षा डेटशीट (Datesheet) कहाँ मिल सकती है?",
+            answer: "दिल्ली विश्वविद्यालय परीक्षाओं से कई सप्ताह पहले अपने एग्जाम पोर्टल पर एक संभावित (Tentative) और फिर फाइनल डेटशीट जारी करता है। चूंकि DU की डेटशीट में सभी कोर्स और सेमेस्टर शामिल होते हैं और उसे समझना कठिन होता है, इसलिए VenkySpace घोषणा होते ही आपके कोर्स के हिसाब से डेटशीट को फ़िल्टर करके उपलब्ध करा देता है।",
+            tip: "सही तारीख और शिफ्ट की पुष्टि करने के लिए हमेशा अपने एग्जाम फॉर्म में दिए गए **Unique Paper Code (UPC)** से डेटशीट का मिलान करें।"
+        },
+        hinglish: {
+            question: "Official exam datesheet kahan milegi?",
+            answer: "DU apne exam portal par pehle tentative aur phir final datesheet nikalta hai. Kyunki DU ki PDF mein saare courses ek saath hote hain aur dhoondhna mushkil hota hai, toh VenkySpace par aate hi course-wise datesheet filter karke mil jaati hai.",
+            tip: "Exam ki exact date aur timing confirm karne ke liye hamesha apne exam form ke **Unique Paper Code (UPC)** se match zaroor kar lena."
+        }
+    },
+    {
+        category: "Admin",
+        keywords: "id card entry gate security forgot lost misplaced aadhaar fee receipt entry pass verification",
+        en: {
+            question: "Can I enter the college campus without an ID card if I forgot or misplaced it?",
+            answer: "Entry into the college without a student ID card is generally restricted for security reasons. However, if you have temporarily misplaced or forgotten your card, security personnel may allow entry upon presenting a valid government ID (such as an Aadhaar Card) alongside a physical or digital copy of your college fee receipt or ID acknowledgment slip.",
+            tip: "Save a clear PDF copy of your latest college fee receipt on your phone for emergency verification at the security gates."
+        },
+        hi: {
+            question: "अगर मैं ID कार्ड घर भूल जाऊँ या खो जाए, तो क्या कॉलेज में एंट्री मिल सकती है?",
+            answer: "सुरक्षा कारणों से बिना स्टूडेंट ID कार्ड के प्रवेश की अनुमति नहीं होती। हालांकि, यदि आपका कार्ड भूल गया है या खो गया है, तो आप गेट पर कोई वैध सरकारी पहचान पत्र (जैसे आधार कार्ड) और अपनी कॉलेज फीस रसीद की कॉपी दिखाकर प्रवेश पा सकते हैं।",
+            tip: "आपातकालीन स्थिति के लिए अपने फोन में अपनी नवीनतम कॉलेज फीस रसीद की साफ PDF कॉपी हमेशा सेव रखें।"
+        },
+        hinglish: {
+            question: "Agar main apna ID card bhool jaaun ya kho jaye, toh kya college mein entry milegi?",
+            answer: "Security ki wajah se bina ID card entry allowed nahi hai. Lekin agar aap galti se bhool gaye ho, toh gate par valid government ID (jaise Aadhaar Card) ke saath apni latest college fee receipt ki photo ya PDF dikha kar entry le sakte ho.",
+            tip: "Emergency ke liye apne phone mein latest fee receipt ki clear PDF hamesha save rakho."
+        }
+    },
+    {
+        category: "Admin",
+        keywords: "admin office timings working hours schedule windows lunch break open close administrative block counters",
+        en: {
+            question: "What are the working hours of the college admin office?",
+            answer: "The college admin office is open for student queries and submissions from **10:00 AM to 4:30 PM** on all operational working days (Monday through Friday). Staff observe a daily lunch break during this period. The administrative block remains closed on Saturdays, Sundays, and gazetted holidays.",
+            tip: "Visit the counters between 10:30 AM and 12:30 PM to avoid long queues during peak afternoon hours."
+        },
+        hi: {
+            question: "कॉलेज एडमिन ऑफिस के खुलने का समय क्या है?",
+            answer: "एडमिन ऑफिस सभी कार्यदिवसों (सोमवार से शुक्रवार) पर **सुबह 10:00 बजे से शाम 4:30 बजे** तक छात्रों के काम के लिए खुला रहता है। इस दौरान दोपहर में स्टाफ का लंच ब्रेक होता है। शनिवार, रविवार और सरकारी छुट्टियों के दिन एडमिन ब्लॉक बंद रहता है।",
+            tip: "दोपहर की लंबी भीड़ से बचने के लिए सुबह **10:30 से 12:30 बजे** के बीच काउंटर पर जाएं।"
+        },
+        hinglish: {
+            question: "College admin office ki timings kya hain?",
+            answer: "Admin office Monday se Friday **10:00 AM se 4:30 PM** tak khula rehta hai. Beech mein dopahar ko lunch break hota hai. Saturday, Sunday aur public holidays par admin block band rehta hai.",
+            tip: "Bheed aur lambi line se bachne ke liye subah **10:30 AM se 12:30 PM** ke beech jaana best rehta hai."
+        }
+    },
+    {
+        category: "Admin",
+        keywords: "window counter admin block token course department inquiries submission marksheet verification allocation",
+        en: {
+            question: "Which window or counter is assigned for different tasks and courses?",
+            answer: "Different counters in the Admin Block are dedicated to specific streams (Arts, Commerce, Science) and specific student services (Admissions, Fee Inquiries, Examination Verification, and DTC Concessions). Clear directional boards and course allocations are posted prominently above each window.",
+            tip: "Check the master notice board next to Window 1 before queuing up, as counter assignments occasionally adjust during high-volume periods."
+        },
+        hi: {
+            question: "अलग-अलग कोर्स और काम के लिए कौन-सी विंडो या काउंटर तय हैं?",
+            answer: "एडमिन ब्लॉक में आर्ट्स, कॉमर्स और साइंस स्ट्रीम तथा एडमिशन, फीस, परीक्षा सत्यापन और DTC पास जैसे कार्यों के लिए अलग-अलग काउंटर बनाए गए हैं। हर विंडो के ऊपर स्पष्ट निर्देश और कोर्स का नाम लिखा होता है।",
+            tip: "लाइन में लगने से पहले विंडो नंबर 1 के पास लगा मुख्य बोर्ड ज़रूर देख लें, क्योंकि भीड़ के समय काउंटर बदल भी सकते हैं।"
+        },
+        hinglish: {
+            question: "Alag-alag kaam aur courses ke liye kaunsi window par jaana hota hai?",
+            answer: "Admin Block mein Arts, Commerce aur Science ke liye alag counters bane hain, aur saath hi Admission, Fees, Exam Verification aur DTC Pass ke liye bhi dedicated windows hain. Har window ke upar saaf board laga rehta hai.",
+            tip: "Line mein lagne se pehle Window 1 ke paas wala master board dekh lena, kyunki rush ke time kabhi-kabhi counters shift ho jaate hain."
+        }
+    },
+    {
+        category: "Admin",
+        keywords: "dtc bus pass concession student pass transport commute route depot attestation fare travel bus concession",
+        en: {
+            question: "What is the complete procedure to get a DTC student concession bus pass?",
+            answer: "First, collect a DTC Student Bus Concession application form from any DTC bus depot (preferably the DU South Campus depot). Fill it out neatly in capital letters, affix a passport-sized photograph, and sign across the form and photo. Attach photocopies of your Aadhaar Card, college ID card, and DU admission fee receipt, then submit the packet at Admin Window 7 (or your department window) for signature and the college stamp. Finally, take the stamped form back to the DTC depot with the required concessional fare (₹115 for 1 month or ₹515 for up to 5 months) to get your photo clicked and receive your pass.",
+            tip: "Carry exact cash to the bus depot counter to prevent unnecessary delays when issuing your pass."
+        },
+        hi: {
+            question: "DTC स्टूडेंट कन्सेशन बस पास बनवाने की पूरी प्रक्रिया क्या है?",
+            answer: "सबसे पहले किसी भी DTC बस डिपो (जैसे DU साउथ कैंपस डिपो) से स्टूडेंट बस पास फॉर्म लें। इसे बड़े अक्षरों (Capital Letters) में भरें, पासपोर्ट साइज फोटो चिपकाएं और फोटो व फॉर्म के ऊपर हस्ताक्षर करें। इसके साथ आधार कार्ड, कॉलेज ID कार्ड और फीस रसीद की फोटोकॉपी लगाकर एडमिन विंडो 7 (या अपने विभाग की विंडो) पर कॉलेज की मुहर और हस्ताक्षर के लिए जमा करें। अंत में, इस मुहर लगे फॉर्म को शुल्क (**1 महीने के ₹115** या **5 महीने तक के ₹515**) के साथ DTC डिपो ले जाकर अपना पास बनवा लें।",
+            tip: "बस डिपो काउंटर पर समय बचाने के लिए खुले (Exact Cash) पैसे साथ लेकर जाएं।"
+        },
+        hinglish: {
+            question: "DTC student bus pass banwane ka poora process kya hai?",
+            answer: "Sabse pehle kisi bhi DTC bus depot (jaise South Campus depot) se student pass form le aao. Use capital letters mein bharo, passport photo lagao aur photo ke upar cross-sign karo. Saath mein Aadhaar Card, College ID card aur fee receipt ki photocopy lagao aur Admin Window 7 (ya apni department window) par stamp aur sign ke liye de do. Stamped form wapas milne par use depot le jaao aur **₹115 (1 month)** ya **₹515 (5 months)** jama karke photo click karwa lo—pass ban jayega.",
+            tip: "Depot counter par exact cash lekar jaana taaki change ki wajah se time waste na ho."
+        }
+    },
+    {
+        category: "Admin",
+        keywords: "document verification 1st sem first year freshers schedule dates physical verification csas admission",
+        en: {
+            question: "When will physical document verification take place for 1st-semester students?",
+            answer: "Physical document verification for newly enrolled first-semester students is conducted according to official circulars issued by the college. This process typically takes place between **October and November** following the conclusion of CSAS admission rounds. Students should monitor their college email and official portal notifications for their specific department dates.",
+            tip: "Check the college notice boards regularly during your first semester so you do not miss your department's designated verification date."
+        },
+        hi: {
+            question: "प्रथम सेमेस्टर के छात्रों का फिजिकल डॉक्यूमेंट वेरिफिकेशन कब होता है?",
+            answer: "नए दाखिला लेने वाले प्रथम सेमेस्टर के छात्रों का फिजिकल डॉक्यूमेंट वेरिफिकेशन कॉलेज द्वारा जारी आधिकारिक नोटिस के अनुसार होता है। आमतौर पर CSAS प्रवेश प्रक्रिया समाप्त होने के बाद **अक्टूबर से नवंबर** के बीच यह प्रक्रिया होती है। अपने विभाग की सटीक तारीख के लिए कॉलेज ईमेल और नोटिस बोर्ड देखते रहें।",
+            tip: "पहले सेमेस्टर के दौरान नियमित रूप से कॉलेज नोटिस बोर्ड चेक करें ताकि आपके विभाग की तारीख न छूट जाए।"
+        },
+        hinglish: {
+            question: "1st semester students ka physical document verification kab hota hai?",
+            answer: "Naye students ka document verification college ke official notice ke hisaab se hota hai. Usually CSAS admission rounds khatam hone ke baad **October se November** ke beech hota hai. Apne department ki exact date ke liye college email aur notice board check karte rehna.",
+            tip: "1st sem mein notice board aur college groups regularly check karte raho taaki verification date miss na ho."
+        }
+    },
+    {
+        category: "Admin",
+        keywords: "document verification procedure process steps originals photocopies admission confirmation committee desk",
+        en: {
+            question: "What is the process for physical document verification?",
+            answer: "On your assigned verification day, you will present your original academic credentials, identity proofs, and category certificates alongside a set of self-attested photocopies to your department's verification committee. Faculty members cross-examine the originals against the uploaded admission data to confirm your enrollment.",
+            tip: "Arrange all certificates in the exact sequence outlined in the official college circular to speed up your verification desk review."
+        },
+        hi: {
+            question: "फिजिकल डॉक्यूमेंट वेरिफिकेशन की प्रक्रिया क्या होती है?",
+            answer: "तय किए गए दिन पर आपको अपने सभी मूल प्रमाण-पत्र (Originals), पहचान पत्र और श्रेणी प्रमाण-पत्रों के साथ स्व-सत्यापित (Self-attested) फोटोकॉपी का सेट अपने विभाग की वेरिफिकेशन कमेटी के सामने प्रस्तुत करना होता है। शिक्षक अपलोड किए गए डेटा से मिलान करके आपका दाखिला कन्फर्म करते हैं।",
+            tip: "वेरिफिकेशन जल्दी पूरा करवाने के लिए सभी दस्तावेज़ों को कॉलेज के सर्कुलर में बताए गए क्रम (Sequence) में ही लगाकर रखें।"
+        },
+        hinglish: {
+            question: "Physical document verification ka process kya hota hai?",
+            answer: "Verification wale din aapko apne saare original documents, ID proof aur category certificates, self-attested photocopies ke ek set ke saath apne department ki verification committee ko dikhane hote hain. Teachers uploaded data se originals check karke aapka admission confirm kar dete hain.",
+            tip: "College notice mein jis order mein list di ho, documents ko usi sequence mein folder mein laga kar le jaana—kaam fatafat ho jayega."
+        }
+    },
+    {
+        category: "Admin",
+        keywords: "document verification location venue room admin block seminar hall foyer where verification desk",
+        en: {
+            question: "Where does document verification take place on campus?",
+            answer: "Document verification is held inside the college Admin Block or designated seminar rooms and departmental classrooms. Exact room numbers and stream-wise venues are posted on the main foyer notice board on the morning of verification.",
+            tip: "Report to campus 15 to 20 minutes prior to your slot to check your department's assigned room on the foyer board."
+        },
+        hi: {
+            question: "कैंपस में डॉक्यूमेंट वेरिफिकेशन किस स्थान पर होता है?",
+            answer: "डॉक्यूमेंट वेरिफिकेशन कॉलेज के एडमिन ब्लॉक, सेमिनार रूम या निर्धारित विभागीय कक्षाओं में होता है। विभाग के अनुसार सटीक कमरा नंबर उसी दिन सुबह मुख्य फ़ॉयर (Foyer) नोटिस बोर्ड पर लगा दिए जाते हैं।",
+            tip: "अपने स्लॉट से 15–20 मिनट पहले कैंपस पहुँच जाएं ताकि आप फ़ॉयर बोर्ड पर अपना कमरा देख सकें।"
+        },
+        hinglish: {
+            question: "Campus mein document verification kahan hota hai?",
+            answer: "Verification Admin Block, seminar rooms ya department classrooms mein hota hai. Kis department ka kis room mein hai, iski list verification wali subah main foyer ke notice board par lag jaati hai.",
+            tip: "Apne time slot se 15-20 minute pehle campus pahunch jaana taaki foyer board par room number easily check kar sako."
+        }
+    },
+    {
+        category: "Admin",
+        keywords: "documents required verification checklist cuet csas 10th 12th marksheet character provisional caste certificate obc ews undertaking nta",
+        en: {
+            question: "Which documents are required for physical document verification?",
+            answer: "Students generally must bring original certificates and self-attested photocopies of: (1) NTA CUET Registration Form, (2) NTA CUET Admit Card, (3) NTA CUET Score Card, (4) CSAS Admission Registration Form, (5) CSAS Seat Allocation Letter, (6) College Admission Fee Receipt, (7) Class 10th Marksheet & Passing Certificate (from DigiLocker or Board original), (8) Class 12th Marksheet, (9) Provisional Certificate, (10) Character Certificate, (11) Class 12th Admit Card, (12) Category Certificate (SC/ST/PwBD/EWS/CW/KM/ECA/Sports, if applicable), (13) Valid OBC (Non-Creamy Layer) Certificate for the relevant financial year, (14) Mandatory Hindi passing self-certificate (if applicable), (15) Two recent passport-sized photographs, (16) Anti-Ragging Undertaking forms, and (17) Self-attested copies of passport and visa (for foreign students). *Caution: This list is tentative; always verify against the final checklist in the official college notice.*",
+            tip: "Prepare two complete sets of self-attested photocopies in separate folders along with all original documents to ensure an effortless verification."
+        },
+        hi: {
+            question: "फिजिकल डॉक्यूमेंट वेरिफिकेशन के लिए कौन-कौन से दस्तावेज़ चाहिए होते हैं?",
+            answer: "छात्रों को आमतौर पर इन दस्तावेज़ों के मूल (Original) और स्व-सत्यापित फोटोकॉपी लानी होती हैं: (1) NTA CUET रजिस्ट्रेशन फॉर्म, (2) CUET एडमिट कार्ड, (3) CUET स्कोर कार्ड, (4) CSAS एडमिशन फॉर्म, (5) CSAS सीट अलॉटमेंट लेटर, (6) कॉलेज फीस रसीद, (7) 10वीं की मार्कशीट व सर्टिफिकेट, (8) 12वीं की मार्कशीट, (9) प्रोविजनल सर्टिफिकेट, (10) कैरेक्टर सर्टिफिकेट, (11) 12वीं का एडमिट कार्ड, (12) श्रेणी प्रमाण-पत्र (SC/ST/PwBD/EWS/CW/ECA/Sports, यदि लागू हो), (13) संबंधित वित्तीय वर्ष का वैध OBC-NCL सर्टिफिकेट, (14) हिंदी पास करने का स्व-घोषणा पत्र (यदि लागू हो), (15) 2 पासपोर्ट फोटो, (16) एंटी-रैगिंग अंडरटेकिंग, और (17) विदेशी छात्रों के लिए पासपोर्ट व वीज़ा। *नोट: यह संभावित सूची है; अंतिम चेकलिस्ट आधिकारिक कॉलेज नोटिस में अवश्य देखें।*",
+            tip: "बिना किसी परेशानी के वेरिफिकेशन पूरा करने के लिए ओरिजिनल दस्तावेज़ों के साथ सेल्फ-अटेस्टेड फोटोकॉपी के दो अलग सेट पहले से तैयार रखें।"
+        },
+        hinglish: {
+            question: "Document verification ke liye kaun-kaun se documents le jaane hote hain?",
+            answer: "Aam taur par aapko in documents ke originals aur self-attested photocopies laani hoti hain: (1) CUET Registration Form, (2) CUET Admit Card, (3) CUET Score Card, (4) CSAS Registration Form, (5) CSAS Seat Allocation Letter, (6) College Fee Receipt, (7) 10th Marksheet & Certificate, (8) 12th Marksheet, (9) Provisional Certificate, (10) Character Certificate, (11) 12th Admit Card, (12) Category Certificate (SC/ST/PwBD/EWS/CW/ECA/Sports, agar lagu ho), (13) Valid OBC-NCL Certificate, (14) Hindi passing self-certificate (agar lagu ho), (15) 2 passport-size photos, (16) Anti-Ragging Undertaking, aur (17) Foreign students ke liye Passport/Visa copies. *Note: Final checklist hamesha official college notice se ek baar confirm zaroor kar lena.*",
+            tip: "Saare originals ke saath self-attested photocopies ke 2 sets alag-alag folder mein bana kar rakhna, wahan bilkul tension nahi hogi."
+        }
+    },
+    {
+        category: "Campus",
+        keywords: "library books issue borrow return circulation counter lending book slip id card renewal reading room",
+        en: {
+            question: "How do I issue books from the SVC Library?",
+            answer: "To borrow books, you must first register your membership at the library circulation counter using your college student ID card. Membership registration is completely free. Once registered, undergraduate students can borrow 3 to 4 books simultaneously for the prescribed lending period.",
+            tip: "Keep track of due dates stamped on the date slip inside each book, and renew them in advance to prevent overdue fines."
+        },
+        hi: {
+            question: "मैं SVC लाइब्रेरी से किताबें कैसे इशू (Issue) करवा सकता हूँ?",
+            answer: "किताबें लेने के लिए पहले आपको अपने कॉलेज स्टूडेंट ID कार्ड की मदद से लाइब्रेरी के सर्कुलेशन काउंटर पर मेंबरशिप रजिस्टर करवानी होगी। यह रजिस्ट्रेशन बिल्कुल मुफ्त है। रजिस्ट्रेशन के बाद अंडरग्रेजुएट छात्र तय समय के लिए एक साथ **3 से 4 किताबें** इशू करवा सकते हैं।",
+            tip: "हर किताब के अंदर डेट स्लिप पर लगी वापसी की तारीख पर ध्यान रखें और लेट फाइन से बचने के लिए समय से पहले रिन्यू करवा लें।"
+        },
+        hinglish: {
+            question: "SVC Library se books kaise issue karwa sakte hain?",
+            answer: "Books issue karwane ke liye pehle library ke circulation counter par apna Student ID card dikha kar free membership register karwani hoti hai. Ek baar registration ho gaya, toh aap ek saath **3 se 4 books** fixed time ke liye issue karwa sakte ho.",
+            tip: "Book ke andar lagi due date slip check karte rehna aur late fine se bachne ke liye time se pehle renew karwa lena."
+        }
+    },
+    {
+        category: "Campus",
+        keywords: "library fine overdue late fee return date book deadline renewal charges penalty loan period",
+        en: {
+            question: "What is the book return deadline, and how much is the fine for late returns?",
+            answer: "When a book is issued, the librarian stamps the designated return date on the book's due slip (typically a 14-day loan period). If you return the book past the deadline without prior renewal, an overdue fine of ₹1 per day per book is charged.",
+            tip: "If you still need the book, visit the circulation desk before the due date to renew it, provided no other student has placed a hold on it."
+        },
+        hi: {
+            question: "किताब वापस करने की समय सीमा क्या है और देरी होने पर कितना जुर्माना लगता है?",
+            answer: "किताब इशू करते समय लाइब्रेरियन उसकी स्लिप पर वापसी की तारीख की मुहर लगा देते हैं (आमतौर पर **14 दिन** का समय)। यदि आप बिना रिन्यू कराए तय तारीख के बाद किताब लौटाते हैं, तो **₹1 प्रति दिन प्रति किताब** के हिसाब से लेट फाइन लगता है।",
+            tip: "यदि आपको किताब की और आवश्यकता है, तो अंतिम तिथि से पहले काउंटर पर जाकर उसे रिन्यू करवा लें (बशर्ते किसी अन्य छात्र ने उस पर होल्ड न लगाया हो)।"
+        },
+        hinglish: {
+            question: "Book return karne ki deadline kya hoti hai aur late fine kitna lagta hai?",
+            answer: "Book issue karte waqt librarian andar return date stamp kar dete hain (usually **14 din** ka time milta hai). Agar aap bina renew karwaye late return karte ho, toh **₹1 per day per book** ke hisaab se fine lagta hai.",
+            tip: "Agar book abhi aur padhni hai, toh due date se pehle counter par jaakar renew karwa lo (bas kisi aur ne us par hold na lagaya ho)."
+        }
+    }
+];
 
-        // Smart scoring calculator
-        function calculateRelevanceScore(faq, query) {
-            const rawQuery = query.toLowerCase().trim();
-            const cleanQuery = cleanString(rawQuery);
-            if (!cleanQuery) return 0;
+/* =========================================================================
+   SMART FUZZY CROSS-LANGUAGE SEARCH ENGINE
+   ========================================================================= */
+const synonymDictionary = {
+    "wifi": ["wifiso", "wi-fi", "wi fi", "internet", "eduroam", "net", "network", "ict", "hotspot", "online", "mydu", "वाई-फाई", "इंटरनेट"],
+    "wifiso": ["wifi", "eduroam", "internet"],
+    "internet": ["wifi", "eduroam", "net", "network"],
+    "eduroam": ["wifi", "internet", "login"],
+    "admit": ["hall ticket", "hallticket", "admitcard", "exam card", "roll number", "entry card", "एडमिट कार्ड"],
+    "hallticket": ["admit card", "hall ticket"],
+    "attendance": ["attendence", "shortage", "detained", "detain", "66.6%", "75%", "medical", "undertaking", "short", "अटेंडेंस", "chutti"],
+    "attendence": ["attendance", "75%", "66.6%"],
+    "internal": ["ia", "assignment", "ca", "retest", "test", "marks"],
+    "marks": ["score", "grade", "cgpa", "sgpa", "internal", "result", "ia", "अंक", "number"],
+    "canteen": ["food", "dosa", "coffee", "lunch", "meals", "nescafe", "maggi point"],
+    "library": ["books", "reading room", "issue", "jstor", "fine", "opac", "catalogue", "लाइब्रेरी", "किताब", "kitab"],
+    "verification": ["documents", "csas", "cuet", "admission", "attestation", "10th", "12th", "वेरिफिकेशन", "दस्तावेज़"],
+    "travel": ["bus pass", "dtc", "metro", "railway concession", "transport", "बस पास"],
+    "bus": ["dtc", "bus pass", "concession", "depot", "₹115", "₹515"]
+};
 
-            const searchableContent = [
-                faq.question,
-                faq.answer,
-                faq.tip || "",
-                faq.keywords || "",
-                faq.category
-            ].join(" ").toLowerCase();
+function cleanString(str) {
+    return (str || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097f]/g, "");
+}
 
-            const normalizedContent = cleanString(searchableContent);
+function getLevenshteinDistance(a, b) {
+    if (a.length === 0) return b.length;
+    if (b.length === 0) return a.length;
+    const matrix = [];
+    for (let i = 0; i <= b.length; i++) matrix[i] = [i];
+    for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
 
-            let score = 0;
-
-            // 1. Direct normalized match
-            if (normalizedContent.includes(cleanQuery)) {
-                score += 80;
+    for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+            if (b.charAt(i - 1) === a.charAt(j - 1)) {
+                matrix[i][j] = matrix[i - 1][j - 1];
+            } else {
+                matrix[i][j] = Math.min(
+                    matrix[i - 1][j - 1] + 1,
+                    matrix[i][j - 1] + 1,
+                    matrix[i - 1][j] + 1
+                );
             }
+        }
+    }
+    return matrix[b.length][a.length];
+}
 
-            // 2. Exact word search in question gives top priority
-            if (faq.question.toLowerCase().includes(rawQuery)) {
-                score += 100;
-            }
+function isFuzzyMatchWord(queryWord, targetWord) {
+    const q = cleanString(queryWord);
+    const t = cleanString(targetWord);
+    if (!q || !t) return false;
+    if (t.includes(q) || q.includes(t)) return true;
 
-            // 3. Synonym matching from dictionary
-            for (const [key, synonyms] of Object.entries(synonymDictionary)) {
-                const cleanKey = cleanString(key);
-                if (cleanQuery.includes(cleanKey) || cleanKey.includes(cleanQuery)) {
-                    if (normalizedContent.includes(cleanKey)) {
-                        score += 60;
-                    }
-                    synonyms.forEach(syn => {
-                        if (normalizedContent.includes(cleanString(syn))) {
-                            score += 45;
-                        }
-                    });
-                }
-            }
+    const maxEdits = q.length > 5 ? 2 : 1;
+    if (Math.abs(q.length - t.length) <= maxEdits) {
+        if (getLevenshteinDistance(q, t) <= maxEdits) return true;
+    }
+    return false;
+}
 
-            // 4. Token-by-token fuzzy matching
-            const queryWords = rawQuery.split(/\s+/).filter(w => w.length > 1);
-            const contentWords = searchableContent.split(/[\s,.\-()?!:]+/).filter(w => w.length > 1);
+function calculateRelevanceScore(faq, query) {
+    const rawQuery = query.toLowerCase().trim();
+    const cleanQuery = cleanString(rawQuery);
+    if (!cleanQuery) return 0;
 
-            let matchedTokens = 0;
-            queryWords.forEach(qWord => {
-                const found = contentWords.some(cWord => isFuzzyMatchWord(qWord, cWord));
-                if (found) {
-                    matchedTokens++;
-                    score += 35;
-                }
+    // Search across all 3 languages + keywords so searching works regardless of UI language
+    const searchableContent = [
+        faq.en.question, faq.en.answer, faq.en.tip || "",
+        faq.hi.question, faq.hi.answer, faq.hi.tip || "",
+        faq.hinglish.question, faq.hinglish.answer, faq.hinglish.tip || "",
+        faq.keywords || "",
+        faq.category
+    ].join(" ").toLowerCase();
+
+    const normalizedContent = cleanString(searchableContent);
+    let score = 0;
+
+    if (normalizedContent.includes(cleanQuery)) score += 80;
+    if (
+        faq.en.question.toLowerCase().includes(rawQuery) ||
+        faq.hi.question.toLowerCase().includes(rawQuery) ||
+        faq.hinglish.question.toLowerCase().includes(rawQuery)
+    ) {
+        score += 100;
+    }
+
+    for (const [key, synonyms] of Object.entries(synonymDictionary)) {
+        const cleanKey = cleanString(key);
+        if (cleanQuery.includes(cleanKey) || cleanKey.includes(cleanQuery)) {
+            if (normalizedContent.includes(cleanKey)) score += 60;
+            synonyms.forEach(syn => {
+                if (normalizedContent.includes(cleanString(syn))) score += 45;
             });
-
-            return score;
         }
+    }
 
-        // Format **bold** markdown to HTML
-        function formatMarkdown(text) {
-            if (!text) return "";
-            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-        }
+    const queryWords = rawQuery.split(/\s+/).filter(w => w.length > 1);
+    const contentWords = searchableContent.split(/[\s,.\-()?!:]+/).filter(w => w.length > 1);
 
-        // Highlight matching text cleanly in the title
-        function highlightMatch(text, query) {
-            if (!query || query.trim() === "") return text;
-            const words = query.trim().split(/\s+/).filter(w => w.length > 1);
-            if (!words.length) return text;
+    queryWords.forEach(qWord => {
+        const found = contentWords.some(cWord => isFuzzyMatchWord(qWord, cWord));
+        if (found) score += 35;
+    });
 
-            let result = text;
-            words.forEach(word => {
-                const regex = new RegExp(`(${word.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')})`, 'gi');
-                result = result.replace(regex, '<mark class="faq-highlight">$1</mark>');
-            });
-            return result;
-        }
+    return score;
+}
 
-        // Category SVGs
-        const categorySvgs = {
-            Academics: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"></path></svg>`,
-            Exams: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>`,
-            Admin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="2" y1="20" x2="22" y2="20"></line><line x1="5" y1="20" x2="5" y2="10"></line><line x1="10" y1="20" x2="10" y2="10"></line><line x1="14" y1="20" x2="14" y2="10"></line><line x1="19" y1="20" x2="19" y2="10"></line><path d="M2 10L12 3l10 7"></path></svg>`,
-            Campus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>`
-        };
+function escHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
 
-        const tipSvg = `<svg class="faq-tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.5 4.5 3 6h8c1.5-1.5 3-3.5 3-6a7 7 0 0 0-7-7z"></path></svg>`;
+function formatMarkdown(text) {
+    if (!text) return "";
+    return escHtml(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+}
 
-        // DOM Handles
-        const faqContainer = document.getElementById('faq-container');
-        const emptyState = document.getElementById('faq-empty');
-        const emptyMsg = document.getElementById('empty-query-msg');
-        const searchInput = document.getElementById('faq-search-input');
-        const clearBtn = document.getElementById('faq-clear-btn');
-        const feedbackBar = document.getElementById('search-feedback');
-        const categoryChips = document.querySelectorAll('.category-chip');
+function highlightMatch(text, query) {
+    const safe = escHtml(text);
+    if (!query || query.trim() === "") return safe;
+    const words = query.trim().split(/\s+/).filter(w => w.length > 1);
+    if (!words.length) return safe;
 
-        let currentFilter = 'all';
+    let result = safe;
+    words.forEach(word => {
+        const regex = new RegExp(`(${word.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')})`, 'gi');
+        result = result.replace(regex, '<mark class="faq-highlight">$1</mark>');
+    });
+    return result;
+}
 
-        function renderFAQs(items, activeQuery = "") {
-            faqContainer.innerHTML = '';
+const categorySvgs = {
+    Academics: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"></path></svg>`,
+    Exams: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>`,
+    Admin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="2" y1="20" x2="22" y2="20"></line><line x1="5" y1="20" x2="5" y2="10"></line><line x1="10" y1="20" x2="10" y2="10"></line><line x1="14" y1="20" x2="14" y2="10"></line><line x1="19" y1="20" x2="19" y2="10"></line><path d="M2 10L12 3l10 7"></path></svg>`,
+    Campus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>`
+};
 
-            if (items.length === 0) {
-                emptyState.style.display = 'block';
-                emptyMsg.textContent = activeQuery 
-                    ? `No matching questions found for "${activeQuery}".` 
-                    : `No questions found in this category.`;
-                return;
-            }
-            emptyState.style.display = 'none';
+const categoryClassMap = {
+    Academics: 'cat-academics',
+    Exams: 'cat-exams',
+    Admin: 'cat-admin',
+    Campus: 'cat-campus'
+};
 
-            items.forEach((item) => {
-                const card = document.createElement('div');
-                card.className = 'faq-card';
+const tipSvg = `<svg class="faq-tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.5 4.5 3 6h8c1.5-1.5 3-3.5 3-6a7 7 0 0 0-7-7z"></path></svg>`;
 
-                const icon = categorySvgs[item.category] || categorySvgs.Academics;
-                const tipHtml = item.tip ? `
-                    <div class="faq-tip-box">
-                        ${tipSvg}
-                        <div><strong>Senior Pro-Tip:</strong> ${formatMarkdown(item.tip)}</div>
+const faqContainer = document.getElementById('faq-container');
+const emptyState = document.getElementById('faq-empty');
+const emptyMsg = document.getElementById('empty-query-msg');
+const searchInput = document.getElementById('faq-search-input');
+const clearBtn = document.getElementById('faq-clear-btn');
+const feedbackBar = document.getElementById('search-feedback');
+const categoryChips = document.querySelectorAll('.category-chip');
+const langBtns = document.querySelectorAll('.lang-btn');
+
+let currentFilter = 'all';
+let currentLang = 'en';
+try {
+    const savedLang = localStorage.getItem('venky-faq-lang');
+    if (savedLang && UI_STRINGS[savedLang]) currentLang = savedLang;
+} catch (e) {}
+
+function applyUiLanguage() {
+    const t = UI_STRINGS[currentLang] || UI_STRINGS.en;
+    document.documentElement.lang = (currentLang === 'hi') ? 'hi' : 'en';
+
+    document.getElementById('ui-back-label').textContent = t.back;
+    document.getElementById('ui-kicker').textContent = t.kicker;
+    document.getElementById('ui-verified-text').textContent = t.verified;
+    document.getElementById('ui-hero-title').textContent = t.title;
+    document.getElementById('ui-hero-sub').textContent = t.subtitle;
+    document.getElementById('ui-try-topics').textContent = t.tryTopics;
+    searchInput.placeholder = t.placeholder;
+
+    categoryChips.forEach(chip => {
+        const key = chip.getAttribute('data-category');
+        if (t.cats[key]) chip.textContent = t.cats[key];
+    });
+
+    langBtns.forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === currentLang ? 'true' : 'false');
+    });
+}
+
+function renderFAQs(items, activeQuery = "") {
+    faqContainer.innerHTML = '';
+    const t = UI_STRINGS[currentLang] || UI_STRINGS.en;
+
+    if (items.length === 0) {
+        emptyState.style.display = 'block';
+        emptyMsg.textContent = activeQuery ? t.emptyQuery(activeQuery) : t.emptyCat;
+        return;
+    }
+    emptyState.style.display = 'none';
+
+    items.forEach((item) => {
+        const localized = item[currentLang] || item.en;
+        const card = document.createElement('div');
+        card.className = 'faq-card';
+
+        const icon = categorySvgs[item.category] || categorySvgs.Academics;
+        const catClass = categoryClassMap[item.category] || 'cat-academics';
+        const catLabel = t.cats[item.category] || item.category;
+        const tipHtml = localized.tip ? `
+            <div class="faq-tip-box">
+                ${tipSvg}
+                <div><strong>${escHtml(t.tipLabel)}</strong> ${formatMarkdown(localized.tip)}</div>
+            </div>
+        ` : '';
+
+        const highlightedQuestion = highlightMatch(localized.question, activeQuery);
+
+        card.innerHTML = `
+            <button class="faq-trigger-btn" type="button" aria-expanded="false">
+                <div class="faq-question-group">
+                    <span class="faq-category-icon ${catClass}">${icon}</span>
+                    <div class="faq-text-meta">
+                        <span class="faq-category-label ${catClass}">${escHtml(catLabel)}</span>
+                        <h3>${highlightedQuestion}</h3>
                     </div>
-                ` : '';
+                </div>
+                <span class="faq-chev-pill">
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
+            </button>
+            <div class="faq-answer-collapse">
+                <div class="faq-answer-inner">
+                    <p class="faq-answer-text">${formatMarkdown(localized.answer)}</p>
+                    ${tipHtml}
+                </div>
+            </div>
+        `;
 
-                const highlightedQuestion = highlightMatch(item.question, activeQuery);
+        const triggerBtn = card.querySelector('.faq-trigger-btn');
+        triggerBtn.addEventListener('click', () => {
+            const isOpen = card.classList.contains('open');
 
-                card.innerHTML = `
-                    <button class="faq-trigger-btn" aria-expanded="false">
-                        <div class="faq-question-group">
-                            <span class="faq-category-icon">${icon}</span>
-                            <div class="faq-text-meta">
-                                <span class="faq-category-label">${item.category}</span>
-                                <h3>${highlightedQuestion}</h3>
-                            </div>
-                        </div>
-                        <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                    </button>
-                    <div class="faq-answer-collapse">
-                        <div class="faq-answer-inner">
-                            <p class="faq-answer-text">${formatMarkdown(item.answer)}</p>
-                            ${tipHtml}
-                        </div>
-                    </div>
-                `;
-
-                // Accordion click listener
-                const triggerBtn = card.querySelector('.faq-trigger-btn');
-                triggerBtn.addEventListener('click', () => {
-                    const isOpen = card.classList.contains('open');
-                    
-                    document.querySelectorAll('.faq-card.open').forEach(c => {
-                        if (c !== card) {
-                            c.classList.remove('open');
-                            c.querySelector('.faq-trigger-btn').setAttribute('aria-expanded', 'false');
-                        }
-                    });
-
-                    card.classList.toggle('open', !isOpen);
-                    triggerBtn.setAttribute('aria-expanded', !isOpen);
-                });
-
-                faqContainer.appendChild(card);
+            document.querySelectorAll('.faq-card.open').forEach(c => {
+                if (c !== card) {
+                    c.classList.remove('open');
+                    c.querySelector('.faq-trigger-btn').setAttribute('aria-expanded', 'false');
+                }
             });
-        }
 
-        // Smart Search and Filtering Controller
-        function executeSmartSearch() {
-            const query = searchInput.value.trim();
-
-            clearBtn.style.display = query.length > 0 ? 'inline-flex' : 'none';
-
-            // 1. Filter by category
-            let baseList = faqData;
-            if (currentFilter !== 'all') {
-                baseList = faqData.filter(item => item.category === currentFilter);
-            }
-
-            // 2. If no search query, show base category list
-            if (!query) {
-                feedbackBar.textContent = `Showing all ${baseList.length} verified answers`;
-                renderFAQs(baseList, "");
-                return;
-            }
-
-            // 3. Rank items by smart score
-            const scoredItems = baseList.map(item => ({
-                item: item,
-                score: calculateRelevanceScore(item, query)
-            }))
-            .filter(entry => entry.score > 0)
-            .sort((a, b) => b.score - a.score);
-
-            const results = scoredItems.map(entry => entry.item);
-
-            const countEl = document.createElement('strong');
-countEl.textContent = results.length;
-
-const queryEl = document.createElement('em');
-queryEl.textContent = query;
-
-feedbackBar.replaceChildren(
-    'Found ',
-    countEl,
-    ` smart match${results.length === 1 ? '' : 'es'} for "`,
-    queryEl,
-    '"'
-);
-
-            renderFAQs(results, query);
-        }
-
-        // Listeners
-        if (searchInput) {
-            searchInput.addEventListener('input', executeSmartSearch);
-        }
-
-        if (clearBtn) {
-            clearBtn.addEventListener('click', () => {
-                searchInput.value = '';
-                searchInput.focus();
-                executeSmartSearch();
-            });
-        }
-
-        // Category Chips
-        categoryChips.forEach(chip => {
-            chip.addEventListener('click', () => {
-                categoryChips.forEach(c => c.classList.remove('active'));
-                chip.classList.add('active');
-                currentFilter = chip.getAttribute('data-category');
-                executeSmartSearch();
-            });
+            card.classList.toggle('open', !isOpen);
+            triggerBtn.setAttribute('aria-expanded', String(!isOpen));
         });
 
-        // Quick Suggestion Pills inside empty box
-        document.querySelectorAll('.suggestion-pill').forEach(pill => {
-            pill.addEventListener('click', () => {
-                const q = pill.getAttribute('data-query');
-                searchInput.value = q;
-                executeSmartSearch();
-            });
-        });
+        faqContainer.appendChild(card);
+    });
+}
 
-        // Theme Toggle Controller
-        const themeBtn = document.getElementById('theme-toggle');
+function executeSmartSearch() {
+    const t = UI_STRINGS[currentLang] || UI_STRINGS.en;
+    const query = searchInput.value.trim();
 
-        function setTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            localStorage.setItem('venky-theme', theme);
-            if (themeBtn) {
-                themeBtn.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
-            }
-        }
+    clearBtn.style.display = query.length > 0 ? 'inline-flex' : 'none';
 
-        function initTheme() {
-            const savedTheme = localStorage.getItem('venky-theme') ||
-                (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            setTheme(savedTheme);
-        }
+    let baseList = faqData;
+    if (currentFilter !== 'all') {
+        baseList = faqData.filter(item => item.category === currentFilter);
+    }
 
-        if (themeBtn) {
-            themeBtn.addEventListener('click', () => {
-                const current = document.documentElement.getAttribute('data-theme');
-                setTheme(current === 'dark' ? 'light' : 'dark');
-            });
-        }
+    if (!query) {
+        feedbackBar.textContent = t.showingAll(baseList.length);
+        renderFAQs(baseList, "");
+        return;
+    }
 
-        // Boot
-        initTheme();
+    const scoredItems = baseList.map(item => ({
+        item: item,
+        score: calculateRelevanceScore(item, query)
+    }))
+    .filter(entry => entry.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+    const results = scoredItems.map(entry => entry.item);
+
+    const countEl = document.createElement('strong');
+    countEl.textContent = results.length;
+
+    const queryEl = document.createElement('em');
+    queryEl.textContent = query;
+
+    feedbackBar.replaceChildren(
+        t.foundPrefix + ' ',
+        countEl,
+        t.foundMid(results.length),
+        queryEl,
+        t.foundEnd
+    );
+
+    renderFAQs(results, query);
+}
+
+langBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const nextLang = btn.getAttribute('data-lang');
+        if (!nextLang || nextLang === currentLang) return;
+        currentLang = nextLang;
+        try { localStorage.setItem('venky-faq-lang', currentLang); } catch (e) {}
+        applyUiLanguage();
         executeSmartSearch();
-    </script>
+    });
+});
+
+if (searchInput) searchInput.addEventListener('input', executeSmartSearch);
+
+if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.focus();
+        executeSmartSearch();
+    });
+}
+
+categoryChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+        categoryChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentFilter = chip.getAttribute('data-category');
+        executeSmartSearch();
+    });
+});
+
+document.querySelectorAll('.suggestion-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+        const q = pill.getAttribute('data-query');
+        searchInput.value = q;
+        executeSmartSearch();
+    });
+});
+
+// Mobile Sidebar Drawer Controller
+(function initDrawer() {
+    const sb = document.getElementById('workspace-sidebar');
+    const bd = document.getElementById('sidebar-backdrop');
+    const burger = document.getElementById('mobile-hamburger');
+    const closeBtn = document.getElementById('sidebar-close-btn');
+    const mq = window.matchMedia('(max-width:991px)');
+    let lastTrigger = burger;
+
+    if (!sb || !bd || !burger || !closeBtn) return;
+
+    function openDrawer(trigger) {
+        lastTrigger = trigger || burger;
+        sb.classList.add('is-open');
+        bd.classList.add('on');
+        burger.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+    }
+    function closeDrawer(refocus) {
+        sb.classList.remove('is-open');
+        bd.classList.remove('on');
+        burger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        if (refocus && lastTrigger) lastTrigger.focus();
+    }
+
+    burger.addEventListener('click', () => openDrawer(burger));
+    closeBtn.addEventListener('click', () => closeDrawer(true));
+    bd.addEventListener('click', () => closeDrawer(true));
+    sb.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => { if (mq.matches) closeDrawer(false); });
+    });
+    document.addEventListener('keydown', (e) => {
+        if (!sb.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeDrawer(true);
+    });
+    const onMq = () => { if (!mq.matches) closeDrawer(false); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+    else mq.addListener(onMq);
+})();
+
+applyUiLanguage();
+executeSmartSearch();
+</script>
 </body>
 </html>

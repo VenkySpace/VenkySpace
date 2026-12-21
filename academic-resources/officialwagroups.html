@@ -1,567 +1,372 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Official Groups Directory — VenkySpace</title>
-    <meta name="description" content="Verified Official WhatsApp Communities and Academic Groups - SVC">
-    <link rel="icon" type="image/x-icon" href="../assets/favicon.ico">
-
-    <!-- Fonts: Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Embedded Minimalist Design System -->
-    <style>
-        :root {
-            --bg-page:        #F8FAFC;
-            --bg-card:        #FFFFFF;
-            --bg-card-subtle: #F1F5F9;
-            --text-heading:   #0F172A;
-            --text-body:      #334155;
-            --text-muted:     #64748B;
-            --border-color:   #E2E8F0;
-            --border-subtle:  rgba(15, 23, 42, 0.06);
-
-            /* WhatsApp Emerald Accent */
-            --accent:         #0F8A5F;
-            --accent-hover:   #0B6A48;
-            --accent-subtle:  rgba(15, 138, 95, 0.08);
-            --wa-green:       #25D366;
-
-            --font-heading: 'Plus Jakarta Sans', sans-serif;
-            --font-body:    'Inter', sans-serif;
-
-            --radius-lg: 14px;
-            --radius-md: 10px;
-            --radius-sm: 6px;
-            --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
-            --shadow-hover: 0 4px 16px rgba(15, 138, 95, 0.12);
-        }
-
-        [data-theme="dark"] {
-            --bg-page:        #090D16;
-            --bg-card:        #111726;
-            --bg-card-subtle: #161F33;
-            --text-heading:   #F8FAFC;
-            --text-body:      #CBD5E1;
-            --text-muted:     #8193AC;
-            --border-color:   #1E293B;
-            --border-subtle:  rgba(255, 255, 255, 0.06);
-
-            --accent:         #34D399;
-            --accent-hover:   #6EE7B7;
-            --accent-subtle:  rgba(52, 211, 153, 0.12);
-
-            --shadow-card:    0 4px 20px rgba(0, 0, 0, 0.45);
-            --shadow-hover:   0 6px 24px rgba(52, 211, 153, 0.18);
-        }
-
-        /* Base Resets */
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background-color: var(--bg-page);
-            color: var(--text-body);
-            line-height: 1.5;
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        /* Top Header Strip */
-        .vault-topbar {
-            width: 100%;
-            height: 68px;
-            background: linear-gradient(180deg, #070E18 0%, #0B1626 100%);
-            border-bottom: 2px solid var(--accent);
-            padding: 0 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .topbar-brand {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-        }
-
-        .brand-name {
-            font-family: var(--font-heading);
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: #FFFFFF;
-            letter-spacing: -0.02em;
-        }
-
-        .brand-name span { color: var(--accent); }
-
-        .brand-sub {
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--accent);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        [data-theme="dark"] .brand-sub {
-            color: #6EE7B7;
-        }
-
-        /* Minimalist Pill Theme Toggle */
-        .theme-switch-btn {
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            padding: 2px;
-            display: inline-flex;
-            align-items: center;
-            outline: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .switch-track {
-            width: 58px;
-            height: 32px;
-            background: #182232;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 9999px;
-            padding: 3px;
-            display: flex;
-            align-items: center;
-            position: relative;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
-            transition: background 0.25s ease, border-color 0.25s ease;
-        }
-
-        .theme-switch-btn:hover .switch-track,
-        .theme-switch-btn:focus-visible .switch-track {
-            border-color: var(--accent);
-        }
-
-        .switch-thumb {
-            width: 24px;
-            height: 24px;
-            background: #FFFFFF;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #111827;
-            transform: translateX(0);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .switch-icon {
-            width: 14px;
-            height: 14px;
-            display: block;
-            stroke-width: 2.2;
-        }
-
-        .switch-icon.moon { display: none; }
-
-        [data-theme="dark"] .switch-thumb {
-            transform: translateX(26px);
-            background: #FFFFFF;
-            color: #0F172A;
-        }
-
-        [data-theme="dark"] .switch-icon.sun { display: none; }
-        [data-theme="dark"] .switch-icon.moon { display: block; }
-
-        /* Main Container */
-        .page-container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 28px 24px 64px;
-        }
-
-        /* Top Navigation Row */
-        .nav-controls-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 22px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .back-nav-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 14px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            font-family: var(--font-heading);
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--text-heading);
-            transition: all 0.2s ease;
-            cursor: pointer;
-        }
-
-        .back-nav-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            transform: translateX(-2px);
-        }
-
-        .vault-status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--accent);
-            background: var(--accent-subtle);
-            padding: 4px 12px;
-            border-radius: 999px;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        /* Header Context */
-        .vault-header {
-            margin-bottom: 26px;
-        }
-
-        .college-tag {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            color: var(--accent);
-            text-transform: uppercase;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 6px;
-        }
-
-        .vault-header h1 {
-            font-family: var(--font-heading);
-            font-size: clamp(1.7rem, 2.4vw, 2.1rem);
-            font-weight: 800;
-            color: var(--text-heading);
-            letter-spacing: -0.02em;
-            margin-bottom: 6px;
-        }
-
-        .vault-header p {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            max-width: 680px;
-        }
-
-        /* Search & Filter Toolbar */
-        .filter-toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-        }
-
-        .search-box-wrap {
-            position: relative;
-            flex: 1;
-            max-width: 400px;
-            min-width: 260px;
-        }
-
-        .search-box-wrap input {
-            width: 100%;
-            padding: 9px 85px 9px 36px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            color: var(--text-heading);
-            font-family: var(--font-body);
-            font-size: 0.85rem;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .search-box-wrap input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-subtle);
-        }
-
-        .search-icon-svg {
-            position: absolute;
-            left: 11px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 15px;
-            height: 15px;
-            stroke: var(--text-muted);
-            pointer-events: none;
-        }
-
-        .search-counter-badge {
-            position: absolute;
-            right: 8px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--accent);
-            background: var(--accent-subtle);
-            padding: 3px 8px;
-            border-radius: 999px;
-        }
-
-        .category-filter-chips {
-            display: flex;
-            background: var(--bg-card-subtle);
-            padding: 3px;
-            border-radius: var(--radius-sm);
-            gap: 2px;
-            border: 1px solid var(--border-subtle);
-        }
-
-        .category-chip {
-            background: transparent;
-            border: none;
-            padding: 6px 14px;
-            font-family: var(--font-body);
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .category-chip.active {
-            background: var(--bg-card);
-            color: var(--text-heading);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-        }
-
-        [data-theme="dark"] .category-chip.active {
-            background: #1E293B;
-            color: #FFFFFF;
-        }
-
-        /* Bento Grid */
-        .groups-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-
-        /* Bento Card UI */
-        .group-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 16px 18px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: var(--shadow-card);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-            text-decoration: none;
-            color: inherit;
-            cursor: pointer;
-            outline: none;
-            min-height: 165px;
-        }
-
-        .group-card:hover, .group-card:focus-visible {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .card-top-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .wa-icon-bubble {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            background: var(--accent-subtle);
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-            flex-shrink: 0;
-        }
-
-        .group-card:hover .wa-icon-bubble {
-            transform: scale(1.05);
-            background: #25D366;
-            color: #FFFFFF;
-        }
-
-        .group-badge {
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 3px 8px;
-            border-radius: 4px;
-            letter-spacing: 0.02em;
-        }
-
-        /* Category Color Accents */
-        .badge-ge  { background: rgba(37, 99, 235, 0.08); color: #2563EB; }
-        .badge-sec { background: rgba(13, 148, 136, 0.08); color: #0D9488; }
-        .badge-vac { background: rgba(217, 119, 6, 0.08); color: #D97706; }
-        .badge-aec { background: rgba(147, 51, 234, 0.08); color: #9333EA; }
-
-        [data-theme="dark"] .badge-ge  { background: rgba(37, 99, 235, 0.15); color: #93C5FD; }
-        [data-theme="dark"] .badge-sec { background: rgba(13, 148, 136, 0.15); color: #5EEAD4; }
-        [data-theme="dark"] .badge-vac { background: rgba(217, 119, 6, 0.15); color: #FCD34D; }
-        [data-theme="dark"] .badge-aec { background: rgba(147, 51, 234, 0.15); color: #D8B4FE; }
-
-        .card-content h3 {
-            font-family: var(--font-heading);
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: var(--text-heading);
-            margin-bottom: 3px;
-            line-height: 1.35;
-        }
-
-        .card-content p {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 10px;
-            border-top: 1px solid var(--border-subtle);
-        }
-
-        .group-num {
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            letter-spacing: 0.04em;
-        }
-
-        .join-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--accent);
-            transition: transform 0.2s ease;
-        }
-
-        .group-card:hover .join-cta {
-            transform: translateX(3px);
-            color: var(--accent-hover);
-        }
-
-        /* Empty Search State */
-        .no-results-msg {
-            grid-column: 1 / -1;
-            padding: 44px 20px;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            background: var(--bg-card);
-            border: 1px dashed var(--border-color);
-            border-radius: var(--radius-md);
-        }
-
-        /* Responsive Breakpoints */
-        @media (max-width: 1040px) {
-            .groups-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 680px) {
-    .page-container {
-        padding: 14px 12px 44px;
-    }
-
-    .filter-toolbar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-    }
-
-    .search-box-wrap {
-        max-width: 100%;
-    }
-
-    .category-filter-chips {
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-
-    /* Meesho / Rednote 2x2 grid (4 cards at a time) */
-    .groups-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .groups-grid > * {
-        padding: 12px;
-        border-radius: 14px;
-        min-width: 0;
-        min-height: 0;
-        gap: 8px;
-    }
-
-    .groups-grid > *:hover {
-        transform: none;
-    }
-
-    .groups-grid > * h2,
-    .groups-grid > * h3,
-    .groups-grid > * h4 {
-        font-size: 0.88rem;
-        line-height: 1.25;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-
-    .groups-grid > * p {
-        font-size: 0.7rem;
-        line-height: 1.3;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Verified Official WhatsApp Communities and Academic Groups — VenkySpace SVC.">
+<meta name="theme-color" content="#121E2D">
+<title>Campus Groups Directory — VenkySpace</title>
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Calm Navy Blue & Anti-Flash White Core (Matches Homepage) */
+  --bg:#F2F3F5;
+  --sf:#FFFFFF;
+  --sf2:#E8ECF1;
+  --ln:#E0E5EC;
+  --ln2:#CBD4DF;
+  --navy:#121E2D;
+  --navy2:#1C2E45;
+  --ink:#121E2D;
+  --tx:#364559;
+  --mu:#627286;
+  --ac:#1E8A5E;
+  --ac-blue:#2B5FBA;
+  --t1:#EAF0FA;
+  --t1i:#254B8E;
+  --sb:rgba(30,138,94,.15);
+  --fc:#2B5FBA;
+
+  --ver-bg:#E4F4EC;
+  --ver-ink:#176B4A;
+  --wa-green:#24C660;
+
+  /* Soft Pastel Category Tints */
+  --badge-ge-bg:#E9EFFA;
+  --badge-ge-text:#24509E;
+  --badge-sec-bg:#E4F4EC;
+  --badge-sec-text:#176B4A;
+  --badge-vac-bg:#F8EFE4;
+  --badge-vac-text:#9C591E;
+  --badge-aec-bg:#F4EAF1;
+  --badge-aec-text:#833967;
+
+  --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --shadow-card:0 2px 12px -6px rgba(18,30,45,.06);
+  --shadow-hover:0 12px 26px -14px rgba(18,30,45,.16);
+  color-scheme:light;
 }
-    </style>
-    <script type="text/javascript">
+[data-theme=dark]{
+  --bg:#0C141F;
+  --sf:#131E2D;
+  --sf2:#1A283A;
+  --ln:#213146;
+  --ln2:#2D415B;
+  --navy:#2B5FBA;
+  --navy2:#224E9B;
+  --ink:#F2F3F5;
+  --tx:#CBD5E1;
+  --mu:#94A3B8;
+  --ac:#34D399;
+  --ac-blue:#70A5FA;
+  --t1:rgba(96,165,250,.14);
+  --t1i:#A5C8FD;
+  --sb:rgba(52,211,153,.20);
+  --fc:#70A5FA;
+
+  --ver-bg:rgba(52,211,153,.14);
+  --ver-ink:#5EE0AD;
+  --wa-green:#24C660;
+
+  --badge-ge-bg:rgba(96,165,250,.15);
+  --badge-ge-text:#93C5FD;
+  --badge-sec-bg:rgba(52,211,153,.14);
+  --badge-sec-text:#6EE7B7;
+  --badge-vac-bg:rgba(245,158,11,.14);
+  --badge-vac-text:#F7C576;
+  --badge-aec-bg:rgba(223,162,199,.15);
+  --badge-aec-text:#DFA2C7;
+
+  --shadow-card:0 4px 18px rgba(0,0,0,.35);
+  --shadow-hover:0 12px 26px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--fc);outline-offset:2px}
+.vs-ic{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* SHELL + NAVY SIDEBAR */
+.vs-shell{display:grid;grid-template-columns:268px minmax(0,1fr);align-items:start}
+.vs-sidebar{
+  --bw:#F2F3F4;--bg2:#93C5FD;
+  position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;
+  display:flex;flex-direction:column;padding:22px 14px 16px;
+  background:#121E2D;color:#B6C3D4;z-index:60;border-right:1px solid rgba(255,255,255,.06);
+  scrollbar-width:thin;scrollbar-color:rgba(242,243,244,.16) transparent;
+}
+.vs-sidebar::-webkit-scrollbar{width:5px}
+.vs-sidebar::-webkit-scrollbar-thumb{background:rgba(242,243,244,.16);border-radius:10px}
+.vs-side-top{display:flex;align-items:center;justify-content:space-between;padding:0 8px 24px}
+.vs-brand{display:inline-flex;align-items:baseline;gap:8px;line-height:1}
+.vs-brand b{font-weight:800;font-size:1.3rem;letter-spacing:-.02em;color:var(--bw)}
+.vs-brand b i{font-style:normal;color:#60A5FA}
+.vs-brand small{font-size:.75rem;font-weight:700;letter-spacing:.06em;color:var(--bg2)}
+.vs-nav-label{padding:0 12px 8px;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7C8FA6}
+.vs-nav{display:flex;flex-direction:column;gap:3px}
+.vs-nav a{
+  position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;
+  border-radius:10px;font-weight:500;color:#B6C3D4;transition:background-color .15s,color .15s;
+}
+.vs-nav a:hover{background:rgba(242,243,244,.07);color:#F2F3F4}
+.vs-nav a[aria-current=page]{background:rgba(242,243,244,.12);color:#F2F3F4;font-weight:600}
+.vs-nav a[aria-current=page]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:#60A5FA}
+.vs-nav-more{margin-top:22px}
+.vs-side-foot{margin-top:auto;padding:18px 12px 0;border-top:1px solid rgba(242,243,244,.09);font-size:.8125rem;color:#7C8FA6}
+.vs-side-foot b{display:block;color:#E2E8F0;font-weight:600}
+.vs-side-close{display:none;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;border:1px solid rgba(242,243,244,.16);background:transparent;color:#E2E8F0;cursor:pointer;line-height:0}
+.vs-backdrop{position:fixed;inset:0;z-index:55;background:rgba(12,20,31,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.vs-backdrop.on{opacity:1;visibility:visible;transition:opacity .3s}
+
+/* FROSTED TOPBAR */
+.vs-main{min-width:0;overflow-x:clip}
+.vs-topbar{
+  --bw:var(--ink);--bg2:var(--ac-blue);
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;min-height:64px;
+  padding:0 clamp(16px,3vw,40px);background:var(--bg);border-bottom:1px solid var(--ln);
+}
+@supports (background:color-mix(in srgb,red,blue)){
+  .vs-topbar{
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    -webkit-backdrop-filter:saturate(150%) blur(12px);backdrop-filter:saturate(150%) blur(12px);
+  }
+}
+.vs-icon-btn{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;line-height:0;border-radius:12px;border:1px solid var(--ln2);background:var(--sf);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.vs-icon-btn:hover{background:var(--sf2)}
+.vs-hamburger,.vs-topbar-brand{display:none}
+.vs-topbar-crumb{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:700;color:var(--ink)}
+.vs-topbar-crumb span{color:var(--mu);font-weight:500}
+.vs-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.vs-quick{display:flex;align-items:center;gap:4px}
+.vs-quick a{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:9px;
+  font-size:.875rem;font-weight:500;color:var(--mu);transition:color .15s,background .15s;
+}
+.vs-quick a:hover{color:var(--ink);background:var(--sf2)}
+.vs-quick a .vs-ic{width:16px;height:16px;opacity:.85}
+
+/* MAIN WORKSPACE & HERO */
+.page-container{max-width:1180px;margin:0 auto;padding:28px clamp(16px,3vw,40px) 72px}
+.nav-controls-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.back-nav-btn{
+  display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;
+  background:var(--sf);border:1px solid var(--ln2);border-radius:999px;
+  font-size:.82rem;font-weight:700;color:var(--ink);
+  box-shadow:0 2px 8px -5px rgba(18,30,45,.12);
+  transition:border-color .15s,color .15s,transform .15s;
+}
+.back-nav-btn:hover{border-color:var(--ac);color:var(--ac);transform:translateX(-2px)}
+.back-nav-btn:active{transform:scale(.96)}
+
+.vault-status-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.71rem;font-weight:700;color:var(--ver-ink);background:var(--ver-bg);
+  padding:5px 11px;border-radius:999px;letter-spacing:.02em;
+}
+
+.vault-header{
+  display:flex;align-items:center;gap:18px;margin-bottom:22px;
+  padding:20px 22px;border-radius:22px;background:var(--sf);border:1px solid var(--ln);
+  box-shadow:var(--shadow-card);
+}
+.vs-hero-squircle{
+  width:62px;height:62px;border-radius:18px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  background:#FFFFFF;border:1px solid var(--ln);
+  box-shadow:0 10px 20px -14px rgba(18,30,45,.22);
+}
+[data-theme=dark] .vs-hero-squircle{background:var(--sf2)}
+.vs-hero-squircle img{width:46px;height:46px;display:block;object-fit:contain}
+.vault-header-copy{min-width:0;flex:1}
+.college-tag{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  background:var(--ver-bg);color:var(--ver-ink);font-size:.7rem;font-weight:700;letter-spacing:.02em;
+  margin-bottom:5px;
+}
+.vault-header h1{font:800 clamp(1.35rem,2.4vw,1.85rem)/1.16 var(--sans);letter-spacing:-.025em;color:var(--ink)}
+.vault-header p{margin-top:4px;font-size:.86rem;font-weight:500;color:var(--mu);max-width:680px}
+
+/* SEARCH & SEGMENTED CONTROL */
+.filter-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.search-box-wrap{position:relative;flex:1;max-width:410px;min-width:240px}
+.search-box-wrap input{
+  width:100%;height:42px;padding:0 106px 0 40px;
+  background:var(--sf);border:1px solid var(--ln2);border-radius:14px;
+  color:var(--ink);font-size:.86rem;font-weight:500;outline:none;
+  box-shadow:0 2px 8px -6px rgba(18,30,45,.08);
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+.search-box-wrap input::placeholder{color:var(--mu);font-weight:400}
+.search-box-wrap input:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--sb)}
+.search-icon-svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--mu);pointer-events:none}
+.search-right-meta{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px}
+.search-clear-btn{
+  width:22px;height:22px;border-radius:50%;border:0;background:var(--sf2);
+  color:var(--mu);display:none;align-items:center;justify-content:center;cursor:pointer;padding:0;
+}
+.search-clear-btn.is-visible{display:inline-flex}
+.search-clear-btn:hover{color:var(--ink)}
+.search-counter-badge{
+  font-size:.7rem;font-weight:700;color:var(--ver-ink);background:var(--ver-bg);
+  padding:4px 9px;border-radius:999px;white-space:nowrap;
+}
+
+.category-filter-chips{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--sf2);padding:4px;border-radius:14px;border:1px solid var(--ln);
+  max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.category-filter-chips::-webkit-scrollbar{display:none}
+.category-chip{
+  background:transparent;border:none;padding:7px 13px;min-height:34px;
+  font-size:.77rem;font-weight:600;color:var(--mu);border-radius:10px;
+  cursor:pointer;transition:all .16s ease;white-space:nowrap;flex:none;
+}
+.category-chip:hover{color:var(--ink)}
+.category-chip.active{background:var(--sf);color:var(--ink);font-weight:700;box-shadow:0 2px 8px -3px rgba(18,30,45,.15)}
+
+/* BENTO GRID & GROUP CARDS */
+.groups-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.group-card{
+  background:var(--sf);border:1px solid var(--ln);border-radius:20px;
+  padding:18px 18px 16px;min-height:164px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:var(--shadow-card);text-decoration:none;color:inherit;cursor:pointer;outline:none;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+@media (hover:hover){
+  .group-card:not(.is-pending):hover,.group-card:not(.is-pending):focus-visible{
+    transform:translateY(-3px);border-color:var(--ln2);box-shadow:var(--shadow-hover);
+  }
+}
+.group-card:not(.is-pending):active{transform:scale(.98)}
+.group-card.is-pending{cursor:default;opacity:.78}
+
+.card-top-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
+.wa-icon-bubble{
+  width:40px;height:40px;border-radius:13px;
+  background:var(--ver-bg);color:var(--ac);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .18s ease,background-color .18s ease,color .18s ease;
+}
+.wa-icon-bubble svg{width:19px;height:19px;display:block;flex:none}
+.group-card:not(.is-pending):hover .wa-icon-bubble{transform:scale(1.05);background:var(--wa-green);color:#FFFFFF}
+
+.group-badge{font-size:.69rem;font-weight:700;padding:4px 9px;border-radius:999px;letter-spacing:.01em;white-space:nowrap}
+.badge-ge{background:var(--badge-ge-bg);color:var(--badge-ge-text)}
+.badge-sec{background:var(--badge-sec-bg);color:var(--badge-sec-text)}
+.badge-vac{background:var(--badge-vac-bg);color:var(--badge-vac-text)}
+.badge-aec{background:var(--badge-aec-bg);color:var(--badge-aec-text)}
+
+.card-content h3{font-size:.97rem;font-weight:700;color:var(--ink);margin-bottom:4px;line-height:1.32}
+.card-content p{font-size:.77rem;font-weight:500;color:var(--mu);line-height:1.4}
+
+.card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:11px;margin-top:14px;border-top:1px solid var(--ln)}
+.group-num{font-size:.72rem;font-weight:700;color:var(--mu);letter-spacing:.02em}
+.join-cta{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;
+  background:var(--ver-bg);color:var(--ver-ink);font-size:.73rem;font-weight:700;
+  transition:background-color .16s,color .16s,transform .16s;
+}
+.join-cta.is-soon{background:var(--sf2);color:var(--mu)}
+.group-card:not(.is-pending):hover .join-cta{background:var(--ac);color:#FFFFFF;transform:translateX(1px)}
+[data-theme=dark] .group-card:not(.is-pending):hover .join-cta{color:#0C141F}
+
+.no-results-msg{
+  grid-column:1 / -1;padding:44px 20px;text-align:center;color:var(--mu);font-size:.9rem;
+  background:var(--sf);border:1px dashed var(--ln2);border-radius:20px;
+}
+.no-results-ic{
+  width:46px;height:46px;margin:0 auto 12px;border-radius:16px;
+  background:var(--ver-bg);color:var(--ver-ink);display:flex;align-items:center;justify-content:center;
+}
+
+.vs-mobile-dock{display:none}
+
+@media (max-width:991px){
+  .vs-shell{display:block}
+  .vs-sidebar{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);transform:translateX(-102%);visibility:hidden;transition:transform .3s cubic-bezier(.16,1,.3,1),visibility 0s .3s}
+  .vs-sidebar.is-open{transform:none;visibility:visible;box-shadow:8px 0 32px rgba(0,0,0,.45);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+  .vs-side-close{display:inline-flex}
+  .vs-topbar{gap:10px;min-height:54px;padding:7px 14px}
+  .vs-hamburger{display:inline-flex;width:38px;height:38px}
+  .vs-topbar-brand{display:inline-flex;margin-right:auto}
+  .vs-topbar-crumb{display:none}
+  .vs-quick{display:none}
+  .groups-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media (max-width:768px){
+  .vs-brand b{font-size:1.15rem}
+  .vs-brand small{font-size:.66rem}
+  .page-container{padding:14px 12px 108px}
+  .nav-controls-row{margin-bottom:14px;gap:8px}
+  .back-nav-btn{min-height:34px;padding:0 12px;font-size:.76rem}
+  .vault-status-pill{font-size:.66rem;padding:4px 9px}
+  .vault-header{padding:14px;border-radius:18px;gap:12px;margin-bottom:16px}
+  .vs-hero-squircle{width:50px;height:50px;border-radius:15px}
+  .vs-hero-squircle img{width:36px;height:36px}
+  .vault-header h1{font-size:1.22rem}
+  .vault-header p{font-size:.76rem;line-height:1.42}
+  .filter-toolbar{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:14px}
+  .search-box-wrap{max-width:100%}
+  .category-filter-chips{width:100%}
+  .category-chip{padding:6px 11px;font-size:.73rem}
+  .groups-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .group-card{min-height:0;min-width:0;padding:13px 12px;border-radius:18px}
+  .card-top-row{margin-bottom:10px}
+  .wa-icon-bubble{width:34px;height:34px;border-radius:11px}
+  .wa-icon-bubble svg{width:16px;height:16px}
+  .group-badge{font-size:.62rem;padding:3px 7px}
+  .card-content h3{
+    font-size:.85rem;line-height:1.25;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .card-content p{
+    font-size:.69rem;line-height:1.32;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .card-footer{padding-top:9px;margin-top:10px}
+  .group-num{font-size:.66rem}
+  .join-cta{font-size:.67rem;padding:3px 8px}
+  .vs-mobile-dock{
+    position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:52;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
+    padding:6px;border-radius:999px;
+    background:#121E2D;border:1px solid rgba(255,255,255,.1);
+    box-shadow:0 16px 36px -10px rgba(12,20,31,.55);
+  }
+  [data-theme=dark] .vs-mobile-dock{background:#18263A;border-color:rgba(255,255,255,.14)}
+  .vs-dock-item{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1;
+    min-height:44px;padding:4px 2px;border-radius:999px;
+    font-size:.6rem;font-weight:600;color:#9FB0C4;background:transparent;border:0;
+    transition:color .15s,background .15s,transform .1s;
+  }
+  .vs-dock-item svg{width:17px;height:17px;display:block;flex:none}
+  .vs-dock-item[aria-current=page]{background:#F2F3F4;color:#121E2D;font-weight:700}
+  .vs-dock-item:active{transform:scale(.95)}
+}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<script>
+try{
+  var t=localStorage.getItem('venky-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+}catch(e){}
+</script>
+<script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -571,822 +376,313 @@
 </head>
 <body>
 
-    <!-- Minimalist Top Navigation -->
-    <header class="vault-topbar">
-        <a href="../index.html" class="topbar-brand">
-            <span class="brand-name">VenkySpace<span>.</span></span>
-            <span class="brand-sub">WhatsApp Directory</span>
-        </a>
+<svg width="0" height="0" style="position:absolute" focusable="false" aria-hidden="true"><defs>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-vault" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/><rect width="18" height="18" x="3" y="4" rx="2"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></symbol>
+<symbol id="i-campus" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M9 11h.01M15 11h.01"/></symbol>
+<symbol id="i-dash" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></symbol>
+</defs></svg>
 
-        <div class="topbar-right">
-            <!-- Minimalist Pill Theme Toggle -->
-            <button class="theme-switch-btn" id="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle Theme" title="Toggle Light / Dark Mode">
-                <span class="switch-track">
-                    <span class="switch-thumb">
-                        <!-- Sun Icon -->
-                        <svg class="switch-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="4.5"></circle>
-                            <line x1="12" y1="1" x2="12" y2="4"></line>
-                            <line x1="12" y1="20" x2="12" y2="23"></line>
-                            <line x1="4.22" y1="4.22" x2="6.34" y2="6.34"></line>
-                            <line x1="17.66" y1="17.66" x2="19.78" y2="19.78"></line>
-                            <line x1="1" y1="12" x2="4" y2="12"></line>
-                            <line x1="20" y1="12" x2="23" y2="12"></line>
-                            <line x1="4.22" y1="19.78" x2="6.34" y2="17.66"></line>
-                            <line x1="17.66" y1="6.34" x2="19.78" y2="4.22"></line>
-                        </svg>
-                        <!-- Moon Icon -->
-                        <svg class="switch-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                        </svg>
-                    </span>
-                </span>
-            </button>
-        </div>
+<div class="vs-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+<div class="vs-shell">
+  <aside class="vs-sidebar" id="workspace-sidebar" aria-label="Academic Hub Sidebar">
+    <div class="vs-side-top">
+      <a href="../index.html" class="vs-brand" aria-label="VenkySpace Home"><b>VenkySpace<i>.</i></b><small>SVC DU</small></a>
+      <button class="vs-side-close" id="sidebar-close-btn" type="button" aria-label="Close navigation menu"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="vs-nav-label">Academic Hub</div>
+    <nav class="vs-nav" aria-label="Academic Hub">
+      <a href="../index.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-dash"/></svg>Dashboard</a>
+      <a href="pyqs.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-vault"/></svg>PYQs 10-Yr Vault</a>
+      <a href="syllabus.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-scroll"/></svg>UGCF Syllabus</a>
+      <a href="timetable.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-cal"/></svg>Time Table PDFs</a>
+      <a href="notes.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-pen"/></svg>Notes Vault</a>
+      <a href="officialwagroups.html" aria-current="page"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Campus Groups</a>
+      <a href="campusfaq.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-campus"/></svg>Campus FAQs</a>
+    </nav>
+    <div class="vs-nav-more">
+      <div class="vs-nav-label">Workspace</div>
+      <nav class="vs-nav" aria-label="Workspace">
+        <a href="profile.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-user"/></svg>Student Profile</a>
+        <a href="about.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-info"/></svg>About</a>
+        <a href="contact.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-mail"/></svg>Contact</a>
+      </nav>
+    </div>
+    <div class="vs-side-foot"><b>VenkySpace v1.5</b>Built for SVC Students</div>
+  </aside>
+
+  <div class="vs-main">
+    <header class="vs-topbar">
+      <button class="vs-icon-btn vs-hamburger" id="mobile-hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="workspace-sidebar"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+      <a href="../index.html" class="vs-brand vs-topbar-brand" aria-label="VenkySpace Home"><b>VenkySpace<i>.</i></b><small>SVC DU</small></a>
+      <div class="vs-topbar-crumb"><span>Academic Hub</span> / <b>Campus Groups</b></div>
+      <div class="vs-actions">
+        <nav class="vs-quick" aria-label="Quick links">
+          <a href="../index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="profile.html"><svg class="vs-ic" viewBox="0 0 24 24"><use href="#i-user"/></svg>Profile</a>
+        </nav>
+      </div>
     </header>
 
     <div class="page-container">
+      <div class="nav-controls-row">
+        <a href="../index.html" class="back-nav-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>Dashboard</span>
+        </a>
+        <span class="vault-status-pill">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          <span id="verified-total-text">0 Verified Batch Groups</span>
+        </span>
+      </div>
 
-        <!-- Top Navigation Row -->
-        <div class="nav-controls-row">
-            <a href="../index.html" class="back-nav-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                <span>Dashboard</span>
-            </a>
-            <span class="vault-status-pill">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-                29 Verified Batch Groups
-            </span>
+      <header class="vault-header">
+        <div class="vs-hero-squircle" aria-hidden="true">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="">
+        </div>
+        <div class="vault-header-copy">
+          <span class="college-tag">SVC &bull; Official Student Communities</span>
+          <h1>Campus Groups</h1>
+          <p>Join active generic electives, skill enhancement practicals, and value-added study circles moderated by student coordinators.</p>
+        </div>
+      </header>
+
+      <div class="filter-toolbar">
+        <div class="search-box-wrap">
+          <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="group-search" placeholder="Search course, section, category (Python, EVS…)" autocomplete="off">
+          <div class="search-right-meta">
+            <button type="button" class="search-clear-btn" id="group-search-clear" aria-label="Clear search">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <span class="search-counter-badge" id="group-counter">0 Groups</span>
+          </div>
         </div>
 
-        <!-- Header Context -->
-        <header class="vault-header">
-            <span class="college-tag">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
-                SVC • Official Student Communities
-            </span>
-            <h1>WhatsApp Communities</h1>
-            <p>Access active generic electives, skill enhancement practicals, and value-added study circles moderated by elected student coordinators.</p>
-        </header>
+        <div class="category-filter-chips" id="category-chips" role="tablist" aria-label="Filter groups by category"></div>
+      </div>
 
-        <!-- Search & Filter Controls -->
-        <div class="filter-toolbar">
-            <div class="search-box-wrap">
-                <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                <input type="text" id="group-search" placeholder="Search by course name, section, category (e.g. Python, EVS)..." autocomplete="off">
-                <span class="search-counter-badge" id="group-counter">29 Groups</span>
-            </div>
+      <div class="groups-grid" id="groups-grid"></div>
 
-            <!-- Category Filter Chips -->
-            <div class="category-filter-chips">
-                <button class="category-chip active" data-category="all">All (29)</button>
-                <button class="category-chip" data-category="SEC">SEC (17)</button>
-                <button class="category-chip" data-category="VAC">VAC (7)</button>
-                <button class="category-chip" data-category="GE">GE (3)</button>
-                <button class="category-chip" data-category="AEC">AEC (2)</button>
-            </div>
+      <div id="no-results" class="no-results-msg" style="display: none;">
+        <div class="no-results-ic">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </div>
-
-        <!-- ========================================================
-             29 VERIFIED WHATSAPP GROUPS (RENUMBERED & ORGANIZED)
-             ======================================================== -->
-        <div class="groups-grid" id="groups-grid">
-
-            <!-- ----------------------------------------------------
-                 1. GE — GENERIC ELECTIVES
-                 ---------------------------------------------------- -->
-            <a href="https://chat.whatsapp.com/FZdKNSpn3jSCRRX9TrFxID?mode=gi_t" target="_blank" rel="noopener noreferrer" class="group-card" data-category="GE">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-ge">GE Elective</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>GE Business Organisation Sem 1</h3>
-                        <p>Department of Commerce • Semester 1</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #01</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/K9ftIuEjStNJ6z7RbuFucj?mode=gi_t" target="_blank" rel="noopener noreferrer" class="group-card" data-category="GE">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-ge">GE Elective</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>GE BO Sem 1 (Batch 2026-27)</h3>
-                        <p>Business Organisation Study Group</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #02</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/LB70hygTrqWAN5RLLwIGwo?s=sw&p=a&mlu=4" target="_blank" rel="noopener noreferrer" class="group-card" data-category="GE">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-ge">GE Elective</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Museum &amp; Museology</h3>
-                        <p>Department of History • Interdisciplinary Group</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #03</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <!-- ----------------------------------------------------
-                 2. SEC — SKILL ENHANCEMENT COURSES
-                 ---------------------------------------------------- -->
-            <a href="https://chat.whatsapp.com/EcuNh11mRxHD0cazHKaFM2?mode=gi_t" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Creative Writing (Section A)</h3>
-                        <p>Department of English • Practical Workshop</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #04</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/BT8jNxtqospIg2pQmq2BsE?s=sw&p=a&mlu=0&ilr=0" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Creative Writing (Section B)</h3>
-                        <p>Department of English • Workshop Group</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #05</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/IFCx8IR3D2K9IR58XC9w8f" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Creative Writing (Section C)</h3>
-                        <p>Department of English • Practical Group</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #06</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/LH1vD4j7yOc0coAnJrQoN2?s=sh&p=a&ilr=4" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Personality Dev &amp; Comm. (Sec A)</h3>
-                        <p>Communication &amp; Professional Skills</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #07</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/JQ5ywX7aXJf4iF7i8dr9iT?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Personality Dev &amp; Comm. (Sec B)</h3>
-                        <p>Communication &amp; Professional Skills</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #08</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/LT2658RC01P1UeDNhhtxX8?s=sw&p=a&mlu=0&ilr=4" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Personality Dev &amp; Comm. (Sec C)</h3>
-                        <p>Communication &amp; Professional Skills</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #09</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/BptXrgeJKVw2UNPXrL0ajI?s=sh&p=a&mlu=4&ilr=4" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Advance Spreadsheet Tools</h3>
-                        <p>Excel &amp; Data Analysis Lab Group</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #10</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/FxuIl23IfDUJkXnK8TPfKe?s=sw&p=a&ilr=0" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Basic IT Tools</h3>
-                        <p>Information Technology Computer Practice</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #11</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/KZ394wWJQtz4CKupKkwtqT?s=sw&p=a&mlu=4" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Digital Marketing</h3>
-                        <p>Department of Commerce • Practical Workshops</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #12</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/GsLFIjadDBYEyOjdgsUWad" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Essentials of Python</h3>
-                        <p>Programming Basics &amp; Problem Solving</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #13</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/DqRZ6RYDk4r8JeFJiIKNiY?s=sw&p=a&ilr=0" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Programming Using Python</h3>
-                        <p>Computer Science Lab Batch</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #14</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/IZuzTQaqZcDC2LpKVCrzuu" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Green Belt Development</h3>
-                        <p>Environmental Botany Practical Group</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #15</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/ICNogUJsHjz4WZoIA5dIbD?s=sh&p=a&ilr=1" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Political Leadership &amp; Communication</h3>
-                        <p>Department of Political Science Group</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #16</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/CJkELaaGWQp9Fk322Lh4BG?s=cl&p=a&ilr=4" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Rachnatmak Lekhan</h3>
-                        <p>Department of Hindi • Creative Writing Circle</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #17</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/EmC2dn3KjqRKYCgWXyQ0Fu?s=sh&p=a&ilr=0" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Vedic Maths-I</h3>
-                        <p>Department of Mathematics • Speed Math Lab</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #18</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/Jxsub6je7YTEOu9egsiNHW?s=sw&p=a&mlu=4" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Yoga in Practice (Sem 1)</h3>
-                        <p>Physical Education &amp; Wellness</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #19</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/Jxsub6je7YTEOu9egsiNHW?s=sw&p=a&mlu=4" target="_blank" rel="noopener noreferrer" class="group-card" data-category="SEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-sec">SEC Skill</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Yoga In Practice</h3>
-                        <p>Practical Yoga &amp; Asana Sessions</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #20</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <!-- ----------------------------------------------------
-                 3. VAC — VALUE ADDITION COURSES
-                 ---------------------------------------------------- -->
-            <a href="https://chat.whatsapp.com/KbwJg10RaEn2ODqjsmlGP4?mode=gi_t" target="_blank" rel="noopener noreferrer" class="group-card" data-category="VAC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-vac">VAC Value</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Financial Literacy (Sem 1 Sec B)</h3>
-                        <p>Personal Finance &amp; Tax Essentials</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #21</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/JCYTR5JEQO174tmNPzR0xl" target="_blank" rel="noopener noreferrer" class="group-card" data-category="VAC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-vac">VAC Value</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Ayurveda (Section A)</h3>
-                        <p>Ayurvedic Nutrition &amp; Holistic Health</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #22</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/CSHrMtNLq9VFfhZGkeMBOp?s=sw&p=a&mlu=4" target="_blank" rel="noopener noreferrer" class="group-card" data-category="VAC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-vac">VAC Value</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Const. Values &amp; Duties (Sec A)</h3>
-                        <p>Ethics, Constitution &amp; Citizen Rights</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #23</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/HbjniIKxeYALvz8nMjjHJ1?s=sw&p=a&mlu=0&ilr=4" target="_blank" rel="noopener noreferrer" class="group-card" data-category="VAC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-vac">VAC Value</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Const. Values &amp; Duties (Sec B)</h3>
-                        <p>Ethics, Constitution &amp; Citizen Rights</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #24</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/J2eZ99fCasv1GVCKqS2TyI?s=sw&p=a&mlu=4" target="_blank" rel="noopener noreferrer" class="group-card" data-category="VAC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-vac">VAC Value</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Essentials Food Nutrients</h3>
-                        <p>Biochemistry &amp; Clinical Nutrition Basics</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #25</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/GuOsvBvX5u183UMjvaqeW1?s=sw&p=i&mlu=4&amv=2" target="_blank" rel="noopener noreferrer" class="group-card" data-category="VAC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-vac">VAC Value</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Fitness &amp; Wellness 2026-27</h3>
-                        <p>Sports Council &amp; Health Community</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #26</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/JajQficmkeV09Lhyc8bMyc" target="_blank" rel="noopener noreferrer" class="group-card" data-category="VAC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-vac">VAC Value</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Healthy &amp; Sust. Food Choices</h3>
-                        <p>Sustainable Living &amp; Food Science Group</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #27</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <!-- ----------------------------------------------------
-                 4. AEC — ABILITY ENHANCEMENT COURSES
-                 ---------------------------------------------------- -->
-            <a href="https://chat.whatsapp.com/DB9NwqLSRQUKk2oN0zmJ8U?mode=gi_t" target="_blank" rel="noopener noreferrer" class="group-card" data-category="AEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-aec">AEC Ability</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>EVS Sociology 2026-2030</h3>
-                        <p>Environmental Science Compulsory Module</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #28</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-            <a href="https://chat.whatsapp.com/JsEVZRZeeH053QmhRGwrki?s=sw&p=a&mlu=4&ilr=4" target="_blank" rel="noopener noreferrer" class="group-card" data-category="AEC">
-                <div>
-                    <div class="card-top-row">
-                        <div class="wa-icon-bubble">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                        </div>
-                        <span class="group-badge badge-aec">AEC Ability</span>
-                    </div>
-                    <div class="card-content">
-                        <h3>Hindi (Section B)</h3>
-                        <p>Department of Hindi • Language Communication</p>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <span class="group-num">Group #29</span>
-                    <span class="join-cta">
-                        <span>Join Group</span>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </span>
-                </div>
-            </a>
-
-        </div>
-
-        <!-- No Results Fallback -->
-        <div id="no-results" class="no-results-msg" style="display: none;">
-            <div style="width: 44px; height: 44px; margin: 0 auto 10px; border-radius: 50%; background: var(--accent-subtle); color: var(--accent); display: flex; align-items: center; justify-content: center;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            </div>
-            <strong>No WhatsApp community groups found</strong>
-            <p style="font-size: 0.82rem; margin-top: 4px; color: var(--text-muted);">Try searching for another subject or clear your category filter.</p>
-        </div>
-
+        <strong>No WhatsApp community groups found</strong>
+        <p style="font-size: 0.82rem; margin-top: 4px; color: var(--mu);">Try searching for another subject or clear your category filter.</p>
+      </div>
     </div>
+  </div>
+</div>
 
-    <!-- ========================================================
-         SEARCH, FILTER & MINIMALIST THEME ENGINE
-         ======================================================== -->
-    <script>
-        const searchInput = document.getElementById('group-search');
-        const filterChips = document.querySelectorAll('.category-chip');
-        const cards = document.querySelectorAll('.group-card');
-        const counter = document.getElementById('group-counter');
-        const noResults = document.getElementById('no-results');
+<nav class="vs-mobile-dock" aria-label="Quick Mobile Navigation">
+  <a class="vs-dock-item" href="../index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+  </a>
+  <a class="vs-dock-item" href="pyqs.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>
+    <span>PYQs</span>
+  </a>
+  <a class="vs-dock-item" href="syllabus.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>Syllabus</span>
+  </a>
+  <a class="vs-dock-item" href="timetable.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+    <span>Timetable</span>
+  </a>
+  <a class="vs-dock-item" href="profile.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+    <span>Profile</span>
+  </a>
+</nav>
 
-        let activeCategory = 'all';
+<!-- Loads all WhatsApp group links from the root folder -->
+<script src="../groups-data.js"></script>
 
-        function applyFilter() {
-            const query = searchInput.value.toLowerCase().trim();
-            let visibleCount = 0;
+<script>
+const grid = document.getElementById('groups-grid');
+const chipsContainer = document.getElementById('category-chips');
+const searchInput = document.getElementById('group-search');
+const searchClear = document.getElementById('group-search-clear');
+const counter = document.getElementById('group-counter');
+const noResults = document.getElementById('no-results');
+const verifiedTotalText = document.getElementById('verified-total-text');
 
-            cards.forEach(card => {
-                const title = card.querySelector('h3').textContent.toLowerCase();
-                const subtitle = card.querySelector('p').textContent.toLowerCase();
-                const category = card.getAttribute('data-category');
+let activeCategory = 'all';
 
-                const matchesCategory = (activeCategory === 'all' || category === activeCategory);
-                const matchesQuery = title.includes(query) || subtitle.includes(query) || category.toLowerCase().includes(query);
+function esc(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
 
-                if (matchesCategory && matchesQuery) {
-                    card.style.display = 'flex';
-                    visibleCount++;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
+function isLinkReady(rawUrl) {
+    const u = String(rawUrl || '').trim();
+    const lower = u.toLowerCase();
+    return Boolean(u && u !== '#' && !lower.includes('insert the link') && !lower.includes('insert your link'));
+}
 
-            counter.textContent = `${visibleCount} Group${visibleCount === 1 ? '' : 's'}`;
-            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-        }
+function renderFilterChips(groups) {
+    const counts = { SEC: 0, VAC: 0, GE: 0, AEC: 0 };
+    groups.forEach(g => { counts[g.category] = (counts[g.category] || 0) + 1; });
 
-        searchInput.addEventListener('input', applyFilter);
+    const order = ['all', ...Object.keys(counts).filter(k => counts[k] > 0)];
+    chipsContainer.innerHTML = order.map(cat => {
+        const count = cat === 'all' ? groups.length : counts[cat];
+        const label = cat === 'all' ? `All (${count})` : `${cat} (${count})`;
+        return `<button class="category-chip${cat === activeCategory ? ' active' : ''}" type="button" data-category="${esc(cat)}">${esc(label)}</button>`;
+    }).join('');
 
-        filterChips.forEach(chip => {
-            chip.addEventListener('click', () => {
-                filterChips.forEach(c => c.classList.remove('active'));
-                chip.classList.add('active');
-                activeCategory = chip.getAttribute('data-category');
-                applyFilter();
-            });
+    chipsContainer.querySelectorAll('.category-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            chipsContainer.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            activeCategory = chip.getAttribute('data-category');
+            applyFilter();
         });
+    });
+}
 
-        // Minimalist Pill Theme Toggle Controller
-        const themeBtn = document.getElementById('theme-toggle');
+function renderGroups(groups) {
+    grid.innerHTML = '';
+    groups.forEach((g, idx) => {
+        const ready = isLinkReady(g.link);
+        const badgeInfo = (typeof GROUP_BADGES !== 'undefined' && GROUP_BADGES[g.category])
+            ? GROUP_BADGES[g.category]
+            : { label: g.category || 'Group', badgeClass: 'badge-ge' };
+        const num = `#${String(idx + 1).padStart(2, '0')}`;
 
-        function setTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            localStorage.setItem('venky-theme', theme);
-            if (themeBtn) {
-                themeBtn.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
-            }
+        const card = document.createElement(ready ? 'a' : 'div');
+        card.className = 'group-card' + (ready ? '' : ' is-pending');
+        card.setAttribute('data-category', g.category || '');
+        card.setAttribute('data-search', `${g.title} ${g.sub} ${g.category}`.toLowerCase());
+        if (ready) {
+            card.href = g.link.trim();
+            card.target = '_blank';
+            card.rel = 'noopener noreferrer';
         }
 
-        function initTheme() {
-            const savedTheme = localStorage.getItem('venky-theme') ||
-                (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            setTheme(savedTheme);
-        }
+        card.innerHTML = `
+            <div>
+                <div class="card-top-row">
+                    <div class="wa-icon-bubble"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></div>
+                    <span class="group-badge ${esc(badgeInfo.badgeClass)}">${esc(badgeInfo.label)}</span>
+                </div>
+                <div class="card-content">
+                    <h3>${esc(g.title)}</h3>
+                    <p>${esc(g.sub)}</p>
+                </div>
+            </div>
+            <div class="card-footer">
+                <span class="group-num">${num}</span>
+                ${ready
+                    ? `<span class="join-cta"><span>Join</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><use href="#i-up-right"/></svg></span>`
+                    : `<span class="join-cta is-soon">Coming Soon</span>`}
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
 
-        if (themeBtn) {
-            themeBtn.addEventListener('click', () => {
-                const current = document.documentElement.getAttribute('data-theme');
-                setTheme(current === 'dark' ? 'light' : 'dark');
-            });
-        }
+function applyFilter() {
+    const query = searchInput.value.toLowerCase().trim();
+    if (searchClear) searchClear.classList.toggle('is-visible', query.length > 0);
+    let visibleCount = 0;
 
-        initTheme();
-    </script>
+    grid.querySelectorAll('.group-card').forEach(card => {
+        const category = card.getAttribute('data-category');
+        const haystack = card.getAttribute('data-search') || '';
+        const matchesCategory = (activeCategory === 'all' || category === activeCategory);
+        const matchesQuery = haystack.includes(query);
+
+        if (matchesCategory && matchesQuery) {
+            card.style.display = 'flex';
+            visibleCount++;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    counter.textContent = `${visibleCount} Group${visibleCount === 1 ? '' : 's'}`;
+    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+searchInput.addEventListener('input', applyFilter);
+
+if (searchClear) {
+    searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilter();
+        searchInput.focus();
+    });
+}
+
+// Startup
+if (typeof WA_GROUPS === 'undefined') {
+    grid.innerHTML = `<div class="no-results-msg"><strong>Could not load groups-data.js</strong><p style="font-size:0.82rem;margin-top:4px;">Make sure <strong>groups-data.js</strong> is saved in your main root folder next to <code>timetable-data.js</code>.</p></div>`;
+} else {
+    verifiedTotalText.textContent = `${WA_GROUPS.length} Verified Batch Groups`;
+    renderFilterChips(WA_GROUPS);
+    renderGroups(WA_GROUPS);
+    applyFilter();
+}
+
+// Mobile Sidebar Drawer Controller
+(function initDrawer() {
+    const sb = document.getElementById('workspace-sidebar');
+    const bd = document.getElementById('sidebar-backdrop');
+    const burger = document.getElementById('mobile-hamburger');
+    const closeBtn = document.getElementById('sidebar-close-btn');
+    const mq = window.matchMedia('(max-width:991px)');
+    let lastTrigger = burger;
+
+    if (!sb || !bd || !burger || !closeBtn) return;
+
+    function openDrawer(trigger) {
+        lastTrigger = trigger || burger;
+        sb.classList.add('is-open');
+        bd.classList.add('on');
+        burger.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+    }
+    function closeDrawer(refocus) {
+        sb.classList.remove('is-open');
+        bd.classList.remove('on');
+        burger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        if (refocus && lastTrigger) lastTrigger.focus();
+    }
+
+    burger.addEventListener('click', () => openDrawer(burger));
+    closeBtn.addEventListener('click', () => closeDrawer(true));
+    bd.addEventListener('click', () => closeDrawer(true));
+    sb.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => { if (mq.matches) closeDrawer(false); });
+    });
+    document.addEventListener('keydown', (e) => {
+        if (!sb.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeDrawer(true);
+    });
+    const onMq = () => { if (!mq.matches) closeDrawer(false); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+    else mq.addListener(onMq);
+})();
+</script>
 </body>
 </html>
