@@ -679,6 +679,7 @@ button,input,select{font:inherit}
     </div>
   </div>
 </div>
+
 <!-- EDIT COURSE & SUBJECTS MODAL + RESET WARNING -->
 <div class="vs-modal-backdrop" id="edit-subjects-backdrop" aria-hidden="true">
   <div class="vs-modal" role="dialog" aria-modal="true" aria-labelledby="edit-subjects-title">
@@ -997,7 +998,6 @@ const EXTRA_SUBJECTS_BY_CATEGORY = {
     {title:'Intermediate Telugu (AEC B)',tag:'Telugu B',criteria:'Sem 3 AEC'}
   ]
 };
-
 /* =========================================================================
    EVEN-SEMESTER (SEM 2, 4, 6) SEC, VAC, GE, DSE & HONS VS PROG RULES
    ========================================================================= */
@@ -1094,23 +1094,23 @@ const EVEN_SEM_VAC_DATA = {
 
 const EVEN_SEM_GE_DATA = {
   2: [
-    { title:'Techniques in Biochemistry', tag:'Biochemistry', upc:'2494001203', noEndSemExam:false },
-    { title:'Ethnobotany', tag:'Botany', upc:'2164001204', noEndSemExam:false },
-    { title:'Chemistry of O-containing functional groups and their applications to biology', tag:'Chemistry', upc:'2174001002', noEndSemExam:false },
-    { title:'Communication in Management', tag:'Commerce', upc:'—', noEndSemExam:false },
-    { title:'Principles of Macroeconomics', tag:'Economics', upc:'2274001201', noEndSemExam:false },
-    { title:'Data Visualization Techniques', tag:'Electronics', upc:'2514001202', noEndSemExam:false },
-    { title:'Individual and Society', tag:'English', upc:'2034001210', noEndSemExam:false },
-    { title:'भाषा और समाज', tag:'Hindi', upc:'2054001204', noEndSemExam:false },
-    { title:'Delhi Through the Ages', tag:'History', upc:'—', noEndSemExam:false },
-    { title:'Introduction to Linear Algebra', tag:'Mathematics', upc:'—', noEndSemExam:false },
-    { title:'Thermal Physics', tag:'Physics', upc:'—', noEndSemExam:false },
-    { title:'Introduction to the Indian Constitution', tag:'Political Science', upc:'—', noEndSemExam:false },
-    { title:'Indian Aesthetics', tag:'Sanskrit', upc:'—', noEndSemExam:false },
-    { title:'Gender Power and Violence', tag:'Sociology', upc:'2304001201', noEndSemExam:false },
-    { title:'Introductory Probability', tag:'Statistics', upc:'2374001201', noEndSemExam:false },
-    { title:'Lifestyle Disorders', tag:'Zoology', upc:'2234001201', noEndSemExam:false },
-    { title:'Stress Management', tag:'Physical Education', upc:'2554001202', noEndSemExam:false },
+    { title:'Techniques in Biochemistry', tag:'Biochemistry', upc:'2494001203', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Molecules of Life' (Sem 1)" },
+    { title:'Ethnobotany', tag:'Botany', upc:'2164001204', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Biofertilizer' (Sem 1)" },
+    { title:'Chemistry of O-containing functional groups and their applications to biology', tag:'Chemistry', upc:'2174001002', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Atomic Structure and Chemical Bonding' (Sem 1)" },
+    { title:'Communication in Management', tag:'Commerce', upc:'—', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Business Organisation' (Sem 1)" },
+    { title:'Principles of Macroeconomics', tag:'Economics', upc:'2274001201', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Principles of Microeconomics I' (Sem 1)" },
+    { title:'Data Visualization Techniques', tag:'Electronics', upc:'2514001202', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Data Engineering and Analytics' (Sem 1)" },
+    { title:'Individual and Society', tag:'English', upc:'2034001210', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Indian English Literature' (Sem 1)" },
+    { title:'भाषा और समाज', tag:'Hindi', upc:'2054001204', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Hindi Cinema or Uska Adhyan' (Sem 1)" },
+    { title:'Delhi Through the Ages', tag:'History', upc:'—', noEndSemExam:false, minorNote:"Note: Do not opt if you already studied 'Delhi Through the Ages' in Sem 1" },
+    { title:'Introduction to Linear Algebra', tag:'Mathematics', upc:'—', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Fundamentals of Calculus' (Sem 1)" },
+    { title:'Thermal Physics', tag:'Physics', upc:'—', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Mechanics' (Sem 1)" },
+    { title:'Introduction to the Indian Constitution', tag:'Political Science', upc:'—', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Nationalism in India' (Sem 1)" },
+    { title:'Indian Aesthetics', tag:'Sanskrit', upc:'—', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Ancient Indian Medicinal Science' (Sem 1)" },
+    { title:'Gender Power and Violence', tag:'Sociology', upc:'2304001201', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Sociology and Everyday Life' (Sem 1)" },
+    { title:'Introductory Probability', tag:'Statistics', upc:'2374001201', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Basic Statistics' (Sem 1)" },
+    { title:'Lifestyle Disorders', tag:'Zoology', upc:'2234001201', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Economic Zoology' (Sem 1)" },
+    { title:'Stress Management', tag:'Physical Education', upc:'2554001202', noEndSemExam:false, minorNote:"Minor Path: Continues after 'Fitness and Wellness' (Sem 1)" },
     { title:'English Language Through Literature I', tag:'English (GEL - Prog Only)', upc:'2035001004', noEndSemExam:false },
     { title:'हिंदी भाषा और साहित्य का उद्भव और विकास (क)', tag:'Hindi (GEL - Prog Only)', upc:'2055091001', noEndSemExam:false },
     { title:'हिंदी भाषा और साहित्य का उद्भव और विकास (ख)', tag:'Hindi (GEL - Prog Only)', upc:'2055091002', noEndSemExam:false },
@@ -1310,7 +1310,6 @@ const EVEN_SEM_DSE_DATA = {
     ]
   }
 };
-
 const DSC_SHADE_CLASSES = ['cat-forest-1','cat-forest-2','cat-teal'];
 const getDscShadeClass = (idx) => DSC_SHADE_CLASSES[idx % DSC_SHADE_CLASSES.length];
 
@@ -1440,7 +1439,7 @@ function initCardScrollAnimations() {
     }
 }
 
-/* Profile Sync Helpers (No Pin Option) */
+/* Profile Sync Helpers */
 function readRawProfileObjects() {
     let p = {}, tt = {};
     try { p = JSON.parse(localStorage.getItem('venky-student-profile') || '{}'); } catch (e) {}
@@ -1556,6 +1555,15 @@ function getEvenSemData(courseName, semesterNum, altCourseName = "") {
         for (const [key, val] of Object.entries(EVEN_SEM_SYLLABUS)) {
             if (normalizeStr(key) === normTarget && Array.isArray(val) && val.length > 0) return val;
         }
+    }
+    return [];
+}
+function getEvenSemSubjectEntry(title) {
+    if (typeof EVEN_SEM_SYLLABUS === 'undefined' || !title) return [];
+    if (Array.isArray(EVEN_SEM_SYLLABUS[title]) && EVEN_SEM_SYLLABUS[title].length > 0) return EVEN_SEM_SYLLABUS[title];
+    const nt = normalizeStr(title);
+    for (const [k, val] of Object.entries(EVEN_SEM_SYLLABUS)) {
+        if (normalizeStr(k) === nt && Array.isArray(val) && val.length > 0) return val;
     }
     return [];
 }
@@ -1683,8 +1691,7 @@ function getDseSubjectsForCourseAndSem(courseName, semesterNum, profileCourseNam
     const sem = Number(semesterNum);
     if (sem === 4 || sem === 6) {
         const res = getEvenSemDseState(state.course || { name: courseName }, sem, profileCourseName, state.combo);
-        if (!res) return [];
-        if (res.notOffering) return [];
+        if (!res || res.notOffering) return [];
         return res.items.map((item, idx) => ({
             serial: idx + 1,
             title: item.title,
@@ -1709,6 +1716,7 @@ function getDseSubjectsForCourseAndSem(courseName, semesterNum, profileCourseNam
 
 function hasDseCategoryForCourseAndSem(course, semesterNum, profileCourseName = "") {
     const sem = Number(semesterNum);
+    if (!course || course.isGeneric) return false;
     if (sem === 4 || sem === 6) {
         const res = getEvenSemDseState(course, sem, profileCourseName, state.combo);
         return Boolean(res && (res.notOffering || res.items.length > 0));
@@ -1884,7 +1892,7 @@ function renderPersonalizedDashboard() {
                 serial:String(allItems.length + 1).padStart(2, '0'),
                 tag: evenMeta ? evenMeta.tag : cat.key,
                 title: savedVal,
-                sub: evenMeta ? '' : cat.label,
+                sub: (evenMeta && evenMeta.minorNote) ? evenMeta.minorNote : (evenMeta ? '' : cat.label),
                 upc: (evenMeta && evenMeta.upc && evenMeta.upc !== '—') ? evenMeta.upc : '',
                 foot:'View Syllabus', themeClass:cat.themeClass, icon:cat.icon,
                 noEndSemExam:isNoEndSemExamPaper(savedVal, itemObj),
@@ -1906,6 +1914,7 @@ function renderPersonalizedDashboard() {
     allItems.forEach(item => grid.appendChild(buildBentoCard(item)));
     personalizedSections.appendChild(unifiedSec);
 
+    syncUrlWithState();
     updateBreadcrumbs();
     initCardScrollAnimations();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2137,7 +2146,7 @@ function renderSubjects(filterQuery = "", animate = false) {
 
     const list = getSubjectsForActiveCategory();
     const query = filterQuery.toLowerCase().trim();
-    const filtered = list.filter(item => ((item.title||'') + ' ' + (item.tag||'') + ' ' + (item.dept||'') + ' ' + (item.audience||'') + ' ' + (item.upc||'') + ' ' + (item.criteria||'') + ' ' + (item.serial||'')).toLowerCase().includes(query));
+    const filtered = list.filter(item => ((item.title||'') + ' ' + (item.tag||'') + ' ' + (item.dept||'') + ' ' + (item.audience||'') + ' ' + (item.upc||'') + ' ' + (item.minorNote||'') + ' ' + (item.criteria||'') + ' ' + (item.serial||'')).toLowerCase().includes(query));
     if (badgeElem) badgeElem.textContent = `${filtered.length} Subject${filtered.length === 1 ? '' : 's'} Available`;
     if (!filtered.length) {
         const emptyMsg = document.createElement('div'); emptyMsg.className = 'no-results-msg';
@@ -2152,7 +2161,7 @@ function renderSubjects(filterQuery = "", animate = false) {
         const isEvenDse = Boolean(sub.isEvenSemDse);
         const cardTag = isEvenDse ? (isMultiDeptDse ? (sub.dept || 'DSE') : (sub.audience || 'DSE')) : (sub.tag || state.category);
         const cardExtraBadge = (isEvenDse && isMultiDeptDse && sub.audience) ? sub.audience : '';
-        const cardSub = (isEven || isEvenDse) ? '' : (sub.criteria ? sub.criteria : `${sub.tag || state.category} Paper`);
+        const cardSub = (isEven || isEvenDse) ? (sub.minorNote || '') : (sub.criteria ? sub.criteria : `${sub.tag || state.category} Paper`);
         const cardUpc = ((isEven || isEvenDse) && sub.upc && sub.upc !== '—') ? sub.upc : '';
 
         const card = buildBentoCard({
@@ -2173,8 +2182,7 @@ function renderSubjects(filterQuery = "", animate = false) {
     });
     initCardScrollAnimations();
 }
-
-/* INLINE CHAPTER ACCORDION + INLINE PDF SLOT + READINGS */
+/* INLINE CHAPTER ACCORDION + INLINE PDF SLOT + READINGS + PRACTICAL COMPONENT */
 function setInlinePdfExpanded(isOpen) {
     syllabusWrapper.style.display = isOpen ? 'flex' : 'none';
     const toggleBtn = document.getElementById('toggle-official-pdf-btn');
@@ -2184,16 +2192,6 @@ function setInlinePdfExpanded(isOpen) {
         if (svg) svg.innerHTML = isOpen ? '<polyline points="18 15 12 9 6 15"></polyline>' : '<polyline points="6 9 12 15 18 9"></polyline>';
     }
 }
-function getEvenSemSubjectEntry(title) {
-    if (typeof EVEN_SEM_SYLLABUS === 'undefined' || !title) return [];
-    if (Array.isArray(EVEN_SEM_SYLLABUS[title]) && EVEN_SEM_SYLLABUS[title].length > 0) return EVEN_SEM_SYLLABUS[title];
-    const nt = normalizeStr(title);
-    for (const [k, val] of Object.entries(EVEN_SEM_SYLLABUS)) {
-        if (normalizeStr(k) === nt && Array.isArray(val) && val.length > 0) return val;
-    }
-    return [];
-}
-
 function renderEvenSemDetail(courses, rawPdfLink) {
     const course = courses[0], linkData = parseGoogleDriveLink(rawPdfLink);
     const units = Array.isArray(course.units) ? course.units : [];
@@ -2346,6 +2344,7 @@ function openViewer(docTitle, rawLink, evenSemCourses = []) {
         syllabusWrapper.style.display = 'flex';
     }
 
+    syncUrlWithState();
     updateBreadcrumbs();
     const targetOffset = screenViewer.getBoundingClientRect().top + window.pageYOffset - 76;
     window.scrollTo({ top: Math.max(0, targetOffset), behavior: 'smooth' });
@@ -2363,6 +2362,121 @@ if (viewerMinimiseBtn) {
         setInlinePdfExpanded(false);
     });
 }
+
+/* URL QUERY PARAMETER DEEP-LINKING & HISTORY SYNC */
+function parseSemParam(rawSem) {
+    if (!rawSem) return 0;
+    const s = String(rawSem).trim().toUpperCase();
+    const clean = s.replace(/^SEM(?:ESTER)?\s*/i, '').trim();
+    if (/^[1-6]$/.test(clean)) return parseInt(clean, 10);
+    const romanMap = { I:1, II:2, III:3, IV:4, V:5, VI:6 };
+    return romanMap[clean] || 0;
+}
+
+function parseCatParam(rawCat) {
+    if (!rawCat) return '';
+    const c = String(rawCat).trim().toUpperCase();
+    if (['GE','SEC','VAC','AEC','DSC','DSE','MAJOR_MINOR'].includes(c)) return c;
+    if (c === 'MAJOR-MINOR' || c === 'MAJORMINOR') return 'MAJOR_MINOR';
+    return '';
+}
+
+function syncUrlWithState() {
+    try {
+        if (!window.history || typeof window.history.replaceState !== 'function') return;
+        const url = new URL(window.location.href);
+        url.search = '';
+        if (currentStep === 'personalized' && state.semester) {
+            url.searchParams.set('sem', String(state.semester));
+        } else if (currentStep === 'courses') {
+            if (activeStream && activeStream !== 'all') {
+                url.searchParams.set('cat', activeStream);
+            }
+        } else if (currentStep === 'semesters' && state.course && !state.course.isGeneric) {
+            url.searchParams.set('dept', state.course.name);
+        } else if (currentStep === 'categories' && state.semester) {
+            if (state.course && !state.course.isGeneric) url.searchParams.set('dept', state.course.name);
+            url.searchParams.set('sem', String(state.semester));
+        } else if ((currentStep === 'combos' || currentStep === 'subjects' || currentStep === 'viewer') && state.semester) {
+            const deptSpecificCats = ['DSC', 'DSE', 'MAJOR_MINOR'];
+            if (state.course && !state.course.isGeneric && (!state.category || deptSpecificCats.includes(state.category))) {
+                url.searchParams.set('dept', state.course.name);
+            }
+            url.searchParams.set('sem', String(state.semester));
+            if (state.category) url.searchParams.set('cat', state.category);
+        }
+        const nextSearch = url.searchParams.toString();
+        const nextUrl = url.pathname + (nextSearch ? `?${nextSearch}` : '') + url.hash;
+        window.history.replaceState(null, '', nextUrl);
+    } catch (e) {}
+}
+
+function applyUrlDeepLinkOnLoad() {
+    const params = new URLSearchParams(window.location.search);
+    const semNum = parseSemParam(params.get('sem') || params.get('semester') || '');
+    const catKey = parseCatParam(params.get('cat') || params.get('category') || '');
+    const rawDept = (params.get('dept') || params.get('course') || '').trim();
+
+    if (!semNum && !catKey && !rawDept) return false;
+
+    const p = readSavedProfile();
+    if (p.hasSavedSubjects) {
+        savedProfile = p;
+        lastSavedSignature = getProfileSignature(p);
+    }
+
+    let resolvedCourse = null;
+    let resolvedCombo = null;
+    let usePersonalized = false;
+
+    if (rawDept) {
+        const m = resolveCourseMatch(rawDept);
+        resolvedCourse = m.course;
+        resolvedCombo = m.combo;
+    } else if (p.hasSavedSubjects) {
+        const m = resolveCourseMatch(p.course);
+        resolvedCourse = m.course;
+        resolvedCombo = m.combo;
+        usePersonalized = true;
+    } else {
+        resolvedCourse = { name:'All Departments', degree:'UGCF NEP', stream:'Arts', isGeneric:true };
+    }
+
+    if (catKey) {
+        const targetSem = semNum || (p.hasSavedSubjects ? p.semNum : 1);
+        if (['DSC','DSE','MAJOR_MINOR'].includes(catKey) && resolvedCourse.isGeneric) {
+            goToCourses();
+            showToast(`Select your department to view ${catKey} papers`);
+            return true;
+        }
+        state.personalizedMode = usePersonalized;
+        state.course = resolvedCourse;
+        state.combo = resolvedCombo;
+        state.semester = targetSem;
+        if (catKey === 'DSC' && isBAProgramme(resolvedCourse) && !resolvedCombo) {
+            selectCategory('MAJOR_MINOR');
+        } else {
+            selectCategory(catKey);
+        }
+        return true;
+    }
+
+    if (semNum) {
+        state.personalizedMode = usePersonalized;
+        state.course = resolvedCourse;
+        state.combo = resolvedCombo;
+        selectSemester(semNum);
+        return true;
+    }
+
+    if (rawDept && resolvedCourse && !resolvedCourse.isGeneric) {
+        selectCourse(resolvedCourse);
+        return true;
+    }
+
+    return false;
+}
+
 function updateBreadcrumbs() {
     const sepSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
     const steps = [];
@@ -2380,7 +2494,9 @@ function updateBreadcrumbs() {
         }
     } else {
         steps.push({ id: 'courses', label: 'Department', onClick: goToCourses });
-        if (currentStep !== 'courses') steps.push({ id: 'semesters', label: 'Semester', onClick: () => state.course && selectCourse(state.course) });
+        if (currentStep !== 'courses' && state.course && !state.course.isGeneric) {
+            steps.push({ id: 'semesters', label: 'Semester', onClick: () => state.course && selectCourse(state.course) });
+        }
         if (currentStep === 'categories' || currentStep === 'combos' || currentStep === 'subjects' || currentStep === 'viewer') {
             steps.push({ id: 'categories', label: state.category === 'MAJOR_MINOR' ? 'Major - Minor' : (state.category || 'Category'), onClick: () => state.semester && selectSemester(state.semester) });
         }
@@ -2416,15 +2532,17 @@ function selectCourse(course) {
     currentStep = 'semesters'; showOnlyScreen('semesters');
     viewTitle.textContent = `${course.name}`; viewSubtitle.textContent = `Select your semester for ${course.degree}.`;
     navBackBtn.querySelector('span').textContent = 'Departments';
-    renderSemesters(); updateBreadcrumbs(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderSemesters(); syncUrlWithState(); updateBreadcrumbs(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function selectSemester(semNum) {
     state.semester = semNum; state.category = null; state.aecFilter = 'all'; state.combo = null; state.subject = null;
     currentStep = 'categories'; showOnlyScreen('categories');
-    viewTitle.textContent = `${state.course.name} — Semester ${semNum}`; viewSubtitle.textContent = '';
-    navBackBtn.querySelector('span').textContent = 'Semesters';
-    renderCategories(); updateBreadcrumbs(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    const hasRealCourse = Boolean(state.course && !state.course.isGeneric);
+    viewTitle.textContent = hasRealCourse ? `${state.course.name} — Semester ${semNum}` : `Semester ${semNum}`;
+    viewSubtitle.textContent = '';
+    navBackBtn.querySelector('span').textContent = state.personalizedMode ? 'My Subjects' : (hasRealCourse ? 'Semesters' : 'Departments');
+    renderCategories(); syncUrlWithState(); updateBreadcrumbs(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 const aecChipsGroup = document.getElementById('aec-track-chips');
@@ -2453,6 +2571,11 @@ aecChips.forEach(chip => chip.addEventListener('click', () => setAecFilter(chip.
 window.addEventListener('resize', () => positionAecSlider(false));
 
 function selectCategory(categoryKey) {
+    if (['DSC','DSE','MAJOR_MINOR'].includes(categoryKey) && state.course && state.course.isGeneric) {
+        goToCourses();
+        showToast('Please select your department first');
+        return;
+    }
     state.category = categoryKey; state.aecFilter = 'all';
     if (!state.personalizedMode) state.combo = null;
     state.subject = null;
@@ -2461,7 +2584,7 @@ function selectCategory(categoryKey) {
         currentStep = 'combos'; showOnlyScreen('combos');
         viewTitle.textContent = 'Major - Minor Combination'; viewSubtitle.textContent = '';
         navBackBtn.querySelector('span').textContent = 'Categories';
-        renderCombos(); updateBreadcrumbs(); window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderCombos(); syncUrlWithState(); updateBreadcrumbs(); window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
     }
 
@@ -2484,6 +2607,7 @@ function selectCategory(categoryKey) {
 
     renderSubjects('', false);
     if (categoryKey === 'AEC') requestAnimationFrame(() => positionAecSlider(false));
+    syncUrlWithState();
     updateBreadcrumbs();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -2497,7 +2621,7 @@ function selectCombo(combo) {
     if (aecChipsGroup) aecChipsGroup.style.display = 'none';
     viewTitle.textContent = `${combo.title} — Semester ${state.semester}`; viewSubtitle.textContent = '';
     navBackBtn.querySelector('span').textContent = 'Combinations';
-    renderSubjects('', false); updateBreadcrumbs(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderSubjects('', false); syncUrlWithState(); updateBreadcrumbs(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function selectSubject(sub) {
@@ -2522,14 +2646,14 @@ function goToCourses() {
     viewTitle.textContent = 'Select Your Department';
     viewSubtitle.textContent = (activeStream === 'commerce-economics') ? 'Showing Commerce & Economics departments.' : '';
     navBackBtn.querySelector('span').textContent = 'Dashboard';
-    applyCourseFilters(false); positionStreamSlider(false); updateBreadcrumbs();
+    applyCourseFilters(false); positionStreamSlider(false); syncUrlWithState(); updateBreadcrumbs();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 navBackBtn.addEventListener('click', () => {
     if (state.personalizedMode) {
         if (currentStep === 'viewer') { if (state.category) selectCategory(state.category); else renderPersonalizedDashboard(); }
-        else if (currentStep === 'subjects') renderPersonalizedDashboard();
+        else if (currentStep === 'subjects' || currentStep === 'categories') renderPersonalizedDashboard();
         else window.location.href = '../index.html';
         return;
     }
@@ -2540,8 +2664,10 @@ navBackBtn.addEventListener('click', () => {
         if (state.category === 'MAJOR_MINOR') selectCategory('MAJOR_MINOR');
         else selectSemester(state.semester);
     } else if (currentStep === 'combos') selectSemester(state.semester);
-    else if (currentStep === 'categories') selectCourse(state.course);
-    else if (currentStep === 'semesters') goToCourses();
+    else if (currentStep === 'categories') {
+        if (state.course && !state.course.isGeneric) selectCourse(state.course);
+        else goToCourses();
+    } else if (currentStep === 'semesters') goToCourses();
     else window.location.href = '../index.html';
 });
 
@@ -2591,7 +2717,10 @@ function setStream(stream, animate = true) {
     const highlightBtn = (stream === 'commerce-economics') ? 'Commerce' : stream;
     filterChips.forEach(c => c.classList.toggle('active', c.getAttribute('data-stream').toLowerCase() === highlightBtn.toLowerCase()));
     positionStreamSlider(animate);
-    if (currentStep === 'courses') viewSubtitle.textContent = (stream === 'commerce-economics') ? 'Showing Commerce & Economics departments.' : '';
+    if (currentStep === 'courses') {
+        viewSubtitle.textContent = (stream === 'commerce-economics') ? 'Showing Commerce & Economics departments.' : '';
+        syncUrlWithState();
+    }
     applyCourseFilters(animate);
 }
 
@@ -2733,7 +2862,7 @@ function syncThemeFromStorage() {
 function syncFromStorage() {
     syncThemeFromStorage();
     const p = readSavedProfile(), sig = getProfileSignature(p);
-    if (p.hasSavedSubjects) { if (!state.personalizedMode || sig !== lastSavedSignature) renderPersonalizedDashboard(); }
+    if (p.hasSavedSubjects) { if (sig !== lastSavedSignature) renderPersonalizedDashboard(); }
     else if (state.personalizedMode) { lastSavedSignature = ''; goToCourses(); }
 }
 window.addEventListener('storage', (e) => {
@@ -2820,9 +2949,11 @@ if (sidebarSylLink) {
 })();
 
 (function initApp() {
-    applyInitialUrlFilter();
-    if (readSavedProfile().hasSavedSubjects) renderPersonalizedDashboard();
-    else goToCourses();
+    if (!applyUrlDeepLinkOnLoad()) {
+        applyInitialUrlFilter();
+        if (readSavedProfile().hasSavedSubjects) renderPersonalizedDashboard();
+        else goToCourses();
+    }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { positionStreamSlider(false); positionAecSlider(false); });
 })();
 </script>
