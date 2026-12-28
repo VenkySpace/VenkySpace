@@ -260,34 +260,86 @@ const SYLLABUS_REGISTRY = {
     "Economic Zoology": "https://drive.google.com/file/d/1yTHyx_AwdNbNZ74q1dQA9k3WPlJgq4wI/view?usp=drive_link",
     "Fitness and Wellness": "https://drive.google.com/file/d/1yNDyq8YdZso_Zlfwn7ooDV2HyLhUQsus/view?usp=drive_link",
 
+    "Techniques in Biochemistry": "https://drive.google.com/file/d/1hZd7KqNj22UYaYlL6U7he2NSa4UOzlAO/view?usp=drive_link",
+    "Ethnobotany": "https://drive.google.com/file/d/1WimRQkn4hCNficPO2RYaq8IXE_rRg8Ar/view?usp=drive_link",
+    "Chemistry of O-containing functional groups and their applications to biology": "https://drive.google.com/file/d/15_5bKCJ0IEebTWBlZSFk36o-c0I-WhKG/view?usp=drive_link",
+    "Communication in Management": "https://drive.google.com/file/d/1v_YzFsK9IrJniMRrZxU1LddskPTwqF5L/view?usp=drive_link",
+    "Principles of Macroeconomics": "https://drive.google.com/file/d/1fKMcWbXbSNLHacRCpysLdRTSsjhEZmuu/view?usp=drive_link",
+    "Data Visualization Techniques": "https://drive.google.com/file/d/10FeT_wBx9MZCbb3KZmxW4l1w0STsPkeY/view?usp=drive_link",
+    "Individual and Society": "https://drive.google.com/file/d/1T-6XU6DtZ7ryMjUzvubsCHeNrnwYqgPJ/view?usp=drive_link",
+    "भाषा और समाज": "https://drive.google.com/file/d/1fWYwE9D85sFs_UIF9eUFI2URamO-f5Tu/view?usp=drive_link",
+    "Introduction to Linear Algebra": "https://drive.google.com/file/d/10fFGNol_ciDXJHyE5kZkUFDgBcepEUjR/view?usp=drive_link",
+    "Thermal Physics": "https://drive.google.com/file/d/1xiETjZaWR550OYfbHiA7phtOZoHpuaf2/view?usp=drive_link",
+    "Introduction to the Indian Constitution": "https://drive.google.com/file/d/1ZoVfid_rijbaTYhjv6ILmT9Fovp4tj4X/view?usp=drive_link",
+    "Indian Aesthetics": "https://drive.google.com/file/d/1civg3XcYPugLPqFF0dZ8CMzIEsK2Vlxf/view?usp=drive_link",
+    "Gender Power and Violence": "https://drive.google.com/file/d/1I5WfHxuQK2BXk-Yz1sFQlYpnpPf-Lnrj/view?usp=drive_link",
+    "Introductory Probability": "https://drive.google.com/file/d/18puxuxdL8Z_IMAualhE4scb1SyzaPcz4/view?usp=drive_link",
+    "Lifestyle Disorders": "https://drive.google.com/file/d/1eTt7DR-BdjYlmJckDjaCoOpQcXgffJ7S/view?usp=drive_link",
+    "Stress Management": "https://drive.google.com/file/d/1ErH9ZCqb3iOlO_PDH6IMkcVtA2ZSUNx7/view?usp=drive_link",
+    "English Language Through Literature I": "https://drive.google.com/file/d/16QCHW5wHJHS0tuqfonqOtbgsrZy1ZipQ/view?usp=drive_link",
+    
+
     /* 3. SKILL ENHANCEMENT COURSES (SEC) */
-    "Essential Food Nutrients": "https://drive.google.com/file/d/1gqSRSPxQXi1Rg9rHSPTbHOHm7Xv026i7/view?usp=drive_link",
-    "Green Belt Development for Smart Cities": "https://drive.google.com/file/d/1rSlxoyxIUb3JwOMJoYSciL29d6gWjHl2/view?usp=drive_link",
+    // --- SEMESTER 2 ACTIVE LIST (IN NOTICE SERIAL ORDER 1-15) ---
+    "Basic Laboratory Techniques": "https://drive.google.com/file/d/1EDNOlf53oaKh7wga8JREPXu2mVdkflJd/view?usp=drive_link",
+    "Nursery, Gardening and Landscaping": "https://drive.google.com/file/d/1PlSbHjFkADqunNe-ST-deKtx6SeMsNeH/view?usp=drive_link",
+    "Forensic Chemistry": "https://drive.google.com/file/d/1s8n8GRnrHLvKIy1YH0A7jTLEvQR4wRG5/view?usp=drive_link",
+    "Personal Financial Planning": "https://drive.google.com/file/d/14CY8-VmmXilUjT8ivI8vV0IK75ua1hpC/view?usp=drive_link",
+    "Social Media Marketing": "https://drive.google.com/file/d/15ASo-mnGK1K71KDFvzwG8MQ4pW7iUBrS/view?usp=drive_link",
+    "Communication in Everyday Life": "https://drive.google.com/file/d/171nuSTlf6g6teWn6XRR-w52Jye-t_cJc/view?usp=drive_link",
+    "सृजनात्मक लेखन": "https://drive.google.com/file/d/1065XOdRt27RhW-f1boW4MtLPnQlqXWMC/view?usp=drive_link",
+    "Reading the Archives": "https://drive.google.com/file/d/1eQE2ZqpQCnnLjXEd1heLhqrrpjOnJLmw/view?usp=drive_link",
+    "LaTeX Typesetting for Beginners": "https://drive.google.com/file/d/1pwviqKBsLMFogPURkWSJ0W3sd4fRzHCh/view?usp=drive_link",
+    "Working with People": "https://drive.google.com/file/d/1ueWlRDDgXXLiSOkKZPonNmqpVdUewn27/view?usp=drive_link",
+    "Statistical Software Package": "https://drive.google.com/file/d/1qF7mzN3lZbgUOd5fkriPSlNAiWchlVV-/view?usp=drive_link",
+
+    // --- SEMESTER 1 ARCHIVED (UNCOMMENT IN AUGUST) ---
+    // "Essential Food Nutrients": "https://drive.google.com/file/d/1gqSRSPxQXi1Rg9rHSPTbHOHm7Xv026i7/view?usp=drive_link",
+    // "Green Belt Development for Smart Cities": "https://drive.google.com/file/d/1rSlxoyxIUb3JwOMJoYSciL29d6gWjHl2/view?usp=drive_link",
     "Basic IT Tools": "https://drive.google.com/file/d/1ONR0Mh3xGeNIWNEaPagFaCy1xoNyP0IB/view?usp=drive_link",
-    "Personality Development and Communication": "https://drive.google.com/file/d/1Ft2FFnq__S90PzGeTrj6Gfv8tPpHtmtC/view?usp=drive_link",
-    "Digital Marketing": "https://drive.google.com/file/d/1sHVYh4f2WrrouDZgpNzSCplq_18AfQ0M/view?usp=drive_link",
-    "Creative Writing": "https://drive.google.com/file/d/1sBvmia1WExzfRnAnQq3I_d44bC9_Ea_S/view?usp=drive_link",
-    "Rachnatmak Lekhan": "https://drive.google.com/file/d/1lYey18IpYVbvJkv6V6uz0L9e_Zj01St5/view?usp=drive_link",
-    "Museum and Museology": "https://drive.google.com/file/d/1Hu4pA141qvG9j_f1ZYYNjLhFLM2DNUOc/view?usp=drive_link",
-    "Programming using Python": "https://drive.google.com/file/d/1sY29KlXPwlbUpr8RdLIvodwVe-mMCh3l/view?usp=drive_link",
+    // "Personality Development and Communication": "https://drive.google.com/file/d/1Ft2FFnq__S90PzGeTrj6Gfv8tPpHtmtC/view?usp=drive_link",
+    // "Digital Marketing": "https://drive.google.com/file/d/1sHVYh4f2WrrouDZgpNzSCplq_18AfQ0M/view?usp=drive_link",
+    // "Creative Writing": "https://drive.google.com/file/d/1sBvmia1WExzfRnAnQq3I_d44bC9_Ea_S/view?usp=drive_link",
+    // "Rachnatmak Lekhan": "https://drive.google.com/file/d/1lYey18IpYVbvJkv6V6uz0L9e_Zj01St5/view?usp=drive_link",
+    // "Museum and Museology": "https://drive.google.com/file/d/1Hu4pA141qvG9j_f1ZYYNjLhFLM2DNUOc/view?usp=drive_link",
+    // "Programming using Python": "https://drive.google.com/file/d/1sY29KlXPwlbUpr8RdLIvodwVe-mMCh3l/view?usp=drive_link",
     "Essentials of Python": "https://drive.google.com/file/d/1clQphCmsAd9savXYTNpOKjaM2_2FQUX3/view?usp=drive_link",
-    "Political Leadership and Communication": "https://drive.google.com/file/d/1_kuixWg300iz6HSZnl4od_YCwcckqcJa/view?usp=drive_link",
+    // "Political Leadership and Communication": "https://drive.google.com/file/d/1_kuixWg300iz6HSZnl4od_YCwcckqcJa/view?usp=drive_link",
     "Yoga in Practice": "https://drive.google.com/file/d/11zAV0PwmAjSDK3lmLOVRal5Tf57cyQ2Q/view?usp=drive_link",
-    "Advanced Spreadsheet Tools": "https://drive.google.com/file/d/1ysXzF4M6KAXRGMnTiaGjR3lCgM1y1SqF/view?usp=drive_link",
+    // "Advanced Spreadsheet Tools": "https://drive.google.com/file/d/1ysXzF4M6KAXRGMnTiaGjR3lCgM1y1SqF/view?usp=drive_link",
     "Healthy and Sustainable Food Choices": "https://drive.google.com/file/d/1mhdK9U3uuwar7VmSjpbV4N3mrHVAle2w/view?usp=drive_link",
 
     /* 4. VALUE ADDITION COURSES (VAC) */
     "Ayurveda and Nutrition": "https://drive.google.com/file/d/1DtIuLuOxcT9C64LpN94A3qWrqv_QodjD/view?usp=drive_link",
-    "भारतीय भक्ति परम्परा और मानव मूल्य": "https://drive.google.com/file/d/10dOSglvMRDwglZBCq3jZBSPMaZVtjAMB/view?usp=drive_link",
-    "Constitutional Values and Fundamental Duties": "https://drive.google.com/file/d/1t7QqG9Ms90r-e_7_ktaxrfFMcxldhfI4/view?usp=drive_link",
+    // "भारतीय भक्ति परम्परा और मानव मूल्य": "https://drive.google.com/file/d/10dOSglvMRDwglZBCq3jZBSPMaZVtjAMB/view?usp=drive_link",
+    // "Constitutional Values and Fundamental Duties": "https://drive.google.com/file/d/1t7QqG9Ms90r-e_7_ktaxrfFMcxldhfI4/view?usp=drive_link",
     "Digital Empowerment": "https://drive.google.com/file/d/1pyB6MygYCNW-cbdUmQe7Mj8sh1F4MlV0/view?usp=drive_link",
-    "Ethics and Culture": "https://drive.google.com/file/d/1fOYrsnm-Abxl5Kb2J_0sVUIcK68So3vZ/view?usp=drive_link",
+    "Emotional Intelligence": "https://drive.google.com/file/d/1-zIcDhZvC3TMgduNIokl9687BLUbfLD7/view?usp=drive_link",
+    "Envisaging Viksit Bharat: perspectives and challenges": "https://drive.google.com/file/d/1m00NkSb1jwTGvoumPAv8sTyGuL-S1iCB/view?usp=drive_link",
+    "Gandhi and Education": "https://drive.google.com/file/d/1-oRwbrlrCAiApIibyH-oXI_p_g7ZqxHK/view?usp=drive_link",
+    "Swachh Bharat": "https://drive.google.com/file/d/1ICvcEjSdYwqSpZvnzu-rW9mRP2Eil3SQ/view?usp=drive_link",
+    "Vedic Mathematics-II": "https://drive.google.com/file/d/1JMPOZ6ZEmL3FJ165pzVZFjKTlVNpqiZ1/view?usp=drive_link",
+    "साहित्य संस्कृति और सिनेमा": "https://drive.google.com/file/d/1iVG6Bj6yGSdF1CAvnET6u-U8ES_nMq72/view?usp=drive_link",
+    "National Cadet Corps-II": "https://drive.google.com/file/d/1hCXQfEN3xA9UL3nHP7FTacVOv2W7CNhH/view?usp=drive_link",
+    "": "",
+    // "Ethics and Culture": "https://drive.google.com/file/d/1fOYrsnm-Abxl5Kb2J_0sVUIcK68So3vZ/view?usp=drive_link",
     "Financial Literacy": "https://drive.google.com/file/d/13htTUj1SQhM3wnSFkRonZvfqEFdlvAjY/view?usp=drive_link",
-    "National Cadet Corps - I": "https://drive.google.com/file/d/12bB4-FhiMy3oqbb1Zs2ALZVSbeHSXdzB/view?usp=drive_link",
+    // "National Cadet Corps - I": "https://drive.google.com/file/d/12bB4-FhiMy3oqbb1Zs2ALZVSbeHSXdzB/view?usp=drive_link",
     "Sports for Life - I": "https://drive.google.com/file/d/19OHWUdue_FhMZ4d2us7Sl3cldgHweWet/view?usp=drive_link",
-    "The Art of Being Happy": "https://drive.google.com/file/d/1-BJXEDDyo8JbHCGBdyFQjsc_4wPRY7B_/view?usp=drive_link",
-    "Vedic Mathematics - I": "https://drive.google.com/file/d/1YPSR-71uejiMqYoCE1RBjWUw5bYXogit/view?usp=drive_link",
+    // "The Art of Being Happy": "https://drive.google.com/file/d/1-BJXEDDyo8JbHCGBdyFQjsc_4wPRY7B_/view?usp=drive_link",
+    // "Vedic Mathematics - I": "https://drive.google.com/file/d/1YPSR-71uejiMqYoCE1RBjWUw5bYXogit/view?usp=drive_link",
     "Yoga Philosophy and Practice": "https://drive.google.com/file/d/1p77esB_RLE8e6y0QjlFHsTjMwdE2hWxF/view?usp=drive_link",
+
+   "": "",
+   "": "",
+   "": "",
+   "": "",
+   "": "",
+   "": "",
+   "": "",
+   "": "",
+
+
 
     /* 5. AEC: ENVIRONMENTAL SCIENCE (EVS) & INDIAN LANGUAGES */
     "Environmental Science: Theory into Practice - I": "https://drive.google.com/file/d/1hBPlP8tbgJnL5EZ43gVa3Bzq_L54yVB6/view?usp=drive_link",
@@ -10860,21 +10912,36 @@ const geSubjectsList = [
 ];
 
 const secSubjectsList = [
-    { serial: 1, title: "Essential Food Nutrients", tag: "Biochemistry" },
-    { serial: 2, title: "Green Belt Development for Smart Cities", tag: "Botany" },
-    { serial: 3, title: "Basic IT Tools", tag: "Computer Science" },
-    { serial: 4, title: "Personality Development and Communication", tag: "English" },
-    { serial: 5, title: "Digital Marketing", tag: "Commerce" },
-    { serial: 6, title: "Creative Writing", tag: "English" },
-    { serial: 7, title: "Rachnatmak Lekhan", tag: "Hindi" },
-    { serial: 8, title: "Museum and Museology", tag: "History" },
-    { serial: 9, title: "Programming using Python", tag: "Electronics" },
-    { serial: 10, title: "Essentials of Python", tag: "Mathematics" },
-    { serial: 11, title: "Political Leadership and Communication", tag: "Political Science" },
-    { serial: 12, title: "Yoga in Practice", tag: "Physical Education" },
-    { serial: 13, title: "Advanced Spreadsheet Tools", tag: "Commerce / Stats" },
-    { serial: 14, title: "Healthy and Sustainable Food Choices", tag: "Food Tech" }
+  // --- SEMESTER 2 ACTIVE LIST (SERIAL 1-15) ---
+  { serial: 1, title: "Basic Laboratory Techniques", tag: "Biochemistry" },
+  { serial: 2, title: "Nursery, Gardening and Landscaping", tag: "Botany" },
+  { serial: 3, title: "Forensic Chemistry", tag: "Chemistry" },
+  { serial: 4, title: "Personal Financial Planning", tag: "Commerce" },
+  { serial: 5, title: "Social Media Marketing", tag: "Commerce" },
+  { serial: 6, title: "Basic IT Tools", tag: "Computer Science" },
+  { serial: 7, title: "Communication in Everyday Life", tag: "English" },
+  { serial: 8, title: "सृजनात्मक लेखन", tag: "Hindi" },
+  { serial: 9, title: "Reading the Archives", tag: "History" },
+  { serial: 10, title: "LaTeX Typesetting for Beginners", tag: "Mathematics" },
+  { serial: 11, title: "Essentials of Python", tag: "Mathematics" },
+  { serial: 12, title: "Working with People", tag: "Political Science" },
+  { serial: 13, title: "Yoga in Practice", tag: "Physical Education" },
+  { serial: 14, title: "Statistical Software Package", tag: "Statistics" },
+  { serial: 15, title: "Healthy and Sustainable Food Choices", tag: "Food Tech" },
+
+  // --- SEMESTER 1 ARCHIVED (UNCOMMENT IN AUGUST) ---
+  // { serial: 1, title: "Essential Food Nutrients", tag: "Biochemistry" },
+  // { serial: 2, title: "Green Belt Development for Smart Cities", tag: "Botany" },
+  // { serial: 4, title: "Personality Development and Communication", tag: "English" },
+  // { serial: 5, title: "Digital Marketing", tag: "Commerce" },
+  // { serial: 6, title: "Creative Writing", tag: "English" },
+  // { serial: 7, title: "Rachnatmak Lekhan", tag: "Hindi" },
+  // { serial: 8, title: "Museum and Museology", tag: "History" },
+  // { serial: 9, title: "Programming using Python", tag: "Electronics" },
+  // { serial: 11, title: "Political Leadership and Communication", tag: "Political Science" },
+  // { serial: 13, title: "Advanced Spreadsheet Tools", tag: "Commerce / Stats" }
 ];
+
 
 const vacSubjectsList = [
     { serial: 1, title: "Ayurveda and Nutrition", tag: "Ayurveda" },
@@ -10949,3 +11016,1987 @@ function getCollegeAecAllocation(courseName, semesterNum) {
         desc: `Department course track for Semester ${semesterNum}: Choose your enrolled Indian language.`
     };
 }
+/* =========================================================================
+   4. SEC / VAC / GE UNIT-WISE SYLLABUS DATA & AUTO-CONNECTOR
+   ========================================================================= */
+EVEN_SEM_SYLLABUS["Basic Laboratory Techniques"] = [
+    {
+        code: "SEC",
+        title: "Basic Laboratory Techniques",
+        credits: { total: 2, lecture: 0, tutorial: 0, practical: 2 },
+        eligibility: "XII pass",
+        prerequisite: "Nil",
+        totalHours: null,
+        totalWeeks: 15,
+        learningObjectives: [
+            "This course will help students understand skills required for working in Laboratories. To comprehend the standard operating procedures for laboratory chemicals, autoclave and water wash applications.",
+            "To be familiar with laboratory safety manual and GLPs and regulatory requirements.",
+            "To learn about use and working of lab instruments such as pH meters, auto clave, laminar flow, microscopes, spectrophotometers, centrifuges and incubators.",
+            "knowledge of preparation and testing of reagent water in the laboratory Learn how to make solutions and buffers",
+            "Learn about microbiological techniques"
+        ],
+        learningOutcomes: [
+            "Trained in best lab practices",
+            "Able to use lab instruments such as pH meters, auto clave, laminar flow, microscopes, spectrophotometers, centrifuges and incubators",
+            "Able to prepare solutions and buffers",
+            "Able to prepare media and grow microbial culture in aseptic conditions"
+        ],
+        jobOpportunities: "Students trained in lab skills will be employable in research labs, R & D labs in Pharma and Biotechnology industry and Diagnostic labs",
+        examinationScheme: {
+            totalMarks: 50,
+            internalAssessment: 25,
+            practical: 25,
+            internalExam: "NIL",
+            endSemUniversityExam: "NO End Term Exam",
+            note: "The Internal Assessment for the course may include Class participation, Assignments, Class tests, Projects, Field Work, Presentations, amongst others as decided by the faculty."
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "Laboratory safety and standards",
+                hours: null,
+                weeks: 2,
+                description: "Duration: 2 weeks",
+                subtopics: [
+                    { code: "•", title: "Precision, accuracy and sensitivity" }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Preparation of solutions/ media",
+                hours: null,
+                weeks: 2,
+                description: "Duration: 2 weeks",
+                subtopics: [
+                    { code: "•", title: "Preparation of solution (w/w, w/v, Molar, Normal, Stock, standard and serial dilutions)" },
+                    { code: "•", title: "Preparation of buffer solution, pH scale, pH meter, Henderson-Hasselbalch equation, pK, (acetate/ phosphate buffer)" }
+                ]
+            },
+            {
+                unitNumber: 3,
+                title: "Microbial Techniques",
+                hours: null,
+                weeks: 6,
+                description: "Duration: 6 weeks — Instrumentation (Microscopy, Laminar Hood, autoclave, shaker incubator, BOD incubator hot air oven)",
+                subtopics: [
+                    { code: "•", title: "Sterilization methods" },
+                    { code: "•", title: "Types of Microbial media: Microbial growth media: Minimal Media, Defined media, Complex media, Enriched media, Selective media, and Differential media." },
+                    { code: "•", title: "Staining techniques for microbes" },
+                    { code: "•", title: "Isolation of pure cultures of bacteria by streaking method." },
+                    { code: "•", title: "Enumeration of colony forming units (CFU) count by spread plate method" },
+                    { code: "•", title: "Growth curve of bacteria" },
+                    { code: "•", title: "Culture transfer Techniques: Streaking, Serial dilution and Plating methods. Phases of bacterial growth" }
+                ]
+            },
+            {
+                unitNumber: 4,
+                title: "Bioinstrumentation for Separation techniques",
+                hours: null,
+                weeks: 5,
+                description: "Duration: 5 weeks",
+                subtopics: [
+                    { code: "•", title: "Chromatography: Separate biomolecules/dyes using paper/thin layer and column chromatography to illustrate the principle and application of chromatography. Calculate the Rf value of each component." },
+                    { code: "•", title: "Centrifugation: Principle of centrifugation, Basics of sedimentation, Sedimentation coefficient, Factors affecting sedimentation." },
+                    { code: "•", title: "Centrifugation: Types of centrifuges and rotors. Microfuges" },
+                    { code: "•", title: "Centrifugation: Separation plasma and blood cells/ cell fractionation" },
+                    { code: "•", title: "Spectroscopy: Principle of UV-visible absorption spectrophotometry, Lambert's Law, Beer's Law, Working of a spectrophotometer." },
+                    { code: "•", title: "Spectroscopy: Determination of absorption maxima (λmax)." },
+                    { code: "•", title: "Spectroscopy: Verification of Lambert’s and Beer’s law" },
+                    { code: "•", title: "Gel Electrophoresis: Principle, instrumentation, application and maintenance of horizontal and vertical electrophoresis." },
+                    { code: "•", title: "Gel Electrophoresis: Separation of protein sample in denaturing condition and calculation of its molecular weight and mobility." },
+                    { code: "•", title: "Gel Electrophoresis: Demonstration of separation of nucleic acids using agarose gel electrophoresis." }
+                ]
+            }
+        ],
+        essentialReadings: [
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Boyer, R.F. (2012) — Biochemistry Laboratory: Modern Theory and Techniques (6th ed.)",
+                pages: null,
+                fullCitation: "Biochemistry Laboratory: Modern Theory and Techniques, ( 6th edition), Boston, Mass: Prentice Hall; ISBN-13:978-0136043027Boyer, R.F. ( 2012)."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Plummer, D.T. (1998) — An Introduction to Practical Biochemistry (3rd ed.)",
+                pages: null,
+                fullCitation: "An Introduction to Practical Biochemistry (1998) 3rd ed., Plummer D. T., Tata McGraw Hill Education Pvt. Ltd. (New Delhi), ISBN:13: 978-0-07-099487-4/ ISBN:10: 0-07-099487-0."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Cappucino, J. & Sherman, N. (2013) — Microbiology: A Laboratory Manual (10th ed.)",
+                pages: null,
+                fullCitation: "Cappucino, J. and Sherman, N. (2013). Microbiology: A Laboratory Manual. (10th ed.) Pearson Education Limited; ISBN 13: 9780321840226"
+            }
+        ],
+        suggestedReadings: [
+            "Additional Resources: 1. Madigan, M.T., Martinko, J.M., Dunlap, P.V. and Clark, D.P. (2010)."
+        ]
+    }
+];
+
+EVEN_SEM_SYLLABUS["Nursery, Gardening and Landscaping"] = [
+    {
+        code: "SEC",
+        title: "Nursery, Gardening and Landscaping",
+        credits: { total: 2, lecture: 0, tutorial: 0, practical: 2 },
+        eligibility: "Class XII",
+        prerequisite: "NIL",
+        totalHours: 60,
+        learningObjectives: [
+            "The program is aimed to teach students the basic knowledge required to develop entrepreneurship skills in the development of Nursery, Gardening and Landscaping. This course would train students to initiate a remunerative enterprise owing to a high demand of skilled professionals in this field."
+        ],
+        learningOutcomes: [
+            "describe and differentiate between the types of gardens.",
+            "practice different methods for propagation of plants.",
+            "execute several nursery and gardening operations.",
+            "assess growing conditions of different horticultural plants, their general requirements and understand their role in landscaping."
+        ],
+        examinationScheme: {
+            note: "Evaluation scheme and mode will be as per the guidelines notified by the University of Delhi."
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "Methods of preparation of nursery beds, sowing of seeds & propagation media",
+                hours: 12,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Methods of preparation of nursery beds and sowing of seeds." },
+                    { code: "•", title: "Media for propagation of plants in Nursery Beds, Pots and Mist chamber." }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Propagation methods",
+                hours: 4,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Study and practice of different propagation methods viz., cutting, layering, division, grafting and budding." }
+                ]
+            },
+            {
+                unitNumber: 3,
+                title: "Bonsai training, pruning and wiring",
+                hours: 4,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Introduction and practicing Bonsai training, pruning and wiring." }
+                ]
+            },
+            {
+                unitNumber: 4,
+                title: "Types of gardens and key features",
+                hours: 8,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Study of different types of gardens (indoor and outdoor)." },
+                    { code: "•", title: "Key features of gardens: Paths & Avenues, Hedges & Edges, Lawn, Flowerbeds, Arches & Pergolas, Fencing, Water bodies, Rock garden." }
+                ]
+            },
+            {
+                unitNumber: 5,
+                title: "Selection and enlisting of suitable plants",
+                hours: 4,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Methods for selection and enlisting of suitable plants for different locations and in different types of gardens." }
+                ]
+            },
+            {
+                unitNumber: 6,
+                title: "Identification of key horticultural plants",
+                hours: 8,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Herbs including different types of grasses – foliage and flowering" },
+                    { code: "•", title: "Shrubs including hedge plants – foliage and flowering" },
+                    { code: "•", title: "Avenue trees – foliage and flowering" },
+                    { code: "•", title: "Climbers, Lianas, Epiphytes, Creepers, Trailers, Aquatic plants, Succulents, Weeds" }
+                ]
+            },
+            {
+                unitNumber: 7,
+                title: "Important gardens of India",
+                hours: 4,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Study of important gardens of India (any five)." }
+                ]
+            },
+            {
+                unitNumber: 8,
+                title: "Methods of Landscape designing",
+                hours: 4,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Landscape designing of Residential areas and Public Gardens, Aquatic Garden, Rock Garden, Industrial gardens." }
+                ]
+            },
+            {
+                unitNumber: 9,
+                title: "Computer aided Designing (CAD) for landscape designing",
+                hours: 8,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Concept and Application of Computer aided Designing (CAD) for landscape designing" },
+                    { code: "•", title: "Preparation of landscape designs for school and college using CAD technology." }
+                ]
+            },
+            {
+                unitNumber: 10,
+                title: "Composting methods for Biofertilizers",
+                hours: 4,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Demonstration of different composting methods for Biofertilizers." }
+                ]
+            }
+        ],
+        essentialReadings: [
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "CPWD — A handbook of Landscape",
+                pages: null,
+                fullCitation: "A handbook of Landscape: CPWD"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Gopalaswamiengar, Parthasarathy & Mukundan (1991) — Complete Gardening in India",
+                pages: null,
+                fullCitation: "Gopalaswamiengar, K. S., Parthasarathy, G., Mukundan, P. (1991). Complete Gardening in India. India: Gopalaswamy Parthasarathy, 'Srinivasa'."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Hartmann & Kester (1975) — Plant Propagation: Principles and Practices",
+                pages: null,
+                fullCitation: "Hartmann, H. T., Kester, D. E., Hartmann, H. T., Kester, D. E. (1975). Plant Propagation: Principles and Practices. India: Prentice-Hall."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Roy, R. K. (2013) — Fundamentals of Garden Designing: A Colour Encyclopedia",
+                pages: null,
+                fullCitation: "Roy, R. K., Roy, R. K. (2013). Fundamentals of Garden Designing: A Colour Encyclopedia. India: New India Publishing Agency."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Littlepage, R. (2017) — Fundamentals of Garden Design",
+                pages: null,
+                fullCitation: "Littlepage, R., Littlepage, R. (2017). Fundamentals of Garden Design: An Introduction to Landscape Design. (n.p.): CreateSpace Independent Publishing Platform."
+            }
+        ],
+        suggestedReadings: [
+            "Hodge, G., Hodge, G. (2014). Practical Botany for Gardeners: Over 3,000 Botanical Terms Explained and Explored. United Kingdom: University of Chicago Press.",
+            "The Royal Horticultural Society Gardening Manual. (2000). United Kingdom: Dorling Kindersley."
+        ]
+    }
+];
+
+EVEN_SEM_SYLLABUS["Forensic Chemistry"] = [
+    {
+        code: "SEC",
+        title: "Forensic Chemistry",
+        credits: { total: 2, lecture: 1, tutorial: 0, practical: 1 },
+        eligibility: "XIIth Pass with Science",
+        prerequisite: "NIL",
+        totalHours: 45,
+        learningObjectives: [
+            "To introduce students to this fascinating branch of science and familiarize them with important concepts like fingerprints, explosives/arson, drugs and their detection."
+        ],
+        learningOutcomes: [
+            "Describe latent fingerprints, various methods of detection of latent fingerprints, explosive analysis in forensic science, collection and preservation of evidence from crime scene etc"
+        ],
+        examinationScheme: {
+            note: "Evaluation scheme and mode will be as per the guidelines notified by the University of Delhi."
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "History of Development of Forensic Science in India",
+                hours: 2,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Definitions, Scope and Need of forensic science" },
+                    { code: "•", title: "Ethics in forensic science" },
+                    { code: "•", title: "History of forensic science" },
+                    { code: "•", title: "Basic principles of forensic science" },
+                    { code: "•", title: "Organizational structure of forensic science laboratories" },
+                    { code: "•", title: "Different branches in forensic science" }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Fingerprints",
+                hours: 5,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Definition, History of fingerprint identification, Fingerprint as forensic evidence" },
+                    { code: "•", title: "Visible Finger marks, Latent Finger marks, ten-digit classification" },
+                    { code: "•", title: "Methods of Development of latent fingerprints using conventional methods–Powdering (Black and grey, fluorescent and magnetic)" },
+                    { code: "•", title: "Methods of development of latent fingerprint using chemical method (iodine fuming, silver nitrate, Ninhydrin, Vacuum metal deposition)" },
+                    { code: "•", title: "Automated Fingerprint identification system (AFIS), Poroscopy and Edgescopy" }
+                ]
+            },
+            {
+                unitNumber: 3,
+                title: "Forensic Chemistry",
+                hours: 8,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Scope & significance of Forensic Chemistry, Types of cases/exhibits received for analysis. Trap Cases: Collection, and Preliminary analysis of evidence in trap cases." },
+                    { code: "•", title: "Alcoholic Beverages: Types of alcohols, country made liquor, illicit liquor, denatured spirits, Indian made foreign alcoholic and non-alcoholic beverages." },
+                    { code: "•", title: "Dyes: Scope & Significance of dyes in crime investigation, analysis of ink by TLC and UV visible spectrophotometry." },
+                    { code: "•", title: "Petroleum products and their adulterations: Chemical composition of various fractions of Petroleum Products, Analysis of petrol, kerosene, diesel." },
+                    { code: "•", title: "Fire/Arson and Explosives Fire: Introduction to Fire & Arson, origin of fire, Chemistry of Fire, Fire tetrahedron, Firefighting operations, preservation of fire scene, collection of evidences, Seat of fire, cause of fire, motives, Analysis of fire debris, Case studies related to fire and Arson." },
+                    { code: "•", title: "Explosive and Explosion: Scope & significance of explosive analysis in forensic science, Types of explosives, deflagration and detonation, explosive trains, collection, preservation and forwarding of exhibits, preliminary analysis of explosives. Dos and Don’ts. Case studies related to explosives." },
+                    { code: "•", title: "Drugs of abuse: Classification, including designer drugs. Ill effects of drugs of abuse, Preliminary and conformatory tests." }
+                ]
+            },
+            {
+                unitNumber: 4,
+                title: "Practicals/ Hands-on Training",
+                hours: 30,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Development of fingerprint through conventional powder method." },
+                    { code: "•", title: "Development of fingerprint through chemical methods." },
+                    { code: "•", title: "To check the alcohol presence in different liquor." },
+                    { code: "•", title: "Phenolphthalein test for trap cases." },
+                    { code: "•", title: "Identification of Handwriting Individual Characteristics." },
+                    { code: "•", title: "Study of Disguise in handwriting." },
+                    { code: "•", title: "TLC of amino acids" }
+                ]
+            }
+        ],
+        essentialReadings: [
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Saferstein, R. (1990) — Criminalistics",
+                pages: null,
+                fullCitation: "Saferstein, R. (1990) Criminalistics, Prentice Hall, New York."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Khan, Kennedy & Christian — Basic Principles of Forensic Chemistry",
+                pages: null,
+                fullCitation: "Basic Principles of Forensic Chemistry by JaVed I. Khan • Thomas J. Kennedy Donnell R. Christian, Jr."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Hillary Moses Daluz — Fundamentals of FINGERPRINT ANALYSIS",
+                pages: null,
+                fullCitation: "Fundamentals of FINGERPRINT ANALYSIS Hillary Moses Daluz"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Clarke’s Analysis of Drugs and Poisons (3rd Ed.)",
+                pages: null,
+                fullCitation: "Clarke’s Analysis of Drugs and Poisons 3rd Ed."
+            }
+        ],
+        suggestedReadings: []
+    }
+];
+EVEN_SEM_SYLLABUS["Personal Financial Planning"] = [
+    {
+        code: "SEC",
+        title: "Personal Financial Planning",
+        credits: { total: 2, lecture: 1, tutorial: 0, practical: 1 },
+        eligibility: "12th Pass",
+        prerequisite: "NIL",
+        totalHours: null,
+        totalWeeks: 15,
+        learningObjectives: [
+            "To familiarize students with different aspects of personal financial planning like savings, investment, taxation, insurance, and retirement planning",
+            "To develop the necessary knowledge and skills for effective financial planning."
+        ],
+        learningOutcomes: [
+            "After studying this course, students will be able to understand the meaning and appreciate the relevance of financial planning.",
+            "After studying this course, students will be able to understand the concept of investment planning and its methods.",
+            "After studying this course, students will be able to examine the scope and ways of personal tax planning.",
+            "After studying this course, students will be able to analyse insurance planning and its relevance.",
+            "After studying this course, students will be able to develop insight into retirement planning and its relevance."
+        ],
+        examinationScheme: {
+            totalMarks: 100,
+            internalAssessment: "25 marks",
+            internalExam: "25 marks (Practical)",
+            endSemUniversityExam: "50 marks",
+            note: "The Internal Assessment for the course may include Class participation, Assignments, Class tests, Projects, Field Work, Presentations, amongst others as decided by the faculty. Note: Examination scheme and mode shall be as prescribed by the Examination Branch, University of Delhi, from time to time."
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "Introduction to Financial Planning",
+                hours: null,
+                weeks: 3,
+                description: "Duration: 3 weeks",
+                subtopics: [
+                    { code: "•", title: "Financial goals, steps in financial planning, budgeting incomes and payments, time value of money." },
+                    { code: "•", title: "Introduction to savings, benefits of savings, management of spending & financial discipline, Setting alerts and maintaining sufficient funds for fixed commitments." }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Investment Planning",
+                hours: null,
+                weeks: 3,
+                description: "Duration: 3 weeks",
+                subtopics: [
+                    { code: "•", title: "Process and objectives of investment, concept and measurement of return & risk for various asset classes, measurement of portfolio risk and return, diversification & portfolio formation." },
+                    { code: "•", title: "Gold bond; Real estate; Investment in greenfield and brownfield Projects; Investment in fixed income instruments, financial derivatives & commodity market in India." },
+                    { code: "•", title: "Mutual fund schemes; International investment avenues. Currency derivatives and digital currency." }
+                ]
+            },
+            {
+                unitNumber: 3,
+                title: "Personal Tax Planning",
+                hours: null,
+                weeks: 3,
+                description: "Duration: 3 weeks",
+                subtopics: [
+                    { code: "•", title: "Tax structure in India for personal taxation, Scope of personal tax planning, exemptions and deductions available to individuals under different heads of income and gross total income." },
+                    { code: "•", title: "Comparison of benefits - Special provision u/s 115 BAC vis-à-vis General provisions of the Income-tax Act, 1961, tax avoidance versus tax evasion." }
+                ]
+            },
+            {
+                unitNumber: 4,
+                title: "Insurance Planning",
+                hours: null,
+                weeks: 3,
+                description: "Duration: 3 weeks",
+                subtopics: [
+                    { code: "•", title: "Need for insurance." },
+                    { code: "•", title: "Life insurance, health insurance, property insurance, credit life insurance and professional liability insurance." }
+                ]
+            },
+            {
+                unitNumber: 5,
+                title: "Retirement Benefits Planning",
+                hours: null,
+                weeks: 3,
+                description: "Duration: 3 weeks",
+                subtopics: [
+                    { code: "•", title: "Retirement planning goals, process of retirement planning, Pension plans available in India, Reverse mortgage, Estate planning." }
+                ]
+            },
+            {
+                unitNumber: 6,
+                title: "Practical Exercises",
+                hours: null,
+                weeks: 15,
+                description: "Duration: 15 Weeks — The learners are required to:",
+                subtopics: [
+                    { code: "•", title: "Perform electronic fund transfers through net banking and UPI." },
+                    { code: "•", title: "Identify certain recent Ponzi schemes in the market." },
+                    { code: "•", title: "Prepare tax planning for a hypothetical individual." }
+                ]
+            }
+        ],
+        essentialReadings: [],
+        suggestedReadings: [
+            "Halan, M. “Let’s Talk Money: You’ve Worked Hard for It, Now Make It Work for You” Harper Collins Publishers, New York.",
+            "Indian Institute of Banking & Finance. “Introduction to Financial Planning” Taxmann Publication, New Delhi.",
+            "Keown A.J. “Personal Finance” Pearson, New York.",
+            "Madura, J. “Personal Finance”, Pearson",
+            "Pandit, A. “The Only Financial Planning Book that You Will Ever Need” Network 18 Publications Ltd., Mumbai.",
+            "Sinha, M. “Financial Planning: A Ready Reckoner” McGraw Hill Education, New York.",
+            "Tripathi, V. “Fundamentals of Investment” Taxmann Publication, New Delhi.",
+            "Note: Learners are advised to use the latest edition of readings."
+        ]
+    }
+];
+EVEN_SEM_SYLLABUS["Social Media Marketing"] = [
+    {
+        code: "SEC",
+        title: "Social Media Marketing",
+        credits: { total: 2, lecture: 1, tutorial: 0, practical: 1 },
+        eligibility: "Pass in XII",
+        prerequisite: "Pass in ‘Digital Marketing’ (SEC-Sem 1)",
+        totalHours: 45,
+        learningObjectives: [
+            "To provide basic knowledge of social media marketing concepts",
+            "To enhance skills as social media marketer and start a career in social media marketing."
+        ],
+        learningOutcomes: [
+            "Evaluate the role of social media in marketing, advertising and public relations.",
+            "Assess the optimal use of various social media platforms for social media marketing.",
+            "Analyse the importance of social media for developing an effective marketing plan, and assess ways to measure its performance.",
+            "Describe practical skills required for creating and sharing content through online communities and social networks.",
+            "Demonstrate and appreciate social media ethics to use social media spaces effectively."
+        ],
+        examinationScheme: {
+            note: "Evaluation scheme and mode will be as per the guidelines notified by the University of Delhi."
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "Introduction to Social Media Marketing",
+                hours: 4,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Social Media Marketing- Concept and Importance." },
+                    { code: "•", title: "Social Media Platforms- Online communities and Forums; Blogs and Microblogs, Social Networks, other contemporary social media platforms: Goals, Role in Marketing and Use as listening tools." },
+                    { code: "•", title: "Trends in SMM. Social Media Influencers." }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Social media marketing Plan and Performance Measurement",
+                hours: 6,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "SMM Plan- Setting Goals, Determining Strategies, Identifying Target Market, Selecting Tools, Selecting Platforms" },
+                    { code: "•", title: "Implementation: Measuring Effectiveness - Conversion rate, amplification rate, applause rate: on page and on post level." }
+                ]
+            },
+            {
+                unitNumber: 3,
+                title: "Content Creation and Sharing using Case Campaigns",
+                hours: 5,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Blogging, Streaming Video and Podcasting: Criteria and approach-70/20/10 with risk variants, 50-50 content, Brand Mnemonic, Brand story." },
+                    { code: "•", title: "Contextualising content creation. Social Media Ethics." }
+                ]
+            },
+            {
+                unitNumber: 4,
+                title: "Practical Exercises",
+                hours: 30,
+                description: "The learners are required to:",
+                subtopics: [
+                    { code: "•", title: "Discuss the importance of social media in marketing, advertising and public relations by analysing relevant case studies." },
+                    { code: "•", title: "Examine the use of social media by your institution to improve alumni engagement." },
+                    { code: "•", title: "Identify social media platforms for marketing a good, a service, an institution, an event and a person." },
+                    { code: "•", title: "Promote any college event of your choice using social media. Measure the effectiveness of your campaign." },
+                    { code: "•", title: "Create a blog/ vlog on any topic of your interest. Measure performance of your blog post." },
+                    { code: "•", title: "Prepare a social media marketing plan for any product of your choice." },
+                    { code: "•", title: "Prepare a calendar for scheduling various posts/campaigns via buffer or tweet deck. Find out the conversion rate, amplification rate, and the applause rate. Calculate the engagement rate and economic value/per visitor of the concerned campaigns." },
+                    { code: "•", title: "Observe the engagement rate in twitter campaigns of your college and suggest improvements, if needed." },
+                    { code: "•", title: "Assess the reviews/ratings, comments, likes, and dislikes of blog posts in the categories of health and nutrition, or yoga counselling, or family therapy." },
+                    { code: "•", title: "Examine the twitter handles of Delhi Government or of Delhi University and find out how consistent they are in their reaction checks?" },
+                    { code: "•", title: "Design a social media plan for sensitising citizens for timely tax payments (Assuming that you are an honest tax-payer and feel that everyone should be like you)." }
+                ]
+            }
+        ],
+        essentialReadings: [
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Ahuja, V. (2015) — Digital Marketing",
+                pages: null,
+                fullCitation: "Ahuja V(2015).Digital Marketing.Oxford University Press."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Blanchard, O. (2011) — Social Media ROI",
+                pages: null,
+                fullCitation: "Blanchard, O. (2011). Social Media ROI: Managing and Measuring Social Media Efforts in Your Organization. United Kingdom: Pearson Education."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Charlesworth, A. (2014) — An Introduction to Social Media Marketing",
+                pages: null,
+                fullCitation: "Charlesworth, A. (2014). An Introduction to Social Media Marketing. United Kingdom: Taylor & Francis."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Gupta, S. (2020) — Digital Marketing",
+                pages: null,
+                fullCitation: "Gupta, S. (2020). Digital Marketing. India: McGraw Hill Education (India) Private Limited."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Johnson, S. (2020) — Social Media Marketing",
+                pages: null,
+                fullCitation: "Johnson, S. (2020). Social Media Marketing: Secret Strategies for Advertising Your Business and Personal Brand on Instagram, YouTube, Twitter, And Facebook. A Guide to being an Influencer of Millions. Italy: AndreaAstemio."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Keller & Kotler (2016) — Marketing Management",
+                pages: null,
+                fullCitation: "Keller, K. L., Kotler, P. (2016). Marketing Management. India: Pearson Education."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Maity, M. (2022) — Digital Marketing",
+                pages: null,
+                fullCitation: "Maity M(2022). Digital Marketing.Oxford University Press."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Mamoria & Bhattacharya — Marketing Management",
+                pages: null,
+                fullCitation: "Mamoria C.B, Bhatacahrya A,Marketing Management. Kitab Mahal, Delhi"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Mathur & Arora — Digital Marketing",
+                pages: null,
+                fullCitation: "Mathur,V. & Arora,S. Digital Marketing PHI Learning"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "McDonald, J. (2016) — Social Media Marketing Workbook",
+                pages: null,
+                fullCitation: "McDonald, J. (2016). Social Media Marketing Workbook: How to Use Social Media for Business. United States: CreateSpace Independent Publishing Platform."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Parker, Roberts, Zahay, Barker & Barker (2022) — Social Media Marketing",
+                pages: null,
+                fullCitation: "Parker, J., Roberts, M. L., Zahay, D., Barker, D. I., Barker, M. (2022). Social Media Marketing: A Strategic Approach. United States: Cengage Learning."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Quesenberry, K. A. (2015) — Social Media Strategy",
+                pages: null,
+                fullCitation: "Quesenberry, K. A. (2015). Social Media Strategy: Marketing and Advertising in the Consumer Revolution. United States: Rowman & Littlefield Publishers."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Rishi & Tuten (2020) — Social Media Marketing (3rd ed.)",
+                pages: null,
+                fullCitation: "Rishi, B., Tuten, T.L., (2020) Social Media Marketing, 3ed., Sage Textbook"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Setiawan, Kartajaya & Kotler (2016) — Marketing 4.0",
+                pages: null,
+                fullCitation: "Setiawan, I., Kartajaya, H., Kotler, P. (2016). Marketing 4.0: Moving from Traditional to Digital. Germany: Wiley."
+            }
+        ],
+        suggestedReadings: []
+    }
+];
+EVEN_SEM_SYLLABUS["Communication in Everyday Life"] = [
+    {
+        code: "SEC",
+        title: "Communication in Everyday Life",
+        credits: { total: 2, lecture: 0, tutorial: 0, practical: 2 },
+        eligibility: "Class XII",
+        prerequisite: "NA",
+        totalHours: 60,
+        learningObjectives: [
+            "To lay down a basic foundation for basic communication that is a part of a student's everyday life.",
+            "To inculcate the fundamentals of communication with the aim to enhance listening, speaking and writing skills.",
+            "To hone practical skills that can be used in day-to-day affairs."
+        ],
+        learningOutcomes: [
+            "After studying this course, students will be able to improve mediation skills.",
+            "After studying this course, students will be able to building human relationships.",
+            "After studying this course, students will be able to foster societal understanding & develop an independent perspective.",
+            "After studying this course, students will be able to enhance social communication skills of students."
+        ],
+        examinationScheme: {
+            note: "Evaluation scheme and mode will be as per the guidelines notified by the University of Delhi."
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "Theory of Communication",
+                hours: 8,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Meaning, Features, Uses, Cycle, Feedback, Advantages" },
+                    { code: "•", title: "Barriers" },
+                    { code: "•", title: "7 C’s of Communication" }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Listening Skills",
+                hours: 14,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Netiquettes" },
+                    { code: "•", title: "Audio-book Listening & Discussions" },
+                    { code: "•", title: "Note-taking" }
+                ]
+            },
+            {
+                unitNumber: 3,
+                title: "Speaking Skills",
+                hours: 14,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Oral Presentation- Audio-Visual aids, Audience & Feedback, Delivery of Presentation, Handling Questions" },
+                    { code: "•", title: "Group Discussion- Culture & History, Current Affairs, Society-related" },
+                    { code: "•", title: "Public Speaking- Public Speech, Extempore" },
+                    { code: "•", title: "Interview- Personal, Conversational, Public" }
+                ]
+            },
+            {
+                unitNumber: 4,
+                title: "Reading Skills",
+                hours: 8,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Close Reading" },
+                    { code: "•", title: "Skimming" },
+                    { code: "•", title: "Scanning" }
+                ]
+            },
+            {
+                unitNumber: 5,
+                title: "Writing Skills",
+                hours: 16,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Summarising" },
+                    { code: "•", title: "Paraphrasing" },
+                    { code: "•", title: "Note-making" },
+                    { code: "•", title: "Essays- Expository Essay, Descriptive Essay, Narrative Essay" },
+                    { code: "•", title: "Letter Writing- Formal Letter, Informal Letter" },
+                    { code: "•", title: "Reports- Incidence, Newspaper, Organisational Report" },
+                    { code: "•", title: "Analysis & Interpretation- Textual" },
+                    { code: "•", title: "Intra & Inter-personal Skills - Monologue, Dialogue" }
+                ]
+            }
+        ],
+        essentialReadings: [],
+        suggestedReadings: [
+            "Chaudhary, Shoma. “Understanding Interviews, Billy Elliot is my Story, Only Less Happy”. Tehelka: The People’s Paper, 18 February 2006.",
+            "Kumar, Dinesh. “Understanding Values, Our Muddled Generation”. The Hindu, 26 March 2006.",
+            "Learning to Write I, “Free Writing”. In Fluency in English II, ed. Varma, Pramodini and Mukti Sanyal, pp. 1-5, Oxford, New Delhi, 2015.",
+            "Learning to Write II, “Editing”. In Fluency in English II, ed. Varma, Pramodini and Mukti Sanyal, pp. 25-27, Oxford, New Delhi, 2015.",
+            "Learning to Write III, “What makes Good Writing Good”. In Fluency in English II, ed. Varma, Pramodini and Mukti Sanyal, pp. 48-51, Oxford, New Delhi, 2015."
+        ]
+    }
+];
+EVEN_SEM_SYLLABUS["सृजनात्मक लेखन"] = [
+    {
+        code: "SEC",
+        title: "SIRJNNATMAK LEKHAN (Creative Writing) (सृजनात्मक लेखन)",
+        credits: { total: 2, lecture: 1, tutorial: 0, practical: 1 },
+        eligibility: "Class 12th pass in any subject",
+        prerequisite: "Working Knowledge of the concerned language",
+        totalHours: 45,
+        learningObjectives: [
+            "To understand and appreciate skill of creative writing. To understand main ideas and details in different aspects of creative writing.",
+            "To understand the contemporary position of Punjabi mass media and importance of creative writing in this field.",
+            "To understand the importance of the skill of creative writing in the profession of electronic media."
+        ],
+        learningOutcomes: [
+            "Students will demonstrate an understanding of terms, themes, strategies to learn the skill of creative writing.",
+            "They can express their understanding of the relationship between Punjabi mass media (print and electronic) and the skill of creative writing.",
+            "To know the scope of creative writing as a profession."
+        ],
+        examinationScheme: {
+            note: "Examination scheme and mode shall be as prescribed by the Examination Branch, University of Delhi, from time to time."
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "ਸਾਹਿਤ ਸਿਰਜਣਾ: ਬੁਨਿਆਦੀ ਨੁਕਤੇ — साहित्य सृजन: मूल बिंदु (Literary Creation: Basic Points)",
+                hours: 8,
+                description: "Theory (8 Hours)",
+                subtopics: [
+                    { code: "•", title: "ਸਾਹਿਤ ਦੀ ਪਰਿਭਾਸ਼ਾ, ਸਰੂਪ ਅਤੇ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ | साहित्य की परिभाषा, स्वरूप और विशेषताएं | Definition, scope and characteristics of literature" },
+                    { code: "•", title: "ਸਾਹਿਤ ਅਤੇ ਸਮਾਜ: ਪਰਸਪਰ ਅੰਤਰ-ਸੰਬੰਧ | साहित्य और समाज: परस्पर अंतर्संबंध | Literature and Society: Mutual Interrelation" },
+                    { code: "•", title: "ਸਾਹਿਤ ਅਤੇ ਹੋਰ ਅਨੁਸ਼ਾਸਨ: ਮਨੋਵਿਗਿਆਨ, ਦਰਸ਼ਨ ਸ਼ਾਸਤਰ ਅਤੇ ਸਮਾਜ ਸ਼ਾਸਤਰ | साहित्य और अन्य अनुशासन: मनोविज्ञान, दर्शन शास्त्र और समाज शास्त्र | Literature and other disciplines: Psychology, Philosophy and Sociology" }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "ਕਾਵਿ ਲੇਖਣ - कविता लेखन (Poetry writing)",
+                hours: 13,
+                description: "Theory & Practical (3+10 Hours)",
+                subtopics: [
+                    { code: "•", title: "ਕਵਿਤਾ: ਪਰਿਭਾਸ਼ਾ, ਰੂਪ ਅਤੇ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ | काव्य: परिभाषा, रूप और विशेषताएं | Poetry: definition, forms and characteristics" },
+                    { code: "•", title: "ਕਾਵਿ ਭਾਸ਼ਾ, ਕਾਵਿ-ਬਿੰਬ ਅਤੇ ਪ੍ਰਤੀਕ, ਛੰਦ, ਬਹਿਰ | काव्य भाषा, काव्य बिंब और प्रतीक, छंद, बहर | Poetic language, poetic images and metaphors, verse" },
+                    { code: "•", title: "ਗੀਤ, ਗ਼ਜ਼ਲ ਅਤੇ ਖੁੱਲ੍ਹੀ ਕਵਿਤਾ ਦੀ ਸਿਰਜਣਾ ਕਰਨਾ | गीतों, ग़ज़लों और छंद मुक्त कविता की रचना | Composing songs, ghazals and open verse" }
+                ]
+            },
+            {
+                unitNumber: 3,
+                title: "ਕਹਾਣੀ ਲੇਖਣ - लघुकथा लेखन (Short Story writing)",
+                hours: 12,
+                description: "Theory & Practical (2+10 Hours)",
+                subtopics: [
+                    { code: "•", title: "ਨਿੱਕੀ ਕਹਾਣੀ: ਪਰਿਭਾਸ਼ਾ, ਸਰੂਪ ਅਤੇ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ | लघुकथा: परिभाषा, स्वरूप और विशेषताएं | Short Story: definition, scope and characteristics" },
+                    { code: "•", title: "ਕਥਾਨਕ, ਪਾਤਰ ਚਿਤਰਣ, ਵਾਰਤਾਲਾਪ ਅਤੇ ਭਾਸ਼ਾ ਸ਼ੈਲੀ | कथानक, चरित्र चित्रण, संवाद और भाषा शैली | Plot, characterization, dialogue and language style" },
+                    { code: "•", title: "ਨਿੱਕੀ ਕਹਾਣੀ ਲੇਖਣ | लघुकथा लेखन | Composing a short story" }
+                ]
+            },
+            {
+                unitNumber: 4,
+                title: "ਨਿਬੰਧ ਲੇਖਣ - निबंध लेखन (Essay writing)",
+                hours: 12,
+                description: "Theory & Practical (2+10 Hours)",
+                subtopics: [
+                    { code: "•", title: "ਨਿਬੰਧ: ਪਰਿਭਾਸ਼ਾ, ਸਰੂਪ ਅਤੇ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ | निबंध: परिभाषा, स्वरूप और विशेषताएं | Essay: definition, scope and characteristics" },
+                    { code: "•", title: "ਵਿਸ਼ੇ ਦੀ ਚੋਣ ਅਤੇ ਲੋੜੀਂਦੀ ਸਮੱਗਰੀ ਦੀ ਖੋਜ | विषय का चयन और आवश्यक सामग्री की खोज | Selection of topic and search of required material" },
+                    { code: "•", title: "ਨਿਬੰਧ ਲੇਖਣ | निबंध लेखन | Composing an essay" }
+                ]
+            }
+        ],
+        essentialReadings: [
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Aabid Ali & Sandeep Kumar (2017) — Creative and Mass Writing Methods",
+                pages: null,
+                fullCitation: "Aabid Ali And Sandeep Kumar, 2017, Creative and Mass Writing Methods, Nirmal Publishing House, Kurukshetra."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Dev, Marwah & Pal (2008) — Creative Writing: A Beginner’s Manual",
+                pages: null,
+                fullCitation: "Anjana Neira Dev, Marwah Anuradha and Pal Swati, (2008), Creative Writing: A Beginner’s Manual, Pearson Education India, Delhi."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Jaggi, Rattan Singh (2003) — Sahit de Roop",
+                pages: null,
+                fullCitation: "Jaggi, Rattan Singh, (2003), Sahit de Roop, Punjabi University, Patiala."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Jagjit Kaur & Manjit Singh (2013) — Sirjnnatmak Lekhan ate Jan-Sanchar Madhiyam",
+                pages: null,
+                fullCitation: "Jagjit Kaur (Dr.) & Manjit Singh (Dr.) (eds.), (2013), Sirjnnatmak Lekhan ate Jan-Sanchar Madhiyam, Manpreet Parkashan, Delhi."
+            }
+        ],
+        suggestedReadings: [
+            "Dil, Balbir Singh (1991), Punjabi Nibandh: Saroop, Sidhant ate Vikas, Punjabi University, Patiala.",
+            "Gautam, Ramesh (2016), Madhuri Sabodh, Rajinder Gautam and Prabhat Ranjan, Rachnatmak Lekhan, Bhartiya Jnanpith, New Delhi.",
+            "Joginder Singh (Prof.), Pinal te Arooz, Punjabi Sahit Academi, Ludhiana.",
+            "Phul, Gurdial Singh (Prof.), Suri, Kartar Singh (Prof.) (1954), Naval Kala te Punjabi Navalkari, Lok Sahit te Parkashan, Amritsar.",
+            "Sidhu, Gurumail (2020), Khulli Kavita De Maapdandh, Chetna Parkashan, Ludhiana.",
+            "Internet Link — ਕਵਿਤਾ ਕਿਵੇਂ ਲਿਖੀਏ: https://www.youtube.com/watch?v=X2LtYOJuJd8",
+            "Internet Link — ਕਹਾਣੀ ਕਿਵੇਂ ਲਿਖੀਏ: https://www.youtube.com/watch?v=IkZ69t1G5Zc",
+            "Internet Link — ਪੰਜਾਬੀ ਸਾਹਿਤ ਬੋਧ: https://punjabilibrary.com/product/punjabi-sahit-bodh/",
+            "Internet Link — ਨਾਵਲ ਕਲਾ ਤੇ ਪੰਜਾਬੀ ਨਾਵਲਕਾਰ: http://www.panjabdigilib.org/webuser/searches/displayPage.jsp?ID=7263&page=1&CategoryID=1&Searched",
+            "*(Note: Teachers are free to recommend additional related standard source books, if required so.)"
+        ]
+    }
+];
+EVEN_SEM_SYLLABUS["Reading the Archives"] = [
+    {
+        code: "SEC",
+        title: "Reading the Archive",
+        credits: { total: 2, lecture: 1, tutorial: 0, practical: 1 },
+        eligibility: "Class XII",
+        prerequisite: "NA",
+        totalHours: 45,
+        learningObjectives: [
+            "This course seeks to develop skills and methods of historical research through the critical evaluation of primary sources. The first unit of the course will emphasize that the historical archive cannot be treated as mere “information” and that issues of authorship, representation and access are crucial to any understanding of primary sources. At the core of the course are three carefully designed basic research projects that will introduce students to a wide variety of primary sources that range from colonial ethnographic and legal texts to visual photographic archives. The student will focus on one kind of archive in each project along with an important text that will illuminate the reading of this kind of archive by a historian."
+        ],
+        learningOutcomes: [
+            "To expose students to a wide variety of archives used in historical work.",
+            "To introduce students to scholarship that has critically and creatively used different kinds of primary sources.",
+            "To develop skills to access, contextualize, and analyze primary sources and carry out research.",
+            "A student having studied this course will be skilled in culture and tourism based industries: possible employment includes tour guides, archaeology assistants, archivist, jobs in art galleries, museums, auction houses, researchers in NGOs and other institutions, culture and art based writing and journalism and on social media"
+        ],
+        examinationScheme: {
+            totalMarks: 100,
+            internalAssessment: "25 marks",
+            endSemUniversityExam: "75 marks",
+            note: "The Internal Assessment for the course may include Class participation, Assignments, Class tests, Projects, Field Work, Presentations, amongst others as decided by the faculty. Note: Examination scheme and mode shall be as prescribed by the Examination Branch, University of Delhi, from time to time."
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "Theory: Introduction to Primary Sources: Power and Memory in the Archive",
+                hours: 15,
+                description: "This unit will introduce the student to the notion of the archive as a cultural institution produced in contexts of power that allows both for the production, and elision of different kinds of historical narratives. It will also underline the issue of access, and digitization which is crucial to researchers today.",
+                subtopics: [
+                    { code: "•", title: "Introduction to Primary Sources: Power and Memory in the Archive" },
+                    { code: "•", title: "Students will be taken for a guided visit to either the National Archives of India or the Delhi State Archives." }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Projects (Practical)",
+                hours: 30,
+                description: "This unit is divided into 3 sections containing research projects that use different types of archives.",
+                subtopics: [
+                    { code: "•", title: "1) The documentary archive: colonialism and nationalism — In this section, the student can choose to do EITHER a project on a colonial text (making of colonial knowledge), or on a document produced in the course of the nationalist struggle in India (voices of peasants filtered through the accounts of the nationalist elite). Students can choose any section/chapter/pages of the primary source in consultation with the teacher." },
+                    { code: "•", title: "2) Photography and the visual archive — In this section, the students can choose to either do a project on colonial-era photographs (camera as a technology of rule) or on online personal photographic archives (cultural memory and digitization). Students can choose any section/pages/chapter/s of the primary source in consultation with the teacher." },
+                    { code: "•", title: "3) Gender, law and the archive — In this section, students will reflect on historical archives are gendered in character through an analysis of a legal text on the Age of Consent controversy (legal debates and law-making as masculine projects vs. agency and voices of women). Students can choose any section/pages/chapter/s of the primary source in consultation with the teacher." }
+                ]
+            }
+        ],
+        essentialReadings: [
+            {
+                unitNumber: 1,
+                subtopic: null,
+                shortTitle: "Balachandran & Pinto (2011) — Archive and Access",
+                pages: "14-29, 50-81",
+                fullCitation: "Aparna Balachandran and Rochelle Pinto, Archive and Access, Bangalore, Centre for Internet and Society, 2011, 14-29, 50-81. https://cis-india.org/raw/histories-of-the-internet/blogs/archives-and-access"
+            },
+            {
+                unitNumber: 1,
+                subtopic: null,
+                shortTitle: "Schwartz & Cook — Archives, Records, and Power",
+                pages: "1-19",
+                fullCitation: "Joan Schwartz, & Terry Cook, “Archives, Records, and Power: The Making of Modern Memory,” Archival Science, Vol. 2, 1-19."
+            },
+            {
+                unitNumber: 2,
+                subtopic: "1. Documentary Archive",
+                shortTitle: "Risley & Gait (1901) / Bernard Cohn (1987) — Census of India",
+                pages: "224-254",
+                fullCitation: "Primary source: H.H. Risley and E.A Gait, Report on the Census of India, 1901; Secondary reading: Bernard Cohn, “The Census, Social Structure and Objectification in India” in Anthropologist Amongst the Historians, Delhi: OUP, 1987, 224-254."
+            },
+            {
+                unitNumber: 2,
+                subtopic: "1. Documentary Archive",
+                shortTitle: "Amin, Suhrud & Tod (2022) — Thumb Printed: Champaran Indigo Peasants",
+                pages: "xiii-xxxvi",
+                fullCitation: "Primary Source: Shahid Amin, Tridip Suhrud and Megha Tod eds, Thumb Printed: Champaran Indigo Peasants Speak to Gandhi, Navajivan Trust and National Archives of India, 2022. Secondary Reading: Shahid Amin, Thumb Printed: Champaran Indigo Peasants Speak to Gandhi edited by Shahid Amin, Tridip Suhrud and Megha Tod, Navjivan Press and National Archives of India, Introduction, xiii-xxxvi."
+            },
+            {
+                unitNumber: 2,
+                subtopic: "2. Photography & Visual Archive",
+                shortTitle: "William Johnson (1863) / Christopher Pinney (1997) — Oriental Races & Camera Indica",
+                pages: "17-71",
+                fullCitation: "Primary Source: William Johnson, The Oriental Races and Tribes, Residents and Visitors of Bombay: A Series of Photographs with Letter Press Descriptions, London: W. J Johnson, 1863, https://archive.org/details/gri_33125008252070; Secondary Reading: Christopher Pinney, Camera Indica: The Social Life of Indian Photographs, London: Reaktion, 1997, Chapter 1: ‘Stern Fidelity’ and Penetrating Certainty.’ 17-71."
+            },
+            {
+                unitNumber: 2,
+                subtopic: "2. Photography & Visual Archive",
+                shortTitle: "The Indian Memory Project / Katja Muller (2017) — Digital Archives",
+                pages: "1-18",
+                fullCitation: "Primary Source: The Indian Memory Project https://www.indianmemoryproject.com/ Secondary Reading: Katja Muller, “Between Lived and Archived Memory: How Digital Archives Can Tell History.” Digithum, 19, 2017, 1-18. https://redib.org/Record/oai_articulo1211444-between-lived-archived-memory-how-digital-archives-can-tell-history"
+            },
+            {
+                unitNumber: 2,
+                subtopic: "3. Gender, Law & Archive",
+                shortTitle: "Age of Consent Act Report (1929) — Government of India",
+                pages: null,
+                fullCitation: "Primary Source: Age of Consent Act Report, Government of India, Calcutta, 1929."
+            },
+            {
+                unitNumber: 2,
+                subtopic: "3. Gender, Law & Archive",
+                shortTitle: "Tanika Sarkar (1993) — Rhetoric against Age of Consent",
+                pages: "1869-1878",
+                fullCitation: "Secondary Reading: Tanika Sarkar, “Rhetoric against Age of Consent: Resisting Colonial Reason and the Death of a Child-Wife,” Economic and Political Weekly. 1993, Vol.28, 1869-1878."
+            }
+        ],
+        suggestedReadings: [
+            "Anjali Arondekar “Without a Trace: Sexuality and the Colonial Archive.” Journal of the History of Sexuality, vol. 14, no. 1/2, 2005, 10–27.",
+            "Antoinette Burton, ed., Archive Stories: Facts, Fictions, and the Writing of History (Durham: Duke University Press, 2005)",
+            "Arlette Farge, The Allure of the Archives, New Haven: Yale University Press, 2013, 79-113.",
+            "Crispin Bates, “Race, caste and tribe in central India: the early origins of Indian anthropometry” In Peter Robb (Ed.), The Concept of Race in South Asia, Delhi: OUP, 219-59.",
+            "Edwards, Elizabeth. “Photography and the Material Performance of the Past.” History and Theory, vol. 48, no. 4, 2009, 130–50.",
+            "Kama MacLean, “The Portrait’s Journey: The Image, Social Communication and Martyr-Making in Colonial India.” The Journal of Asian Studies 70, no. 4, 2011 1051–82.",
+            "Ranajit Guha, “The Prose of Counter Insurgency”, Subaltern Studies: Writings of South Asian History and Society, Vol 2, Delhi: Oxford University Press, 1-42.",
+            "Shahid Amin, “Gandhi as Mahatma: Gorakhpur District, Eastern UP, 1921-2’ in R. Guha (ed.), Subaltern Studies: Writings on South Asian History and Society, vol. 3, Delhi, Oxford University Press, 1984, 1-61.",
+            "Tanika Sarkar “A Book of Her Own. A Life of Her Own: Autobiography of a Nineteenth-Century Woman.” History Workshop, no. 36, 1993, 35–65."
+        ]
+    }
+];
+EVEN_SEM_SYLLABUS["LaTeX Typesetting for Beginners"] = [
+    {
+        code: "SEC",
+        title: "LaTeX Typesetting for Beginners",
+        credits: { total: 2, lecture: 0, tutorial: 0, practical: 2 },
+        eligibility: "Class XII",
+        prerequisite: "NIL",
+        totalHours: 60,
+        learningObjectives: [
+            "LaTeX, a high-quality open-source typesetting software that produces professional prints and PDF files for research articles and books in all subjects, and languages.",
+            "Typesetting in Indian languages using LaTeX by transliteration and ITRANS packages."
+        ],
+        learningOutcomes: [
+            "Prepare a LaTeX document with title page including contents, references, and index.",
+            "Understand the Indian language transliteration package (ITRANS-processor) for typesetting Sanskrit, Hindi, Punjabi, Malayalam, etc. using LaTeX."
+        ],
+        units: [
+            {
+                unitNumber: 1,
+                title: "Getting Started with LaTeX",
+                hours: 24,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Installing and using LaTeX for creating a first LaTeX document" },
+                    { code: "•", title: "Formatting text and understanding LaTeX commands and environments" },
+                    { code: "•", title: "Designing pages, Creating a book with chapters and table of contents, Creating and customizing lists, Including images, and creating tables with captions." }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Cross-References, Index, Bibliography and Large Documents",
+                hours: 16,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Setting labels and references, Hyperlinks" },
+                    { code: "•", title: "Customizing the table of contents, Generating an index, Creating a bibliography" },
+                    { code: "•", title: "Writing basic math formulas and equations" },
+                    { code: "•", title: "Developing large documents by splitting the input and creating front/back matter." }
+                ]
+            },
+            {
+                unitNumber: 3,
+                title: "Typesetting in Indian Languages using LaTeX",
+                hours: 20,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Transliteration symbols with illustrative examples of the Indian languages, such as Sanskrit, Hindi (Devanagari), Punjabi, and Malayalam" },
+                    { code: "•", title: "Creation of the transliterated document for typesetting in Devanagari (for Sanskrit, Hindi, and Marathi), Gurumukhi (for Punjabi), and Rachana (for Malayalam)" },
+                    { code: "•", title: "ITRANS pre-processor package to convert English-encoded text into various Indian language script such as Gujarati, Bengali, Kannada, Tamil, Telugu, etc." }
+                ]
+            },
+            {
+                unitNumber: 4,
+                title: "Practical Exercises",
+                hours: null,
+                description: "Getting started with free open-source software LaTeX for typesetting documents from chapter 1 of the text book [1]: LaTeX Beginner’s Guide (2nd ed.) by Stefan Kottwitz for installing and using LaTeX. Learners are required to:",
+                subtopics: [
+                    { code: "•", title: "Design a LaTeX document by choosing title, author, date, address, page dimensions, margins, adjust line spacing, add footnotes, and orientation." },
+                    { code: "•", title: "Create a document with bulleted lists, numbered lists, and definition lists. Furthermore, modify the document with compact and customized versions of such lists, including spacing adjustments and interrupting and resuming." },
+                    { code: "•", title: "Create tables, adding captions to tables, putting text into columns, spanning columns and rows, using LaTeX packages to auto-fit columns." },
+                    { code: "•", title: "Generate a document by customizing the table of contents, lists of figures and tables, producing an index pointing to relevant information for keywords and phrases." },
+                    { code: "•", title: "Typesetting fine-tune math expressions, align and number equations, and use various math symbols from the amsmath package in LaTeX." },
+                    { code: "•", title: "Generate a list of five books related to your field of interest under an automatically generated title ‘Bibliography’, using thebibliography command in LaTeX. Illustrate how these references are cited in the body of a document." },
+                    { code: "•", title: "Create a LaTeX file to manage large documents consisting of several LaTeX files by splitting the input, including front and back matter and a separate title page." },
+                    { code: "•", title: "Transliterate these six names: Aryabhata, Arthashastra, Bhaskaracharya, Chanakya, Ganita Bharati, and Shankaracharya, and write them in itemize form using Devanagari package in LaTeX. Also use the verbatim environment to display the LaTeX code." },
+                    { code: "•", title: "Typeset ten words of your choice using ITRANS pre-processor package in LaTeX to convert English-encoded text into any one Indian language script." }
+                ]
+            },
+            {
+                unitNumber: 5,
+                title: "Teaching Plan (SEC Paper: LaTeX Typesetting for Beginners)",
+                hours: null,
+                weeks: 15,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Week 1: Installing and using LaTeX for creating a first LaTeX document. [1]: Chapter 1." },
+                    { code: "•", title: "Week 2: Formatting text and understanding LaTeX commands and environments. [1]: Chapter 2." },
+                    { code: "•", title: "Week 3: Designing pages, Creating a book with chapters and table of contents. [1]: Chapter 3." },
+                    { code: "•", title: "Week 4: Creating and customizing lists. [1]: Chapter 4." },
+                    { code: "•", title: "Week 5: Including images. [1]: Chapter 5." },
+                    { code: "•", title: "Week 6: Creating tables with captions. [1]: Chapter 6." },
+                    { code: "•", title: "Week 7: Setting labels and references, Hyperlinks. [1]: Chapter 7." },
+                    { code: "•", title: "Week 8: Customizing the table of contents, Generating an index, Creating a bibliography. [1]: Chapter 8." },
+                    { code: "•", title: "Week 9: Writing basic math formulas and equations. [1]: Chapter 9." },
+                    { code: "•", title: "Week 10: Developing large documents by splitting the input and creating front/back matter. [1]: Chapter 11." },
+                    { code: "•", title: "Weeks 11, and 12: Transliteration symbols with illustrative examples of the Indian languages, such as Sanskrit, Hindi (Devanagari), Punjabi, and Malayalam. [2]: Chapter 9; and gurmukhi" },
+                    { code: "•", title: "Weeks 13, and 14: Creation of transliterated document for typesetting in Devanagari (Sanskrit, Hindi and Marathi), Gurumukhi (Punjabi), and Rachana (Malayalam). [2]: Chapter 10; [3]: Devanagari, and Gurmukhi." },
+                    { code: "•", title: "Week 15: ITRANS pre-processor package to convert English-encoded text into various Indian language script such as Gujarati, Bengali, Kannada, Tamil, Telugu, etc. [4]: Itrans: Indian languages" }
+                ]
+            }
+        ],
+        essentialReadings: [
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Kottwitz, Stefan (2021) — LaTeX Beginner’s Guide (2nd ed.)",
+                pages: null,
+                fullCitation: "Kottwitz, Stefan (2021). LaTeX Beginner’s Guide (2nd ed.). Packet Publishing Ltd."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Nambudiripad, K.B.M. (2014) — LaTeX for Beginners",
+                pages: null,
+                fullCitation: "Nambudiripad, K.B.M. (2014). LaTeX for Beginners. Narosa Publishing House, Delhi."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "CTAN — Devanagari & Gurmukhi-Singh Packages",
+                pages: null,
+                fullCitation: "https://ctan.org/pkg/devanagari; https://www.ctan.org/pkg/gurmukhi-singh"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "CTAN — ITRANS Package",
+                pages: null,
+                fullCitation: "https://ctan.org/tex-archive/language/indian/itrans"
+            }
+        ],
+        suggestedReadings: [
+            "Lamport, Leslie (1994). LaTeX: A Document Preparation System, User’s Guide and Reference Manual (2nd ed.). Pearson Education. Indian Reprint."
+        ]
+    }
+];
+
+EVEN_SEM_SYLLABUS["Working with People"] = [
+    {
+        code: "SEC",
+        title: "Working with People",
+        credits: { total: 2, lecture: 1, tutorial: 0, practical: 1 },
+        eligibility: "Class XII",
+        prerequisite: "NIL",
+        totalHours: 45,
+        learningObjectives: [
+            "To inculcate values in strengthening knowledge and skills in field work practice learning",
+            "To develop aptitude and attitude to work in the field",
+            "To enhance skills of self-awareness, self-development, goal setting and time management"
+        ],
+        learningOutcomes: [
+            "Develop a practical understanding of using different skills while working with individuals and groups",
+            "Develop skills and competencies to work effectively in field settings",
+            "Acquire understanding about self, goal setting, networking, and communication"
+        ],
+        examinationScheme: {
+            note: "Evaluation scheme and mode will be as per the guidelines notified by the University of Delhi."
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "Developing Personal and Professional Self",
+                hours: 3,
+                weeks: 3,
+                description: "Weeks: I-III — This unit will provide a conceptual understanding of Self-awareness and sensitivity. The students will learn about goal setting, time management and ethics in social work practice.",
+                subtopics: [
+                    { code: "•", title: "Understanding personal self and professional self." },
+                    { code: "•", title: "Professional Ethics: Responsibility, accountability, loyalty, commitment, cultural sensitivity and competence." },
+                    { code: "•", title: "Goal setting and time management" }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Planning for Field Work Practice",
+                hours: 4,
+                weeks: 4,
+                description: "Weeks: IV-VII — This unit will introduce the students to strategic learning plans required for field work, thematic modules for different target groups and importance of rapport building and communication while working in community.",
+                subtopics: [
+                    { code: "•", title: "Preparation of Field work learning plans and strategies." },
+                    { code: "•", title: "Rapport building, initiating dialogues and sustaining communication." },
+                    { code: "•", title: "Thematic learning modules for targeted populations: Children, adolescent, youth and elderly." }
+                ]
+            },
+            {
+                unitNumber: 3,
+                title: "Documentation in Field Work",
+                hours: 4,
+                weeks: 4,
+                description: "Weeks: VIII-XI — This unit will focus on documentation and maintaining records while working with individuals, groups and communities. The students will also learn to develop community profile.",
+                subtopics: [
+                    { code: "•", title: "Case records" },
+                    { code: "•", title: "Group work records" },
+                    { code: "•", title: "Community profile" }
+                ]
+            },
+            {
+                unitNumber: 4,
+                title: "Application of Skills and Techniques",
+                hours: 4,
+                weeks: 4,
+                description: "Weeks: XII-XV — This unit will introduce various skills and techniques required in understanding self and mobilising support.",
+                subtopics: [
+                    { code: "•", title: "Understanding Self: Johari Window" },
+                    { code: "•", title: "Strength and Weakness- SWOT Analysis" },
+                    { code: "•", title: "Mobilising Community Support: Networking, Advocacy and Public Relation" }
+                ]
+            },
+            {
+                unitNumber: 5,
+                title: "Practical component (Unit III & IV application based)",
+                hours: 30,
+                description: "Practical component (if any) – Unit III & IV application based (30 hours)",
+                subtopics: []
+            }
+        ],
+        essentialReadings: [
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Datar, S. et al. (2010) — Skill Training for Social Workers: A Manual",
+                pages: null,
+                fullCitation: "Datar,S. et al. (2010). Skill Training for Social Workers: A Manual. New Delhi: Sage Publications"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Kumar, S. (2002) — Methods for Community Participation",
+                pages: null,
+                fullCitation: "Kumar, S. (2002).Methods for Community Participation: A Complete Guide for Practitioners. London: ITDG Publishing."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Nair, Juvya & Nadkarni (2020) — Field Instructions in Social Work Education",
+                pages: null,
+                fullCitation: "Nair,R., Juvya,S., & Nadkarni,V. (2020). Field Instructions in Social Work Education, The Indian Experience. Routledge India."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Subhedar, I. S. (2001) — Field Work Training in Social Work",
+                pages: null,
+                fullCitation: "Subhedar, I. S. (2001). Field Work Training in Social Work. New Delhi: Rawat Publications."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Trevithik, P. (2000) — Social Work Skills: A Practice Handbook",
+                pages: null,
+                fullCitation: "Trevithik, P. (2000). Social Work Skills: A Practice Handbook. Buckingham, Philadelphia: Open University Press."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Verma & Singh (2013) — Standard Manual for Field Work Practicum in Social Work",
+                pages: null,
+                fullCitation: "Verma, R.B.S. & Singh, A.P. (2013).Standard Manual for Field Work Practicum in Social Work. Lucknow: New Royal Book Company."
+            }
+        ],
+        suggestedReadings: [
+            "NAPSWI. (2016). NAPSWI’s Code of Ethics for Professional Social Workers in India. New Delhi: National Association of Professional Social Workers in India"
+        ]
+    }
+];
+
+EVEN_SEM_SYLLABUS["Statistical Software Package"] = [
+    {
+        code: "SEC",
+        title: "Statistical Software Package",
+        credits: { total: 2, lecture: 0, tutorial: 0, practical: 2 },
+        eligibility: "Class XII",
+        prerequisite: "Basic course in Statistics",
+        totalHours: 60,
+        learningObjectives: [
+            "To familiarize students with data analysis using a statistical software package like SPSS or any other equivalent.",
+            "To provide skills for research analysis and increase employability.",
+            "To lay a foundation for advance data analysis work and higher education."
+        ],
+        learningOutcomes: [
+            "After studying this course, students will be able to understand basic functions of statistical software package for managing variables and generate descriptive statistics to describe the data and analyze data through graphs and charts.",
+            "After studying this course, students will be able to test differences in sample means.",
+            "After studying this course, students will be able to identify relationships between variables and develop models for predicting dependent variables on the basis of independent variables.",
+            "After studying this course, students will be able to understand data structures and identify clusters in data.",
+            "After studying this course, students will be able to identify principal components that are relevant from a host of variables."
+        ],
+        examinationScheme: {
+            note: "Evaluation scheme and mode will be as per the guidelines notified by the University of Delhi."
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "Getting started with the Software",
+                hours: 16,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Introduction: Data Entry, Storing and Retrieving Files, Generating New Variables" },
+                    { code: "•", title: "Managing Data – Listing cases, replacing missing values, computing new variables, recoding variables, selecting cases, sorting cases, merging files" },
+                    { code: "•", title: "Graphs – Creating and editing graphs and charts" },
+                    { code: "•", title: "Descriptive Statistics Procedures: Frequencies, Descriptive, Explore, Cross Tabulation." }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Hypothesis Testing for Means",
+                hours: 12,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "T-tests: One sample test, Independent samples and paired samples t-test" },
+                    { code: "•", title: "ANOVA – One-way analysis of variance with post hoc analysis, Two-way analysis of variance." }
+                ]
+            },
+            {
+                unitNumber: 3,
+                title: "Testing for Association between Variables",
+                hours: 16,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Chi-square Test of Independence" },
+                    { code: "•", title: "Bivariate Correlation Analysis: Simple Scatter Plot; Correlation Coefficient: Pearson, Spearman Rho and Kendall Tau Coefficient." },
+                    { code: "•", title: "Factor analysis." }
+                ]
+            },
+            {
+                unitNumber: 4,
+                title: "Regression Analysis",
+                hours: 16,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Linear Regression: Simple Linear Regression, Multiple regression analysis with matrix scatterplot." },
+                    { code: "•", title: "Multiple Regression: Standard (Enter) and Stepwise Method." },
+                    { code: "•", title: "Binary Logistic Regression." }
+                ]
+            }
+        ],
+        essentialReadings: [
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Meyers, Gamst & Guarino — Performing Data Analysis using IBM SPSS",
+                pages: null,
+                fullCitation: "Performing Data Analysis using IBM SPSS, Lawrence S. Meyers, Glenn C. Gamst, A. J. Guarino, Wiley Publication"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "George & Malley — SPSS for Windows Step by Step",
+                pages: null,
+                fullCitation: "SPSS for Windows Step by Step A Simple Guide and Reference, Darren George and Paul Malley"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Pandya, Bulsari & Sinha — SPSS in Simple Steps",
+                pages: null,
+                fullCitation: "SPSS in Simple Steps, Kiran Pandya, Smruti Bulsari, Sanjay Sinha, Dreamtech Press"
+            }
+        ],
+        suggestedReadings: [
+            "Using SPSS in Research, Dr. Radha Mohan, Neelkamal."
+        ]
+    }
+];
+EVEN_SEM_SYLLABUS["Healthy and Sustainable Food Choices"] = [
+    {
+        code: "SEC",
+        title: "Healthy and Sustainable Food Choices",
+        credits: { total: 2, lecture: 0, tutorial: 0, practical: 2 },
+        eligibility: "Class XII",
+        prerequisite: "NIL",
+        totalHours: 60,
+        learningObjectives: [
+            "To identify healthier food options",
+            "To understand portion control for foods",
+            "To demonstrate skill for preparing healthy and nutritious dishes",
+            "To link sustainability with healthy food choices"
+        ],
+        learningOutcomes: [
+            "Select and prepare healthier food options",
+            "Relate the influence of food environment on food choices",
+            "Comprehend the importance of sustainable food choices"
+        ],
+        examinationScheme: {
+            note: "Evaluation scheme and mode will be as per the guidelines notified by the University of Delhi."
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "Healthy food choices",
+                hours: 12,
+                description: "Identification of healthy and unhealthy foods and Understanding the immediate food environment",
+                subtopics: [
+                    { code: "•", title: "Food labels and basics of nutrient profiling models to classify foods as HFSS" },
+                    { code: "•", title: "Nutrient profiling of commonly consumed food items" },
+                    { code: "•", title: "Exploring the food environment by mapping the food outlets and food available near home and college" }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Food portion sizes and related factors",
+                hours: 12,
+                description: "Understanding food portion sizes and its relation to nutrient density",
+                subtopics: [
+                    { code: "•", title: "The concept of portion/serving sizes and portion control" },
+                    { code: "•", title: "Estimation of energy and nutrient density of selected food products using nutrient composition database" }
+                ]
+            },
+            {
+                unitNumber: 3,
+                title: "Basics of food preparation",
+                hours: 20,
+                description: "Planning and preparation of healthy and nutritious dishes",
+                subtopics: [
+                    { code: "•", title: "Planning and preparation of: Snacks" },
+                    { code: "•", title: "Planning and preparation of: Soups and Salads" },
+                    { code: "•", title: "Planning and preparation of: Desserts" },
+                    { code: "•", title: "Planning and preparation of: Meal combinations" }
+                ]
+            },
+            {
+                unitNumber: 4,
+                title: "Sustainability and healthy food",
+                hours: 16,
+                description: "Linking the concept of healthy eating with sustainability",
+                subtopics: [
+                    { code: "•", title: "Identification of nutritious food sources which have minimal impact on the environment" },
+                    { code: "•", title: "Case study on understanding food supply chain and carbon footprints of any commonly consumed foods" }
+                ]
+            }
+        ],
+        essentialReadings: [
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Chadha & Mathur (2015) — Nutrition: A Lifecycle Approach",
+                pages: null,
+                fullCitation: "Chadha R and Mathur P (2015). Nutrition - A Lifecycle Approach. New Delhi: Orient Blackswan Pvt Ltd."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Longvah, Ananthan, Bhaskarachary & Venkaiah (2017) — Indian Food Composition Tables",
+                pages: null,
+                fullCitation: "Longvah T, Ananthan R, Bhaskarachary K and Venkaiah K (2017). Indian Food Composition Tables. National Institute of Nutrition, Indian Council of Medical Research, Department of Health Research, Ministry of Health and Family Welfare, Government of India, Hyderabad."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Khanna, Gupta, Seth, Mahna & Rekhi (2004) — The Art and Science of Cooking",
+                pages: null,
+                fullCitation: "Khanna K, Gupta S, Seth R, Mahna R, Rekhi T (2004). The Art and Science of Cooking: A Practical Manual, Revised Edition. New Delhi: Elite Publishing House Pvt Ltd."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Raina et al. (2010) — Basic Food Preparation: A Complete Manual (4th ed.)",
+                pages: null,
+                fullCitation: "Raina U, Kashyap S, Narula V, Thomas S, Suvira, Vir S, Chopra S (2010). Basic Food Preparation: A Complete Manual, Fourth Edition. Hyderabad: Orient Black Swan."
+            }
+        ],
+        suggestedReadings: [
+            "HLPE. 2017. Nutrition and food systems. A report by the High Level Panel of Experts on Food Security and Nutrition of the Committee on World Food Security, Rome. https://www.fao.org/3/i7846e/i7846e.pdf",
+            "Agarwal P and Mathur P (2021). Eat Right - A Food Systems Approach . New Delhi: Food Future Foundation",
+            "NIN-ICMR. Food Based Dietary Guidelines for Indians",
+            "Note: Learners are advised to use the latest edition of readings."
+        ]
+    }
+];
+
+EVEN_SEM_SYLLABUS["Yoga in Practice"] = [
+    {
+        code: "SEC",
+        title: "Yoga in Practice",
+        credits: { total: 2, lecture: 0, tutorial: 0, practical: 2 },
+        eligibility: "Class XII Pass",
+        prerequisite: "NIL",
+        totalHours: 60,
+        learningObjectives: [
+            "Students will be able to discern real significance of yogic operations from original sources and will be prone to practicing in their day to day life."
+        ],
+        learningOutcomes: [
+            "Student will form an understanding of the concept of yoga.",
+            "Students will learn various aspects of the science of yoga.",
+            "Theoretical and practical knowledge of Aasanas and pranayams to lead a balanced life."
+        ],
+        examinationScheme: {
+            note: "Evaluation scheme and mode will be as per the guidelines notified by the University of Delhi."
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "Practical — Yoga, Ashtanga Yoga & Shat Chakras",
+                hours: 30,
+                description: null,
+                subtopics: [
+                    { code: "•", title: "Definition and types of yoga: Karma yoga, Gyana yoga, Bhakti yoga, Laya yoga, Raja yoga, Hatha yoga, Mantra yoga, Kundalini yoga. (योग एवं स्वास्थ्य – अध्याय -१ )" },
+                    { code: "•", title: "Ashtanga Yoga: Yam- Ahinsa, Satya, Asteya, Brahmacharya, Aparigrah. Niyam- Sauch, Santosha, Tapa, Swadhyaya, Ishwarpranidhana. Asan, Pranayam- (the types of Pranayaama: Puraka, rechak & Kumbhaka), Pratyahara, Dharana, Dhyana & Samadhi etc." },
+                    { code: "•", title: "Shat Chakra,s: Mooladhara, Swadhishthana, Manipur, Anahata, Vishudha, Aagya, Sahasrara- (Sahasradhara chakra). ( योग एवं स्वास्थ्य - अध्याय – २-३ )" }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Asanas and their advantages & Practice of Pranayama",
+                hours: 30,
+                description: "Asana,s and their advanteges:-",
+                subtopics: [
+                    { code: "•", title: "Asana in standing position: Surya Namaskara, Tadasana, Padahastasana, Garudasana, Natarajasana, Cakrasana." },
+                    { code: "•", title: "Asana in sitting position: Padmasana, Vajrasana, Siddhasana, Bhadrasana, Gomukhasana, Shashankasana, Mandukasana, Kukkutasana." },
+                    { code: "•", title: "Asana in stomach side position: Dhanurasana, Bhujangasana, Mayurasana, Marjarasana, Makrasana." },
+                    { code: "•", title: "Asana in backbone side position: Uttanapadasana, Naukasana, Sarvangasana, Sheershasana, Savasana etc." },
+                    { code: "•", title: "Practice of pranayama- Purak, Rechak and Kumbhaka. ( योग एवं स्वास्थ्य - अध्याय – ३ -४,६ )" }
+                ]
+            }
+        ],
+        essentialReadings: [
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "महर्षि पतंजलि — योग दर्शन (टीकाकार: हरिकृष्णदास गोयन्दका)",
+                pages: null,
+                fullCitation: "योग दर्शन – महर्षि पतंजलि, टीकाकार-हरिकृष्णदास गोयन्दका, गीता प्रेस, गोरखपुर, उत्तर प्रदेश, ४० वां पुनर्मुद्रण।"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "डॉ॰ विजय कुमार (2021) — योग एवं स्वास्थ्य",
+                pages: null,
+                fullCitation: "योग एवं स्वास्थ्य – डॉ॰ विजय कुमार, चौखम्भा विद्याभारती, वाराणसी, उत्तर प्रदेश, प्र॰ संस्करण – २०२१।"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "स्वामी रामदेव — प्राणायाम रहस्य (वैज्ञानिक तथ्यों के साथ)",
+                pages: null,
+                fullCitation: "प्राणायाम रहस्य – (वैज्ञानिक तथ्यों के साथ) – स्वामी रामदेव, दिव्य प्रकाशन, दिव्य योग मन्दिर, पतंजलि योगपीठ, कनखल, हरिद्वार।"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "स्वामी रामदेव — योग साधना एवं योग चिकित्सा रहस्य",
+                pages: null,
+                fullCitation: "योग साधना एवं योग चिकित्सा रहस्य- स्वामी रामदेव, दिव्य प्रकाशन, दिव्य योग मन्दिर, पतंजलि योगपीठ, कनखल, हरिद्वार।"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "स्वामी रामेन्द्रानन्द सरस्वती — शतयुव पुरुष",
+                pages: null,
+                fullCitation: "शतयुव पुरुष – स्वामी रामेन्द्रानन्द सरस्वती, आर्ष प्रकाशन, कुण्डेवालान, दिल्ली-सं॰ २०६२। (वैदिक पुस्तकालय, मुम्बई)"
+            }
+        ],
+        suggestedReadings: [
+            "योग थिरेपी – स्वामी अद्वैतानन्द सरस्वती, गुरुकुल वृन्दावन स्नातक शोध संस्थान, आसफ अली रोड, नई दिल्ली - २००६।",
+            "प्राणायाम का महत्व – स्वामी ओमानन्द सरस्वती, हरियाणा साहित्य संस्थान, गुरुकुल झज्जर, हरियाणा - २००६।",
+            "आयुर्वेदीय पंचकर्म चिकित्सा- आचार्य विद्याधर शुक्ल, भारतीय केन्द्रीय चिकित्सा परिषद, नई दिल्ली।",
+            "रोग और योग- स्वामी कर्मानन्द सरस्वती, योग पब्लिकेशन, मुंगेर, बिहार, संस्करण - २०१३।",
+            "सम्पूर्ण योग विद्या - राजीव जैन त्रिलोक, मंजुल पब्लिशिंग हाउस, भोपाल, मध्यप्रदेश, संस्करण - २००५।"
+        ]
+    }
+];
+
+EVEN_SEM_SYLLABUS["Essentials of Python"] = [
+    {
+        code: "SEC",
+        title: "Essentials of Python",
+        credits: { total: 2, lecture: 0, tutorial: 0, practical: 2 },
+        eligibility: "12th Pass",
+        prerequisite: "NIL",
+        totalHours: null,
+        totalWeeks: 15,
+        learningObjectives: [
+            "To introduce programming concepts using python",
+            "To use python programming to solve problems of different domains"
+        ],
+        learningOutcomes: [
+            "After studying this course, students will be able to understand the basics of programming language",
+            "After studying this course, students will be able to develop, document and debug modular python programs",
+            "After studying this course, students will be able to apply suitable programming constructs and built in data structures to solve a problem"
+        ],
+        examinationScheme: {
+            totalMarks: 100,
+            internalAssessment: "25 marks",
+            internalExam: "25 marks (Practical Exam)",
+            endSemUniversityExam: "50 marks",
+            note: "The Internal Assessment for the course may include Class participation, Assignments, Class tests, Projects, Field Work, Presentations, amongst others as decided by the faculty. Note: Examination scheme and mode shall be as prescribed by the Examination Branch, University of Delhi, from time to time"
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "Introduction, Python Program Flow & Functions & Modules",
+                hours: null,
+                weeks: 3,
+                description: "Duration: 3 weeks",
+                subtopics: [
+                    { code: "•", title: "Introduction: What can Python do? Why Python? Python Syntax compared to other programming languages, Python Installation. The print statement, Comments, Python Data Structures & Data Types, String Operations in Python, Simple Input & Output, Simple Output Formatting, Operators in python" },
+                    { code: "•", title: "Python Program Flow: Indentation, The If statement and its’ related statement, An example with if and it’s related statement, The while loop, The for loop, The range statement, Break & Continue, Assert, Examples for looping" },
+                    { code: "•", title: "Functions & Modules: Create your own functions, Functions Parameters, Variable Arguments, Scope of a Function, Function Documentations, Lambda Functions & map, n Exercise with functions, Create a Module, Standard Modules" }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Exceptions Handling, File Handling, Classes & Generators",
+                hours: null,
+                weeks: 4,
+                description: "Duration: 4 weeks",
+                subtopics: [
+                    { code: "•", title: "Exceptions Handling: Errors, Exception handling with try, handling Multiple Exceptions, Writing your own Exception" },
+                    { code: "•", title: "File Handling: File handling Modes, Reading Files, Writing & Appending to Files, Handling File Exceptions, The with statement" },
+                    { code: "•", title: "Classes In Python: New Style Classes, Creating Classes, Instance Methods, Inheritance, Polymorphism, Exception Classes & Custom Exceptions" },
+                    { code: "•", title: "Generators and iterators: Iterators, Generators, The Functions any and all, With Statement, Data Compression" }
+                ]
+            },
+            {
+                unitNumber: 3,
+                title: "Data Structures, Collections, GUIs, SQL, Networking & Date/Time",
+                hours: null,
+                weeks: 4,
+                description: "Duration: 4 weeks",
+                subtopics: [
+                    { code: "•", title: "Data Structures: List Comprehensions, Nested List Comprehensions, Dictionary Comprehensions. Functions, Default Parameters, Variable Arguments, Specialized Sorts" },
+                    { code: "•", title: "Collections: namedtuple(), deque, ChainMap, Counter, OrderedDict, defaultdict, UserDict, UserList, UserString" },
+                    { code: "•", title: "Writing GUIs in Python (Tkinter): Introduction, Components and Events, An Example GUI, The root Component, Adding a Button, Entry Widgets, Text Widgets, Check buttons" },
+                    { code: "•", title: "Python SQL Database Access: Introduction, Installation, DB Connection, Creating DB Table, INSERT, READ, UPDATE, DELETE operations, COMMIT & ROLLBACK operation, handling Errors" },
+                    { code: "•", title: "Network Programming: Introduction, A Daytime Server, Clients and Servers, The Client Program, The Server Program" },
+                    { code: "•", title: "Date and Time: Sleep, Program execution time, more methods on date/time" }
+                ]
+            },
+            {
+                unitNumber: 4,
+                title: "Functional Tools, Regular Expressions, Threads, APIs & Django",
+                hours: null,
+                weeks: 4,
+                description: "Duration: 4 weeks",
+                subtopics: [
+                    { code: "•", title: "Filter, Map, Reduce, Decorators, Frozen set, Collections" },
+                    { code: "•", title: "Regular Expression: Split, Working with special characters, date, emails, Quantifiers, Match and find all, character sequence and substitute, Search method" },
+                    { code: "•", title: "Threads ESSENTIAL: Class and threads, Multi-threading, Synchronization, Treads Life cycle, use cases" },
+                    { code: "•", title: "Accessing API ESSENTIAL: Introduction, Facebook Messenger, Openweather" },
+                    { code: "•", title: "DJANGO: Django Overview, Django Installation, Creating a Project, Usage of Project in depth Discussion, Creating an Application, Understanding Folder Structure, Creating a Hello WorldPage, Database and Views, Static Files and Forms, API and Security" }
+                ]
+            }
+        ],
+        essentialReadings: [
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Tony Gaddis — Starting Out with Python (3rd ed.)",
+                pages: null,
+                fullCitation: "“Starting Out with Python plus My Programming Lab with Pearson eText -- AccessCard Package (3rd Edition) Tony Gaddis ISBN-13: 978-0133862256”."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Python Crash Course (2nd ed.)",
+                pages: null,
+                fullCitation: "Python Crash Course: A Hands-On, Project-Based Introduction to Programming (2nd Edition)."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Paul Barry — Head-First Python (2nd ed.)",
+                pages: null,
+                fullCitation: "Head-First Python: A Brain-Friendly Guide (2nd Edition) by Paul Barry."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Zed A. Shaw — Learn Python the Hard Way (3rd ed.)",
+                pages: null,
+                fullCitation: "Learn Python the Hard Way: 3rd Edition by Zed A. Shaw."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "John M. Zelle — Python Programming (3rd ed.)",
+                pages: null,
+                fullCitation: "Python Programming: An Introduction to Computer Science (3rd Edition) by John M. Zelle."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Brian Jones & David Beazley — Python Cookbook (3rd ed.)",
+                pages: null,
+                fullCitation: "Python Cookbook: Recipes for Mastering Python 3 (3rd Edition) by Brian Jones and David Beazley"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Django Documentation",
+                pages: null,
+                fullCitation: "https://docs.djangoproject.com/"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Y. Daniel Liang — Introduction to Programming using Python",
+                pages: null,
+                fullCitation: "Introduction to Programming using Python by Y. Daniel Liang. Publisher Pearson"
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Taneja & Kumar (2018) — Python Programming: A Modular Approach",
+                pages: null,
+                fullCitation: "Taneja, S., Kumar, N. Python Programming- A modular Approach, PearsonEducation India, 2018."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Balaguruswamy E. (2018) — Introduction to Computing and Problem Solving using Python (2nd ed.)",
+                pages: null,
+                fullCitation: "Balaguruswamy E., Introduction to Computing and Problem Solving using Python, 2 nd edition, McGraw Hill Education, 2018"
+            }
+        ],
+        suggestedReadings: []
+    }
+];
+
+EVEN_SEM_SYLLABUS["Basic IT Tools"] = [
+    {
+        code: "SEC",
+        title: "Basic IT Tools",
+        credits: { total: 2, lecture: 0, tutorial: 0, practical: 2 },
+        eligibility: "12th Pass",
+        prerequisite: "NIL",
+        totalHours: null,
+        totalWeeks: 15,
+        learningObjectives: [
+            "To enable students develop IT skills that are a pre-requisite in today's work environment.",
+            "To equip them with basic computing skills that will enhance their employability in general.",
+            "To enable the student to analyse and present information in a meaningful manner."
+        ],
+        learningOutcomes: [
+            "By studying this course, students will be able to use word-processor to generate documents with appropriate formatting, layout, review and referencing.",
+            "By studying this course, students will be able to manage data in worksheets and workbooks and analyze it using spreadsheet functions and inbuilt formulas.",
+            "By studying this course, students will be able to draw analysis on data using spreadsheets to make decisions.",
+            "By studying this course, students will be able to make meaningful representations of data in the form of charts and pivot tables.",
+            "By studying this course, students will be able to manage data in database tables and use the same for generating queries, forms and reports."
+        ],
+        examinationScheme: {
+            totalMarks: 100,
+            internalAssessment: "25 Marks Practical",
+            internalExam: "25 Marks",
+            endSemUniversityExam: "50 Marks",
+            note: "The Internal Assessment for the course may include Class participation, Assignments, Class tests, Projects, Field Work, Presentations, amongst others as decided by the faculty. Note: Examination scheme and mode shall be as prescribed by the Examination Branch, University of Delhi, from time to time."
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "Introduction to Spreadsheets",
+                hours: null,
+                weeks: 4,
+                description: "Duration: 4 Weeks",
+                subtopics: [
+                    { code: "•", title: "Spreadsheets: Concept of worksheets and workbooks, creating, opening, closing and saving workbooks, moving, copying, inserting, deleting and renaming worksheets, working with multiple worksheets and multiple workbooks, controlling worksheet views, naming cells using name box, name create and name define; Exchanging data using clipboard, object linking and embedding" },
+                    { code: "•", title: "Printing and Protecting worksheets: Adjusting margins, creating headers and footers, setting page breaks, changing orientation, creating portable documents and printing data and formulae; Implementing file level security and protecting data within the worksheet" },
+                    { code: "•", title: "Understanding absolute, relative and mixed referencing in formulas, referencing cells in other worksheets and workbooks, correcting common formula errors, working with inbuilt function categories like mathematical, statistical, text, lookup, information, logical, database, date and time and basic financial functions." }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Data Analysis in Spreadsheets",
+                hours: null,
+                weeks: 4,
+                description: "Duration: 4 Weeks",
+                subtopics: [
+                    { code: "•", title: "Consolidating worksheets and workbooks using formulae and data consolidate command" },
+                    { code: "•", title: "Choosing a chart type, understanding data points and data series, editing and formatting chart elements, and creating sparkline graphics" },
+                    { code: "•", title: "Analysing data using pivot tables: Creating, formatting and modifying a pivot table, sorting, filtering and grouping items, creating calculated field and calculated item, creating pivot table charts, producing a report with pivot tables." },
+                    { code: "•", title: "Introduction to recording and execution of macros." }
+                ]
+            },
+            {
+                unitNumber: 3,
+                title: "Word Processing",
+                hours: null,
+                weeks: 3,
+                description: "Duration: 3 Weeks",
+                subtopics: [
+                    { code: "•", title: "Introduction: Creating and saving your document, displaying different views, working with styles and character formatting, working with paragraph formatting techniques using indents, tabs, alignment, spacing, bullets and numbering and creating borders" },
+                    { code: "•", title: "Page setup and sections: Setting page margins, orientation, headers and footers, end notes and foot notes, creating section breaks and page borders" },
+                    { code: "•", title: "Working with tables: Creating tables, modifying table layout and design, sorting, inserting graphics in a table, table math, converting text to table and vice versa" },
+                    { code: "•", title: "Create newspaper columns, indexes and table of contents, Spell check your document using inbuilt and custom dictionaries, checking grammar and style, using thesaurus and finding and replacing text" },
+                    { code: "•", title: "Create bookmarks, captions and cross referencing, adding hyperlinks, adding sources and compiling and bibliography" },
+                    { code: "•", title: "Mail merge: Creating and editing your main document and data source, sorting and filtering merged documents and using merge instructions like ask, fill-in and if-then-else; Linking and embedding to keep things together." }
+                ]
+            },
+            {
+                unitNumber: 4,
+                title: "Databases",
+                hours: null,
+                weeks: 4,
+                description: "Duration: 4 Weeks",
+                subtopics: [
+                    { code: "•", title: "Introduction to Database Development: Database Terminology, Objects, Creating Tables, working with fields, understanding Data types, Changing table design, Assigning Field Properties, Setting Primary Keys, using field validation and record validation rules, Indexing, working with multiple tables, Relationships & Integrity Rules, Join Properties, Record manipulation, Sorting & Filtering" },
+                    { code: "•", title: "Select data with queries: Creating Query by design & by wizard (Select, Make Table, Append, Delete, Cross Tab, Update, Parameterized Query, Find Duplicate and Find Unmatched), Creating multi table queries, creating & working with table joins. Using operators & expressions: Creating simple & advance criteria" },
+                    { code: "•", title: "Working with forms: Creating Basic forms, working with bound, unbound and calculated controls, understanding property sheet, Working with Data on Forms: Changing Layout, creating Sub Forms, creating list box, combo box and option groups" },
+                    { code: "•", title: "Working with Reports: Creating Basic Reports, Creating Header & Footer, Placing Controls on reports, sorting & grouping, Creating Sub reports." }
+                ]
+            }
+        ],
+        essentialReadings: [
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Swinford, Dodge, Couch & Melton (2013) — Microsoft Office Professional 2013",
+                pages: null,
+                fullCitation: "Swinford, E., Dodge, M., Couch, A., Melton, B. A. (2013). Microsoft Office Professional 2013. United States: O’Reilly Media."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Wang (2018) — Office 2019 For Dummies / Lambert (2019) — Microsoft Word 2019 Step by Step",
+                pages: null,
+                fullCitation: "Wang, W. (2018). Office 2019 For Dummies. United States: Wiley. Microsoft Lambert, J. (2019). Microsoft Word 2019 Step by Step. United States: Pearson Education."
+            }
+        ],
+        suggestedReadings: [
+            "Jelen, B. (2013). Excel 2013 Charts and Graphs. United Kingdom: Que.",
+            "Alexander, M., Jelen, B. (2013). Excel 2013 Pivot Table Data Crunching. United Kingdom: Pearson Education.",
+            "Alexander, M., Kusleika, R. (2018). Access 2019 Bible. United Kingdom: Wiley."
+        ]
+    }
+];
+EVEN_SEM_SYLLABUS["Emotional Intelligence"] = [
+    {
+        code: "VAC 1",
+        title: "Emotional Intelligence",
+        credits: { total: 2, lecture: 1, tutorial: 0, practical: 1 },
+        eligibility: "Pass in Class 12th",
+        prerequisite: "NIL",
+        totalHours: null,
+        totalWeeks: 15,
+        learningObjectives: [
+            "Introduce the concept of emotional intelligence, its models and components.",
+            "Understand the significance of emotional intelligence in self-growth and building effective relationships.",
+            "Identify the measures of emotional intelligence."
+        ],
+        learningOutcomes: [
+            "Self-Awareness, Self-Management, Social Awareness & Relationship Management.",
+            "Discover personal competence and techniques of building emotional intelligence.",
+            "Gain insights into establishing positive relationships."
+        ],
+        examinationScheme: {
+            totalMarks: null,
+            internalAssessment: null,
+            internalExam: null,
+            endSemUniversityExam: null,
+            note: "Subject to directions from the Examination Branch/University of Delhi from time to time"
+        },
+        units: [
+            {
+                unitNumber: 1,
+                title: "Fundamentals of Emotional Intelligence",
+                hours: null,
+                weeks: 4,
+                description: "Duration: 4 Weeks",
+                subtopics: [
+                    { code: "•", title: "Nature and Significance" },
+                    { code: "•", title: "Models of emotional intelligence: Ability, Trait and Mixed" },
+                    { code: "•", title: "Building blocks of emotional intelligence: self-awareness, self-management, social awareness, and relationship management" }
+                ]
+            },
+            {
+                unitNumber: 2,
+                title: "Personal Competence",
+                hours: null,
+                weeks: 5,
+                description: "Duration: 5 Weeks",
+                subtopics: [
+                    { code: "•", title: "Self Awareness: Observing and recognizing one's own feelings, Knowing one's strengths and areas of development." },
+                    { code: "•", title: "Self Management: Managing emotions, anxiety, fear, and anger." }
+                ]
+            },
+            {
+                unitNumber: 3,
+                title: "Social Competence",
+                hours: null,
+                weeks: 3,
+                description: "Duration: 3 Weeks",
+                subtopics: [
+                    { code: "•", title: "Social Awareness: Others' Perspectives, Empathy and Compassion" },
+                    { code: "•", title: "Relationship Management: Effective communication, Collaboration, Teamwork, and Conflict management" }
+                ]
+            },
+            {
+                unitNumber: 4,
+                title: "Emotional Intelligence: Measurement and Development",
+                hours: null,
+                weeks: 3,
+                description: "Duration: 3 Weeks",
+                subtopics: [
+                    { code: "•", title: "Measures of emotional intelligence" },
+                    { code: "•", title: "Strategies to develop and enhance emotional intelligence" }
+                ]
+            }
+        ],
+        practicalComponent: {
+            title: "Practical component (if any)",
+            weeks: 15,
+            description: "Duration: 15 Weeks",
+            subtopics: [
+                { code: "•", title: "Self-management techniques to regulate emotions: Mindfulness, Conditioned relaxation response, Boundary setting, Any other" },
+                { code: "•", title: "Relationship management techniques: Display of empathy, Effective communication, Teamwork, Conflict resolution, Any other" },
+                { code: "•", title: "If required, students can share their experiences in the form of a Project Report." },
+                { code: "•", title: "Any other Practical/Practice as decided from time to time" }
+            ]
+        },
+        essentialReadings: [
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Bar-On & Parker (Eds.) (2000) — The Handbook of Emotional Intelligence",
+                pages: null,
+                fullCitation: "Bar-On, R., & Parker, J.D.A. (Eds.) (2000). The handbook of emotional intelligence. San Francisco, California: Jossey Bros."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Goleman (2005) — Emotional Intelligence",
+                pages: null,
+                fullCitation: "Goleman, D. (2005). Emotional Intelligence. New York: Bantam Book."
+            },
+            {
+                unitNumber: null,
+                subtopic: null,
+                shortTitle: "Sternberg (Ed.) (2000) — Handbook of Intelligence",
+                pages: null,
+                fullCitation: "Sternberg, R. J. (Ed.). (2000). Handbook of intelligence. Cambridge University Press."
+            }
+        ],
+        suggestedReadings: [
+            "HBR's 10 Must Reads on Emotional Intelligence (2015)",
+            "HBR's 10 Must Reads on Managing Yourself (2011)",
+            "Self Discipline: Life Management, Kindle Edition, Daniel Johnson."
+        ]
+    }
+];
+
+(function () {
+    function attachElectiveUnitViewer() {
+        if (typeof window.openViewer === 'function' && !window.openViewer.__vsPatched) {
+            const origOpenViewer = window.openViewer;
+            const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f]/g, '');
+            window.openViewer = function (docTitle, rawLink, evenSemCourses) {
+                if ((!evenSemCourses || evenSemCourses.length === 0) && typeof EVEN_SEM_SYLLABUS !== 'undefined') {
+                    const nt = norm(docTitle);
+                    for (const [k, v] of Object.entries(EVEN_SEM_SYLLABUS)) {
+                        if (norm(k) === nt && Array.isArray(v) && v.length > 0) {
+                            evenSemCourses = v;
+                            break;
+                        }
+                    }
+                }
+                return origOpenViewer(docTitle, rawLink, evenSemCourses);
+            };
+            window.openViewer.__vsPatched = true;
+        }
+        if (typeof window.renderEvenSemDetail === 'function' && !window.renderEvenSemDetail.__vsBulletPatched) {
+            const origRender = window.renderEvenSemDetail;
+            window.renderEvenSemDetail = function (courses, rawPdfLink) {
+                const res = origRender(courses, rawPdfLink);
+                const container = document.getElementById('even-sem-detail-container');
+                if (container) {
+                    container.querySelectorAll('.syl-subtopics-wrap').forEach(wrap => {
+                        const chips = Array.from(wrap.querySelectorAll('.syl-subtopic-chip'));
+                        if (!chips.length || !chips.every(c => c.textContent.trim().startsWith('•.'))) return;
+                        const ul = document.createElement('ul');
+                        ul.style.cssText = 'list-style:disc;padding:10px 0 0 18px;margin:0;display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:500;color:var(--tx);line-height:1.55;';
+                        chips.forEach(c => {
+                            const li = document.createElement('li');
+                            li.textContent = c.textContent.trim().replace(/^•\.\s*/, '');
+                            ul.appendChild(li);
+                        });
+                        wrap.replaceWith(ul);
+                    });
+                    const courseCode = (courses && courses[0] && courses[0].code) ? String(courses[0].code) : '';
+                    if (/^(SEC|VAC|GE|AEC)$/i.test(courseCode)) {
+                        container.querySelectorAll('.syl-obj-list').forEach(listEl => {
+                            listEl.style.listStyle = 'disc';
+                        });
+                    }
+                }
+                return res;
+            };
+            window.renderEvenSemDetail.__vsBulletPatched = true;
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attachElectiveUnitViewer);
+    } else {
+        attachElectiveUnitViewer();
+    }
+})();
