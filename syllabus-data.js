@@ -329,6 +329,7 @@ const SYLLABUS_REGISTRY = {
     // "The Art of Being Happy": "https://drive.google.com/file/d/1-BJXEDDyo8JbHCGBdyFQjsc_4wPRY7B_/view?usp=drive_link",
     // "Vedic Mathematics - I": "https://drive.google.com/file/d/1YPSR-71uejiMqYoCE1RBjWUw5bYXogit/view?usp=drive_link",
     "Yoga Philosophy and Practice": "https://drive.google.com/file/d/1p77esB_RLE8e6y0QjlFHsTjMwdE2hWxF/view?usp=drive_link",
+    "NCC- II": "https://drive.google.com/file/d/1hCXQfEN3xA9UL3nHP7FTacVOv2W7CNhH/view?usp=drive_link",
 
    "": "",
    "": "",
