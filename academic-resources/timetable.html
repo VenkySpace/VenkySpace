@@ -1632,6 +1632,13 @@ button,input,select{font:inherit}
   function normKey(s) {
     return String(s || '').toLowerCase().replace(/honours/g, 'hons').replace(/programme/g, 'prog').replace(/[^a-z0-9]/g, '');
   }
+  function isPlaceholderEntry(entry) {
+    if (!entry || !entry.type || !entry.subject) return false;
+    var type = String(entry.type).trim();
+    var subj = String(entry.subject).trim();
+    if (type !== 'GE' && type !== 'SEC' && type !== 'VAC' && type !== 'AEC') return false;
+    return subj === type || subj.indexOf(type + ' (') === 0;
+  }
   function escHtml(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
@@ -1880,12 +1887,14 @@ button,input,select{font:inherit}
     var list = [], seen = {};
     function addOpt(val) {
       var clean = String(val || '').trim();
-      if (!clean) return;
+      if (!clean || isPlaceholderEntry({ type: type, subject: clean })) return;
       var k = clean.toLowerCase();
       if (!seen[k]) { seen[k] = true; list.push(clean); }
     }
     (PROFILE_ELECTIVES[type] || []).forEach(addOpt);
-    MASTER_TIMETABLE.forEach(function (e) { if (e.type === type) addOpt(e.subject); });
+    MASTER_TIMETABLE.forEach(function (e) {
+      if (e.type === type && !isPlaceholderEntry(e)) addOpt(e.subject);
+    });
     return list.sort();
   }
 
@@ -2093,11 +2102,14 @@ button,input,select{font:inherit}
       if (entry.type === 'DSC' || entry.type === 'DSE') {
         return (entry.course === course || normKey(entry.course) === normKey(profile.course)) && Number(entry.semester) === sem;
       }
-      var chosen = profile[entry.type.toLowerCase()];
-      if (!chosen || chosen === ELECTIVE_NONE) return false;
+      var chosen = profile[String(entry.type || '').toLowerCase()];
       var cOk = entry.course === 'ALL' || entry.course === course || normKey(entry.course) === normKey(profile.course);
       var sOk = entry.semester === 'ALL' || Number(entry.semester) === sem;
-      return cOk && sOk && entry.subject.toLowerCase() === chosen.toLowerCase();
+      if (!chosen || chosen === ELECTIVE_NONE) {
+        return cOk && sOk && isPlaceholderEntry(entry);
+      }
+      if (isPlaceholderEntry(entry)) return false;
+      return cOk && sOk && String(entry.subject || '').toLowerCase() === chosen.toLowerCase();
     });
 
     if (!enrolled.some(function (e) { return e.type === 'DSC' || e.type === 'DSE'; })) {
