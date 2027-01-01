@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Society Sign In — VenkySpace Drops">
+<meta name="theme-color" content="#121E2D">
+<title>Society Login — VenkySpace</title>
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/venkyspace-apple-icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script src="../pwa.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<script>
+try{
+  var mode=localStorage.getItem('venky-theme-mode');
+  var hr=new Date().getHours();
+  var t='light';
+  if(mode==='dark') t='dark';
+  else if(mode==='auto') t=(hr<6||hr>=18)?'dark':'light';
+  else t=localStorage.getItem('venky-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',t);
+}catch(e){}
+</script>
+<style>
+:root{
+  --bg:#F2F3F5;--sf:#FFFFFF;--sf2:#E8ECF1;--ln:#E2E7EE;--ln2:#CBD4DF;
+  --navy:#121E2D;--navy2:#1C2E45;--ink:#0F172A;--tx:#334155;--mu:#64748B;
+  --ac:#2B5FBA;--ac-soft:#EAF0FA;--ac-ink:#1E4487;--sb:rgba(43,95,186,.16);
+  --ok-bg:#E4F4EC;--ok-ink:#176B4A;
+  --err-bg:#FEECEC;--err-ink:#B4232C;--err-ln:#FECACA;
+  --warn-bg:#FFFBEB;--warn-ink:#92400E;--warn-ln:#FDE68A;
+  --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --shadow:0 24px 56px -18px rgba(18,30,45,.18);
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --bg:#0A111A;--sf:#111B28;--sf2:#1A283A;--ln:#1E2E42;--ln2:#2D415B;
+  --navy:#2B5FBA;--navy2:#224E9B;--ink:#F1F5F9;--tx:#CBD5E1;--mu:#94A3B8;
+  --ac:#60A5FA;--ac-soft:rgba(96,165,250,.14);--ac-ink:#BFDBFE;--sb:rgba(96,165,250,.22);
+  --ok-bg:rgba(52,211,153,.14);--ok-ink:#5EE0AD;
+  --err-bg:rgba(248,113,113,.14);--err-ink:#FCA5A5;--err-ln:rgba(248,113,113,.28);
+  --warn-bg:rgba(245,158,11,.12);--warn-ink:#FCD34D;--warn-ln:rgba(245,158,11,.28);
+  --shadow:0 28px 60px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;background:var(--bg);color:var(--tx);font:400 15px/1.52 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+.login-shell{
+  min-height:100vh;min-height:100dvh;
+  display:grid;place-items:center;padding:24px 16px;
+  background:radial-gradient(640px 360px at 50% 0%,rgba(43,95,186,.08),transparent 70%),var(--bg);
+}
+
+.login-card{
+  width:min(420px,100%);padding:32px 28px 26px;border-radius:24px;
+  background:var(--sf);border:1px solid var(--ln);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:20px;
+}
+
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vs-brand{display:inline-flex;align-items:center;gap:10px;line-height:1}
+.vs-brand-logo,.vs-brand-fallback{
+  width:34px;height:34px;border-radius:10px;object-fit:cover;flex:none;display:block;
+  box-shadow:0 4px 12px -4px rgba(10,16,28,.35);
+}
+.vs-brand b{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--ink)}
+.vs-brand b i{font-style:normal;color:#2B5FBA}
+[data-theme=dark] .vs-brand b i{color:#60A5FA}
+
+.portal-pill{
+  padding:4px 10px;border-radius:999px;background:var(--ac-soft);color:var(--ac-ink);
+  font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+}
+
+.login-head h1{font:800 1.45rem/1.2 var(--sans);letter-spacing:-.025em;color:var(--ink)}
+.login-head p{margin-top:6px;font-size:.88rem;line-height:1.5;color:var(--mu)}
+
+/* Notice / Alert Box */
+.status-box{
+  padding:12px 14px;border-radius:14px;font-size:.81rem;line-height:1.48;font-weight:500;
+  border:1px solid var(--ln);background:var(--bg);color:var(--tx);
+}
+.status-box.is-err{background:var(--err-bg);color:var(--err-ink);border-color:var(--err-ln)}
+.status-box.is-warn{background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-ln)}
+.status-box.is-ok{background:var(--ok-bg);color:var(--ok-ink);border-color:transparent}
+.status-box b{display:block;font-weight:800;margin-bottom:2px}
+
+/* Google Sign-In Button */
+.google-btn{
+  width:100%;height:48px;padding:0 18px;border-radius:14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:11px;
+  background:var(--sf);border:1px solid var(--ln2);color:var(--ink);
+  font-size:.92rem;font-weight:700;
+  box-shadow:0 4px 14px -8px rgba(18,30,45,.22);
+  transition:background-color .15s,border-color .15s,transform .1s,box-shadow .15s;
+}
+.google-btn:hover:not(:disabled){background:var(--sf2);border-color:var(--ac);box-shadow:0 8px 20px -10px rgba(43,95,186,.35)}
+.google-btn:active:not(:disabled){transform:scale(.98)}
+.google-btn:disabled{opacity:.6;cursor:not-allowed}
+.google-btn svg{width:20px;height:20px;flex:none;display:block}
+
+/* Spinner */
+.spinner{
+  width:18px;height:18px;border-radius:50%;
+  border:2.5px solid var(--ln2);border-top-color:var(--ac);
+  animation:spin .7s linear infinite;flex:none;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Verified Session Box */
+.session-box{
+  display:flex;flex-direction:column;gap:12px;
+  padding:16px;border-radius:16px;background:var(--bg);border:1px solid var(--ln);
+}
+.session-who{display:flex;align-items:center;gap:11px}
+.session-av{
+  width:42px;height:42px;border-radius:50%;background:var(--navy);color:#FFFFFF;
+  display:grid;place-items:center;font-size:.86rem;font-weight:800;flex:none;
+}
+.session-meta b{display:flex;align-items:center;gap:5px;font-size:.94rem;font-weight:800;color:var(--ink)}
+.session-meta span{display:block;font-size:.76rem;color:var(--mu)}
+.verified-ic{width:15px;height:15px;color:#1D9BF0;flex:none}
+[data-theme=dark] .verified-ic{color:#38BDF8}
+
+.btn-primary{
+  width:100%;height:44px;border-radius:12px;background:var(--navy);color:#FFFFFF;
+  font-size:.88rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:opacity .15s,transform .1s;
+}
+.btn-primary:hover{opacity:.92}
+.btn-primary:active{transform:scale(.98)}
+.btn-ghost{
+  width:100%;height:40px;border-radius:12px;border:1px solid var(--ln2);
+  font-size:.82rem;font-weight:700;color:var(--mu);transition:background-color .15s,color .15s;
+}
+.btn-ghost:hover{background:var(--sf2);color:var(--ink)}
+
+.login-foot{
+  padding-top:16px;border-top:1px solid var(--ln);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:.78rem;color:var(--mu);
+}
+.back-link{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--ac)}
+.back-link:hover{text-decoration:underline}
+
+@media (max-width:440px){
+  .login-card{padding:26px 20px 22px;border-radius:20px}
+}
+</style>
+</head>
+<body>
+
+<main class="login-shell">
+  <section class="login-card" aria-labelledby="login-title">
+
+    <div class="brand-row">
+      <a href="../index.html" class="vs-brand" aria-label="VenkySpace Home">
+        <img class="vs-brand-logo" src="../assets/favicon.png" onerror="this.hidden=true;this.nextElementSibling.hidden=false" alt="">
+        <svg class="vs-brand-fallback" viewBox="0 0 100 100" hidden aria-hidden="true">
+          <rect width="100" height="100" rx="22" fill="#101520"/>
+          <path d="M24 28 H36 L43 43 M24 28 L41 61 L59 28 H72 L65 42 M59 28 L52 43 C50 47 54 50 58 53 L68 62 C72 67 68 74 60 74 H50 L57 60" fill="none" stroke="#F8F8F6" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="75" cy="50" r="6" fill="#F59E36"/>
+        </svg>
+        <b>VenkySpace<i>.</i></b>
+      </a>
+      <span class="portal-pill">Society Portal</span>
+    </div>
+
+    <div class="login-head">
+      <h1 id="login-title">Sign in to Drops</h1>
+      <p>Use your society’s registered Google account to post Drops, Polls &amp; Events. Your session stays saved on this device.</p>
+    </div>
+
+    <div class="status-box" id="status-box" hidden></div>
+
+    <!-- Sign-in View -->
+    <div id="signin-view">
+      <button type="button" class="google-btn" id="google-signin-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+          <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.14H1.02v3.14C3.03 21.16 7.21 24 12 24Z"/>
+          <path fill="#FBBC05" d="M5.03 14.03A7.2 7.2 0 0 1 4.65 12c0-.7.13-1.38.38-2.03V6.83H1.02A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.02 5.17l4.01-3.14Z"/>
+          <path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.84l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.03 2.84 1.02 6.83l4.01 3.14c.98-2.95 3.73-5.22 6.97-5.22Z"/>
+        </svg>
+        <span id="google-btn-label">Continue with Google</span>
+      </button>
+    </div>
+
+    <!-- Authenticated Society View (Shown if already logged in) -->
+    <div class="session-box" id="session-view" hidden>
+      <div class="session-who">
+        <span class="session-av" id="session-av">VS</span>
+        <div class="session-meta">
+          <b id="session-soc-name">Society</b>
+          <span id="session-email">email@gmail.com</span>
+        </div>
+      </div>
+      <a href="drops.html" class="btn-primary" id="continue-drops-btn">Continue to Drops &rarr;</a>
+      <button type="button" class="btn-ghost" id="signout-btn">Sign out / Switch account</button>
+    </div>
+
+    <div class="login-foot">
+      <a href="drops.html" class="back-link">&larr; Back to Drops</a>
+      <span>Verified Societies Only</span>
+    </div>
+
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================================
+     CONFIGURATION — PASTE YOUR SUPABASE PROJECT DETAILS BELOW
+     ========================================================================== */
+  const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
+  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+  const DROPS_REDIRECT_URL = 'drops.html';
+
+  const $ = (id) => document.getElementById(id);
+  const statusBox = $('status-box');
+  const signinView = $('signin-view');
+  const sessionView = $('session-view');
+  const googleBtn = $('google-signin-btn');
+  const googleBtnLabel = $('google-btn-label');
+
+  function showStatus(type, title, msg) {
+    statusBox.className = 'status-box' + (type ? ' is-' + type : '');
+    statusBox.innerHTML = (title ? `<b>${escapeHtml(title)}</b>` : '') + escapeHtml(msg);
+    statusBox.hidden = false;
+  }
+
+  function hideStatus() {
+    statusBox.hidden = true;
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function getInitials(name) {
+    const parts = String(name || 'VS').trim().split(/\s+/);
+    return parts.length > 1 ? (parts[0][0] + parts[1][0]).toUpperCase() : parts[0].slice(0, 2).toUpperCase();
+  }
+
+  /* 1. Validate environment & Supabase keys */
+  const isConfigured =
+    SUPABASE_URL.startsWith('https://') &&
+    !SUPABASE_URL.includes('YOUR_SUPABASE') &&
+    SUPABASE_ANON_KEY.length > 20 &&
+    !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
+
+  if (location.protocol === 'file:') {
+    showStatus('warn', 'Open via Web URL', 'Google Sign-In works on your live GitHub Pages URL (https://) or localhost, not file://.');
+    googleBtn.disabled = true;
+    return;
+  }
+
+  if (!isConfigured || !window.supabase) {
+    showStatus('warn', 'Setup Required', 'Paste your SUPABASE_URL and SUPABASE_ANON_KEY in login.html to enable Continue with Google.');
+    googleBtn.disabled = true;
+    return;
+  }
+
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  });
+
+  function setLoading(loading, text) {
+    googleBtn.disabled = loading;
+    googleBtnLabel.textContent = text || (loading ? 'Signing in…' : 'Continue with Google');
+  }
+
+  /* 2. Verify whether the signed-in Google email is an approved society admin */
+  async function verifySocietyAdmin(session) {
+    if (!session || !session.user || !session.user.email) return;
+
+    const email = session.user.email.toLowerCase();
+    setLoading(true, 'Verifying society access…');
+    hideStatus();
+
+    const { data, error } = await sb
+      .from('society_admins')
+      .select('society_id, society_name, role')
+      .eq('email', email)
+      .maybeSingle();
+
+    if (error) {
+      setLoading(false);
+      showStatus('err', 'Verification Error', 'Could not verify account right now. Please try again.');
+      return;
+    }
+
+    if (!data) {
+      await sb.auth.signOut();
+      try { localStorage.removeItem('venky-society-session'); } catch (e) {}
+      setLoading(false);
+      signinView.hidden = false;
+      sessionView.hidden = true;
+      showStatus('err', 'Access Denied', `${email} is not registered as a verified society account.`);
+      return;
+    }
+
+    const societyMeta = {
+      email,
+      societyId: data.society_id,
+      societyName: data.society_name || data.society_id,
+      role: data.role || 'admin'
+    };
+
+    try {
+      localStorage.setItem('venky-society-session', JSON.stringify(societyMeta));
+    } catch (e) {}
+
+    /* Check if returning directly from Google OAuth redirect */
+    const fromOAuth = location.hash.includes('access_token') || location.search.includes('code=');
+    if (fromOAuth) {
+      showStatus('ok', 'Signed in!', `Redirecting to Drops as ${societyMeta.societyName}…`);
+      setTimeout(() => {
+        window.location.replace(DROPS_REDIRECT_URL);
+      }, 450);
+      return;
+    }
+
+    /* Already logged in on a later visit: show quick continue card */
+    signinView.hidden = true;
+    sessionView.hidden = false;
+    $('session-av').textContent = getInitials(societyMeta.societyName);
+    $('session-soc-name').innerHTML = `${escapeHtml(societyMeta.societyName)} <svg class="verified-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>`;
+    $('session-email').textContent = email;
+    setLoading(false);
+  }
+
+  /* 3. Trigger Google OAuth */
+  googleBtn.addEventListener('click', async () => {
+    hideStatus();
+    setLoading(true, 'Connecting to Google…');
+    const returnUrl = new URL('login.html', location.href).href;
+    const { error } = await sb.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: returnUrl,
+        queryParams: { prompt: 'select_account' }
+      }
+    });
+    if (error) {
+      setLoading(false);
+      showStatus('err', 'Sign-In Failed', error.message || 'Could not start Google Sign-In.');
+    }
+  });
+
+  /* 4. Sign out */
+  $('signout-btn').addEventListener('click', async () => {
+    await sb.auth.signOut();
+    try { localStorage.removeItem('venky-society-session'); } catch (e) {}
+    signinView.hidden = false;
+    sessionView.hidden = true;
+    setLoading(false);
+    hideStatus();
+  });
+
+  /* 5. Check existing or incoming OAuth session on load */
+  (async function init() {
+    const urlErr = new URLSearchParams(location.search).get('error_description');
+    if (urlErr) {
+      showStatus('err', 'Google Sign-In Cancelled', urlErr);
+      return;
+    }
+    const { data: { session } } = await sb.auth.getSession();
+    if (session) {
+      await verifySocietyAdmin(session);
+    }
+  })();
+})();
+</script>
+</body>
+</html>
