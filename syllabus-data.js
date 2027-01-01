@@ -138,12 +138,12 @@ const SYLLABUS_REGISTRY = {
 
     /* 1B. B.A. PROGRAMME — MAJOR & MINOR */
     "B.A. Prog Tamil (Major)": "",
-    "B.A. Prog Tamil (Major) Sem 1": "https://drive.google.com/file/d/16nN56mVStu-F61W507_evAYhDrFpRhPi/view?usp=drive_link",
-    "B.A. Prog Tamil (Major) Sem 2": "https://drive.google.com/file/d/1HzVl5FmUCrjjMq3bt0gJKHY06s8IuFsL/view?usp=drive_link",
-    "B.A. Prog Tamil (Major) Sem 3": "https://drive.google.com/file/d/1eE3Ef-oYSI8_wvo2F5RjnQwGozqXHpp7/view?usp=drive_link",
-    "B.A. Prog Tamil (Major) Sem 4": "https://drive.google.com/file/d/19Bbl5PSdASMecQG6jLONPO844sxWSwpx/view?usp=drive_link",
-    "B.A. Prog Tamil (Major) Sem 5": "https://drive.google.com/file/d/1oZh73HTVHboOJlWzi-PWBrRJn9FxBS08/view?usp=drive_link",
-    "B.A. Prog Tamil (Major) Sem 6": "https://drive.google.com/file/d/1U5k0pJ-aOg3LiVTDHmAPIXomZxkpVpyW/view?usp=drive_link",
+    "B.A. Prog Tamil (Major) Sem 1": "https://drive.google.com/file/d/1aLKf2ZQVO7mn9ZoWE9lEnT_NSe8D1MUT/view?usp=drive_link",
+    "B.A. Prog Tamil (Major) Sem 2": "https://drive.google.com/file/d/1T0ZmEZO1KNDC_THHT4K28G5zLf8mACg3/view?usp=drive_link",
+    "B.A. Prog Tamil (Major) Sem 3": "https://drive.google.com/file/d/1yBw_jQz9Xu0e-MHX4mKijp_CV8gR_NHl/view?usp=drive_link",
+    "B.A. Prog Tamil (Major) Sem 4": "https://drive.google.com/file/d/16AgTwp609ca2zK7HG5uGyQXkYTO-QCVt/view?usp=drive_link",
+    "B.A. Prog Tamil (Major) Sem 5": "https://drive.google.com/file/d/1D_OqLpdYa3ZSsNgvD_vmPIvGI8MmWmOk/view?usp=drive_link",
+    "B.A. Prog Tamil (Major) Sem 6": "https://drive.google.com/file/d/10UiibAukxTb4A5bcJ9orkjNSz66Mx3Qz/view?usp=drive_link",
 
     "B.A. Prog Telugu (Major)": "",
     "B.A. Prog Telugu (Major) Sem 1": "https://drive.google.com/file/d/1JqP2iKTsnfNhf2xsnFtXp_-Vzt4FnlBQ/view?usp=drive_link",
@@ -177,6 +177,14 @@ const SYLLABUS_REGISTRY = {
     "B.A. Prog English (Major) Sem 5": "https://drive.google.com/file/d/11fbElHpJ7z6rN6hIXGVyRoghsgPQ3jP7/view?usp=drive_link",
     "B.A. Prog English (Major) Sem 6": "https://drive.google.com/file/d/1qAX3bFYrN7_wMC2YOOBkBkwdHywXThLh/view?usp=drive_link",
 
+    "B.A. Prog English (Minor)": "",
+    "B.A. Prog English (Minor) Sem 1": "https://drive.google.com/file/d/16B_t62_XPOc3gix1sCLtPMNQVhYQiTNI/view?usp=drive_link",
+    "B.A. Prog English (Minor) Sem 2": "https://drive.google.com/file/d/1gGkj5NXFdw5HWQS8zUgPSyv3ba9kxpsw/view?usp=drive_link",
+    "B.A. Prog English (Minor) Sem 3": "https://drive.google.com/file/d/1BwLOi6iL98SGz02Rd2LpiyY4GtCAJ4v0/view?usp=drive_link",
+    "B.A. Prog English (Minor) Sem 4": "https://drive.google.com/file/d/1bKY_WgXYhY1exKo7YfLI4CC19jO0FpkJ/view?usp=drive_link",
+    "B.A. Prog English (Minor) Sem 5": "https://drive.google.com/file/d/1sfjxtwDrVp01PGEhe2QOm-UtUn8mxHQ5/view?usp=drive_link",
+    "B.A. Prog English (Minor) Sem 6": "https://drive.google.com/file/d/14A-ReURUi_NOS5YLRg1RNeP2fos5MEsi/view?usp=drive_link",
+
     "B.A. Prog History (Major)": "",
     "B.A. Prog History (Major) Sem 1": "https://drive.google.com/file/d/1WNhmkp2DvJba6f6Dikv5BeuA022g7yUa/view?usp=drive_link",
     "B.A. Prog History (Major) Sem 2": "https://drive.google.com/file/d/1RUgVBDn13YFxP6vbajGECTiSYj5QvuRv/view?usp=drive_link",
@@ -191,7 +199,7 @@ const SYLLABUS_REGISTRY = {
     "B.A. Prog Economics (Major) Sem 3": "https://drive.google.com/file/d/1ond1bne_tLwDxcPARlYQdhM96hQ2E338/view?usp=drive_link",
     "B.A. Prog Economics (Major) Sem 4": "https://drive.google.com/file/d/11uj3Z6kyn3wkTwpYM1jg84DIieMDFmxi/view?usp=drive_link",
     "B.A. Prog Economics (Major) Sem 5": "https://drive.google.com/file/d/14kbneJ34nxWQTZoCCYBC2DibJykNgNgj/view?usp=drive_link",
-    "B.A. Prog Economics (Major) Sem 6": "https://drive.google.com/file/d/1YCHVFuap751Xut0WqcNVClR8XpUoZs4R/view?usp=drive_link",
+    "B.A. Prog Economics (Major) Sem 6": "https://drive.google.com/file/d/1hdHyAbyrzmuXy99fNejeEcO3zROiL50V/view?usp=drive_link",
 
     "B.A. Prog Political Science (Minor)": "",
     "B.A. Prog Political Science (Minor) Sem 1": "https://drive.google.com/file/d/1Vgr6hmhD39whRys7XU3x6ydus7BkkyeY/view?usp=drive_link",
@@ -206,7 +214,7 @@ const SYLLABUS_REGISTRY = {
     "B.A. Prog History (Minor) Sem 2": "https://drive.google.com/file/d/1aE9MBcwhcjYTbE82Kd1xCQqNzrghEjxg/view?usp=drive_link",
     "B.A. Prog History (Minor) Sem 3": "https://drive.google.com/file/d/18nB7kffj_ycqbWry1sgm1Ia6SGofhQ2A/view?usp=drive_link",
     "B.A. Prog History (Minor) Sem 4": "https://drive.google.com/file/d/1fAYT8_RkJkIzjBva6auipt7ORcMdk0-h/view?usp=drive_link",
-    "B.A. Prog History (Minor) Sem 5": "https://drive.google.com/file/d/1nWobMZBxJ8B0fFCt9HH3VsnXZaD48HqM/view?usp=drive_link",
+    "B.A. Prog History (Minor) Sem 5": "https://drive.google.com/file/d/104QmGw3mMTO8FgzHe1lOQCZ_TJbdy1T-/view?usp=drive_link",
     "B.A. Prog History (Minor) Sem 6": "https://drive.google.com/file/d/1nm2UFpf8upFfJO2Nk66tZXLLq_cK1I6d/view?usp=drive_link",
 
     "B.A. Prog Sociology (Minor)": "",
@@ -221,7 +229,7 @@ const SYLLABUS_REGISTRY = {
     "B.A. Prog Economics (Minor) Sem 1": "https://drive.google.com/file/d/1JzToAVDwD7nu4dvu3-sBwlZE2EEazP0E/view?usp=drive_link",
     "B.A. Prog Economics (Minor) Sem 2": "https://drive.google.com/file/d/1e9rMB7rplHngeZAfy4MNcf3fOKWwmqXF/view?usp=drive_link",
     "B.A. Prog Economics (Minor) Sem 3": "https://drive.google.com/file/d/1bwSfvHURa59dSTVPIRMK0J2jzIL1KElO/view?usp=drive_link",
-    "B.A. Prog Economics (Minor) Sem 4": "https://drive.google.com/file/d/13LaXlaqYrCYc_4HwybOkd-FmjtFijZZC/view?usp=drive_link",
+    "B.A. Prog Economics (Minor) Sem 4": "https://drive.google.com/file/d/1KepoPIefuGv3b8CDaE5RnwM9tDrDRHzt/view?usp=drive_link",
     "B.A. Prog Economics (Minor) Sem 5": "https://drive.google.com/file/d/1xvcjp1Dstw8SiIqP_KpVNzbjFsZJ69Vy/view?usp=drive_link",
     "B.A. Prog Economics (Minor) Sem 6": "https://drive.google.com/file/d/1Woxb9RBaHHPUq5Td7694pxZbhNCU4Qdq/view?usp=drive_link",
 
@@ -279,12 +287,13 @@ const SYLLABUS_REGISTRY = {
     "Stress Management": "https://drive.google.com/file/d/1ErH9ZCqb3iOlO_PDH6IMkcVtA2ZSUNx7/view?usp=drive_link",
     
     //--- SEMESTER 2 GEL
-    "English Language Through Literature I": "https://drive.google.com/file/d/1dAzQ79Q_9tBlWdpacTYvEbkxkskcJfys/view?usp=drive_link",
-    "हिंदी भाषा और साहित्य का उद्भव और विकास (क)": "https://drive.google.com/file/d/1x9Ovpv3GNpVPcOhlD8Q__PqlMQYDLLxp/view?usp=drive_link",
-    "हिंदी भाषा और साहित्य का उद्भव और विकास (ख)": "https://drive.google.com/file/d/1fmswyjbsOZSi1lLOeVMVAxomMtWmkaiC/view?usp=drive_link",
+    "English Language Through Literature I": "https://drive.google.com/file/d/15DKOtWefNKi_0pdh1lOBbslqfbaJQRyI/view?usp=drive_link",
+    "हिंदी भाषा और साहित्य का उद्भव और विकास (क)": "https://drive.google.com/file/d/1x9Ovpv3GNpVPcOhlD8Q__PqlMQYDLLxp/view?usp=drivesdk",
+    "हिंदी भाषा और साहित्य का उद्भव और विकास (ख)": "https://drive.google.com/file/d/1fmswyjbsOZSi1lLOeVMVAxomMtWmkaiC/view?usp=drivesdk",
+    "हिंदी गद्य विकास के विविध चरण (ग)": "https://drive.google.com/file/d/1sRijeLFiyFk2HsPII2s-tlxmOD_XIQ0-/view?usp=drivesdk",
     "संस्कृत भाषा एवं साहित्य": "https://drive.google.com/file/d/1VwdFdQX-JFuqRhQULtlKKY7m4lF3aDDH/view?usp=drive_link",
-    "Tamil A": "https://drive.google.com/file/d/1EnjYFJqCof1kWGGV546NOvQO7oVFCGGL/view?usp=drive_link",
-    "Tamil B": "https://drive.google.com/file/d/1xqx1QuWT00liwrE2M2lPrsyfiex6lkUm/view?usp=drive_link",
+    "Introduction to Comparative Studies in Tamil (Tamil A)": "https://drive.google.com/file/d/1jzoU8jeoMO-HJ8fZABvKpqtuKHArwR_K/view?usp=drive_link",
+    "Pre-Intermediate Tamil (Tamil B)": "https://drive.google.com/file/d/1h_Iyip9d0x5UrANaCGM7S8r5_xdebVnC/view?usp=drive_link",
     "Telugu Literature and History: An Introduction": "https://drive.google.com/file/d/1eoMtr2Cis9l_Wz1EXHta0j5hTFZHeoKJ/view?usp=drive_link",
 
     //--- SEMESTER 4 ACTIVE GE LIST
@@ -312,9 +321,9 @@ const SYLLABUS_REGISTRY = {
     "English Language Through Literature II": "https://drive.google.com/file/d/15l74jbufnIoSQFPr4GmppFYitSlCJjno/view?usp=drive_link",
     "हिंदी गद्य विकास के विविध चरण (क)": "https://drive.google.com/file/d/1wDNhWhVXCtlPWQTAz6eoPhq7o_b8qHmE/view?usp=drive_link",
     "हिंदी गद्य विकास के विविध चरण (ख)": "https://drive.google.com/file/d/1ITr1xdt4LE2LK2O7jhM1XUyPV9v6dNxy/view?usp=drive_link",
-    "हिंदी गद्य विकास के विविध चरण (ग)": "https://drive.google.com/file/d/17IGrgBQxmWSrmWCYPzs0TiKT_4oun2fw/view?usp=drive_link",
-    "Tamil A": "https://drive.google.com/file/d/1v7soJbNDs8XjLQtkJP30WJSzsT-PwNpg/view?usp=drive_link",
-    "Tamil B": "https://drive.google.com/file/d/162LzMxr4O3o7F6EvFubLaRqVWORJGaBv/view?usp=drive_link",
+    "हिंदी गद्य विकास के विविध चरण (ग)":"https://drive.google.com/file/d/17IGrgBQxmWSrmWCYPzs0TiKT_4oun2fw/view?usp=drivesdk",
+    "Essay Writing in Tamil (Tamil A)": "https://drive.google.com/file/d/1v7soJbNDs8XjLQtkJP30WJSzsT-PwNpg/view?usp=drive_link",
+    "Advance Tamil (Tamil B)": "https://drive.google.com/file/d/162LzMxr4O3o7F6EvFubLaRqVWORJGaBv/view?usp=drive_link",
     "Telugu Sathaka Sahityam": "",
 
 
@@ -11052,7 +11061,8 @@ const baProgrammeCombos = [
     { num: "07", title: "English + Economics",           major: "English",   minor: "Economics" },
     { num: "08", title: "History + Political Science",   major: "History",   minor: "Political Science" },
     { num: "09", title: "Economics + Mathematics",       major: "Economics", minor: "Mathematics" },
-    { num: "10", title: "Economics + Statistics",        major: "Economics", minor: "Statistics" }
+    { num: "10", title: "Economics + Statistics",        major: "Economics", minor: "Statistics" },
+    { num: "11", title: "Economics + English",           major: "Economics", minor: "English" }
 ];
 
 const semestersData = [
