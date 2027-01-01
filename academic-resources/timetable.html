@@ -1243,6 +1243,10 @@ button,input,select{font:inherit}
           <label for="setup-ge">Generic Elective (GE) <span class="vs-opt">Optional</span></label>
           <select id="setup-ge"></select>
         </div>
+        <div class="vs-field" id="setup-gel-field" hidden>
+          <label for="setup-gel">Generic Elective Language (GEL) <span class="vs-opt">BA / B.Com Programme Only</span></label>
+          <select id="setup-gel"></select>
+        </div>
         <div class="vs-field">
           <label for="setup-sec">Skill Enhancement (SEC) <span class="vs-opt">Optional</span></label>
           <select id="setup-sec"></select>
@@ -1389,16 +1393,19 @@ button,input,select{font:inherit}
   var PROFILE_SVC_COURSES = [
     'B.Sc. (Hons.) Physics',
     'B.Sc. (Hons.) Chemistry',
-    'B.Sc. (Hons.) Mathematics',
+    'B.Sc. (Hons.) Mathematics (Section A)',
+    'B.Sc. (Hons.) Mathematics (Section B)',
     'B.Sc. (Hons.) Statistics',
     'B.Sc. (Hons.) Electronics',
     'B.Sc. (Hons.) Botany',
     'B.Sc. (Hons.) Zoology',
     'B.Sc. (Hons.) Biochemistry',
     'B.Sc. (Hons.) Biological Sciences',
-    'B.Sc. (Prog.) Life Sciences',
+    'B.Sc. (Programme) Life Science (Section A)',
+    'B.Sc. (Programme) Life Science (Section B)',
     'B.Com (Hons.)',
-    'B.Com (Programme)',
+    'B.Com. (Programme) (Section A)',
+    'B.Com. (Programme) (Section B)',
     'B.A. (Hons.) Economics',
     'B.A. (Hons.) English',
     'B.A. (Hons.) Hindi',
@@ -1416,7 +1423,8 @@ button,input,select{font:inherit}
     'B.A. (Prog.) History + Political Science',
     'B.A. (Prog.) Political Science + History',
     'B.A. (Prog.) Economics + Mathematics',
-    'B.A. (Prog.) Economics + Statistics'
+    'B.A. (Prog.) Economics + Statistics',
+    'B.A. (Prog.) Economics + English'
   ];
 
   var PROFILE_ELECTIVES = {
@@ -1483,6 +1491,24 @@ button,input,select{font:inherit}
       'Basic Telugu / Translation & Interpretation'
     ]
   };
+
+
+  /* P0: semester-wise electives, exact even-sem lists from syllabus/profile */
+  var AEC_SEM_1_2 = ['Environmental Science: Theory into Practice - I','Hindi Bhasha: Sampreshan aur Sanchar (Hindi Ka)','Hindi Aupcharik Lekhan (Hindi Kha)','Social Media aur Blog Lekhan (Hindi Ga)','Hindi D (Special Course)','Hindi E अनिवार्य हिंदी पाठ्यक्रम','Sanskrit A: Advance Neeti Literature in Sanskrit','Sanskrit B: Introductory Upanishad and Geeta','Sanskrit C: Introduction to Sanskrit Language','AEC (A)-I: Translation and Interpretation in Tamil','AEC (B)-I: Basic Tamil','AEC (A)-I: Translation and Interpretation in Telugu','AEC (B)-I: Basic Telugu'];
+  var AEC_SEM_3_4 = ['Environmental Science: Theory into Practice - II','व्यवहारिक हिंदी (हिन्दी क)','जनसंचार और रचनात्मक लेखन (हिन्दी ख)','हिंदी भाषा और तकनीकी (हिंदी ग)','Hindi D (Special Course)','Hindi E अनिवार्य हिंदी पाठ्यक्रम','Sanskrit A: Ancient Indian Economy',"Sanskrit B: Intermediate Administrative Structure in Kautilya's Arthashastra",'Sanskrit C: Introductory Cultural and Society','Journalistic Writing in Tamil (AEC A)','Intermediate Tamil (AEC B)','Journalistic Writing in Telugu (AEC A)','Intermediate Telugu (AEC B)'];
+  var ELECTIVES_BY_SEM = {
+    1:{GE:PROFILE_ELECTIVES.GE,SEC:PROFILE_ELECTIVES.SEC,VAC:PROFILE_ELECTIVES.VAC,AEC:AEC_SEM_1_2,GEL:[]},
+    2:{GE:['Techniques in Biochemistry','Ethnobotany','Chemistry of O-containing functional groups and their applications to biology','Communication in Management','Principles of Macroeconomics','Data Visualization Techniques','Individual and Society','भाषा और समाज','Delhi Through the Ages','Introduction to Linear Algebra','Thermal Physics','Introduction to the Indian Constitution','Indian Aesthetics','Gender Power and Violence','Introductory Probability','Lifestyle Disorders','Stress Management'],SEC:['Basic Laboratory Techniques','Nursery, Gardening and Landscaping','Forensic Chemistry','Personal Financial Planning','Social Media Marketing','Basic IT Tools','Communication in Everyday Life','सृजनात्मक लेखन','Reading the Archives','LaTeX Typesetting for Beginners','Essentials of Python','Working with People','Yoga in Practice','Statistical Software Package','Healthy and Sustainable Food Choices'],VAC:['Ayurveda and Nutrition','Digital Empowerment','Emotional Intelligence','Envisaging Viksit Bharat: perspectives and challenges','Financial Literacy','Gandhi and Education','NCC-II','Sports for Life - I','Swachh Bharat','Vedic Mathematics-II','Yoga: Philosophy and Practice','साहित्य संस्कृति और सिनेमा'],AEC:AEC_SEM_1_2,GEL:['English Language Through Literature I','हिंदी भाषा और साहित्य का उद्भव और विकास (क)','हिंदी भाषा और साहित्य का उद्भव और विकास (ख)','हिंदी भाषा और साहित्य का उद्भव और विकास (ग)','संस्कृत भाषा एवं साहित्य','Introduction to Comparative Studies in Tamil (Tamil A)','Pre-Intermediate Tamil (Tamil B)','Telugu Literature and History: An Introduction']},
+    3:{GE:PROFILE_ELECTIVES.GE,SEC:PROFILE_ELECTIVES.SEC,VAC:PROFILE_ELECTIVES.VAC,AEC:AEC_SEM_3_4,GEL:[]},
+    4:{GE:['Nutrition and Food Science','Environmental Monitoring and Ecosystem Restoration','Molecules of Life','Basics of Organisational Behaviour','Indian Economy','Public Economics','Mobile Applications Development','Cinematic Adaptations of Literary Texts','ब्लॉग लेखन','Climate Change and Human History','Linear Programming','Elements of Real Analysis','Modern Physics','Parliamentary Procedures and Practices in India','Fundamentals of Indian Philosophy','Sociology of Fashion','Basics of Statistical Inference','Statistical Computing using R','Insect Vector and Disease','Yoga and Stress Management'],SEC:['Medical Diagnostics','Green Belt Development for Smart Cities','Basic IT Tools','Digital Marketing','IT Skills and Data Analysis - 1','Public Speaking in English and Leadership','रंगमंच','Museum and Museology','Back-End Web Development','Document Preparation and Presentation Software','Life Skill Education','Yoga in Practice','Negotiation and Leadership','IT Skills and Data Analysis - II','Healthy and Sustainable Food Choices'],VAC:['Culture and Communication','Digital Empowerment','Ecology and Literature','Emotional Intelligence','Ethics and Culture','Ethics and values in ancient Indian traditions','Financial Literacy','Fit India','Science and Society','The Art of Being Happy','Tribes of India','Yoga: Philosophy and Practice','भारतीय भक्ति परंपरा और मानव मूल्य'],AEC:AEC_SEM_3_4,GEL:['English Language Through Literature II','हिंदी गद्य विकास के विविध चरण (क)','हिंदी गद्य विकास के विविध चरण (ख)','हिंदी गद्य विकास के विविध चरण (ग)','Essay Writing in Tamil (Tamil A)','Advance Tamil (Tamil B)','Telugu Sathaka Sahityam']},
+    5:{GE:PROFILE_ELECTIVES.GE,SEC:PROFILE_ELECTIVES.SEC,VAC:PROFILE_ELECTIVES.VAC,AEC:[],GEL:[]},
+    6:{GE:['Tools in Genetic Engineering','Genomics, Proteomics and Metabolomics','Chemical Kinetics and Photochemistry','Leadership Development','Indian Economy','Health and Development','Neural Networks','Culture and Theory','भारतीय ज्ञान परंपरा','हिंदी साहित्य और भारतीय मूल्य बोध','Gender in Modern World','Introduction to Mathematical Modelling','Abstract Algebra','Discrete Dynamical System','Quantum Mechanics','Politics of Globalization','Ancient Indian Medicinal Science: Unveiling the Secrets of Ayurveda','Sociology of Tourism','Survey Sampling and Design of Experiments','Model Organisms in Research','Obesity and Weight Management'],SEC:['PCR and its Applications','Organic Farming','Basic IT Tools','Yoga in Practice','Finance for Everyone','Prospecting E Waste for Sustainability','Creative Writing','पटकथा लेखन','Life Skill Education','Network Flows','Introduction to Blockchain','Sustainability Reporting','Rangmanch','Social Media Marketing',"Statistics with 'R'"],VAC:[],AEC:[],GEL:[]}
+  };
+  var COURSE_MIGRATION = {'B.Sc. (Hons.) Mathematics':'B.Sc. (Hons.) Mathematics (Section A)','B.Sc. (Prog.) Life Sciences':'B.Sc. (Programme) Life Science (Section A)','B.Com (Programme)':'B.Com. (Programme) (Section A)'};
+  function migrateCourseName(c){ return COURSE_MIGRATION[c] || c || ''; }
+  function isGelEligible(course,sem){ sem=Number(sem); return (sem===2||sem===4) && (String(course||'').indexOf('B.A. (Prog.)')===0 || String(course||'').indexOf('B.Com. (Programme)')===0); }
+  function electiveListFor(type,course,sem){ var by=ELECTIVES_BY_SEM[Number(sem)]||ELECTIVES_BY_SEM[1]; if(type==='GEL') return isGelEligible(course,sem)?(by.GEL||[]):[]; return by[type]||[]; }
+  function cleanProfileElectives(prof){ var cleared=[]; ['GE','GEL','SEC','VAC','AEC'].forEach(function(k){ var f=k.toLowerCase(),v=prof[f]; if(v && v!==ELECTIVE_NONE && electiveListFor(k,prof.course,prof.semester).indexOf(v)===-1){prof[f]=ELECTIVE_NONE;cleared.push(k);} }); return cleared; }
 
   var DSC_FALLBACK = {
     'bcomhons': {
@@ -1632,13 +1658,13 @@ button,input,select{font:inherit}
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 
   function normKey(s) {
-    return String(s || '').toLowerCase().replace(/honours/g, 'hons').replace(/programme/g, 'prog').replace(/[^a-z0-9]/g, '');
+    return String(s || '').replace(/\(Section [AB]\)/g,'').toLowerCase().replace(/honours/g, 'hons').replace(/programme/g, 'prog').replace(/life science(?!s)/g,'life sciences').replace(/[^a-z0-9]/g, '');
   }
   function isPlaceholderEntry(entry) {
     if (!entry || !entry.type || !entry.subject) return false;
     var type = String(entry.type).trim();
     var subj = String(entry.subject).trim();
-    if (type !== 'GE' && type !== 'SEC' && type !== 'VAC' && type !== 'AEC') return false;
+    if (type !== 'GE' && type !== 'GEL' && type !== 'SEC' && type !== 'VAC' && type !== 'AEC') return false;
     return subj === type || subj.indexOf(type + ' (') === 0;
   }
   function escHtml(s) {
@@ -1741,16 +1767,19 @@ button,input,select{font:inherit}
     var p = {}, st = {};
     try { p = JSON.parse(localStorage.getItem(STORAGE_PROFILE_KEY) || '{}'); } catch (e) {}
     try { st = JSON.parse(localStorage.getItem(STORAGE_STUDENT_KEY) || '{}'); } catch (e) {}
-    var rawCourse = p.course || st.course || '';
+    var rawCourse = migrateCourseName(p.course || st.course || '');
     var sem = parseSemesterValue(p.semester || st.sem || '');
-    return {
+    var prof = {
       course: rawCourse,
       semester: sem,
       ge: p.ge || st.ge || ELECTIVE_NONE,
+      gel: p.gel || st.gel || ELECTIVE_NONE,
       sec: p.sec || st.sec || ELECTIVE_NONE,
       vac: p.vac || st.vac || ELECTIVE_NONE,
       aec: p.aec || st.aec || ELECTIVE_NONE
     };
+    cleanProfileElectives(prof);
+    return prof;
   }
 
   function saveProfile(prof) {
@@ -1761,6 +1790,7 @@ button,input,select{font:inherit}
       st.course = prof.course;
       st.sem = prof.semester ? ('Semester ' + (ROMAN_SEMS[Number(prof.semester) - 1] || 'II')) : (st.sem || 'Semester II');
       st.ge = prof.ge;
+      st.gel = prof.gel;
       st.sec = prof.sec;
       st.vac = prof.vac;
       st.aec = prof.aec;
@@ -1834,6 +1864,7 @@ button,input,select{font:inherit}
     var list = [], seen = {};
     function addCourse(name) {
       if (!name || name === 'ALL') return;
+      if (COURSE_MIGRATION[name]) return; /* generic hatao, sirf Section A/B */
       var k = normKey(name);
       if (!seen[k]) { seen[k] = true; list.push(name); }
     }
@@ -1845,6 +1876,7 @@ button,input,select{font:inherit}
 
   function findCourseOptionValue(rawCourse) {
     if (!rawCourse) return '';
+    rawCourse = migrateCourseName(rawCourse);
     var resolved = TIMETABLE_DATA.resolveMasterCourse(rawCourse);
     var targetNorm = normKey(rawCourse);
     var resolvedNorm = normKey(resolved);
@@ -1867,6 +1899,8 @@ button,input,select{font:inherit}
   var selCourse = $('#setup-course');
   var selSem = $('#setup-semester');
   var selGe = $('#setup-ge');
+  var selGel = $('#setup-gel');
+  var selGelField = $('#setup-gel-field');
   var selSec = $('#setup-sec');
   var selVac = $('#setup-vac');
   var selAec = $('#setup-aec');
@@ -1885,26 +1919,17 @@ button,input,select{font:inherit}
     return sems.sort(function (a, b) { return a - b; });
   }
 
-  function getElectiveOptions(type) {
-    var list = [], seen = {};
-    function addOpt(val) {
-      var clean = String(val || '').trim();
-      if (!clean || isPlaceholderEntry({ type: type, subject: clean })) return;
-      var k = clean.toLowerCase();
-      if (!seen[k]) { seen[k] = true; list.push(clean); }
-    }
-    (PROFILE_ELECTIVES[type] || []).forEach(addOpt);
-    MASTER_TIMETABLE.forEach(function (e) {
-      if (e.type === type && !isPlaceholderEntry(e)) addOpt(e.subject);
-    });
-    return list.sort();
+  function getElectiveOptions(type, courseName, semNum) {
+    /* Exact profile.html list — timetable entries must not add extra subjects. */
+    return electiveListFor(type, courseName, semNum).slice();
   }
 
   function fillSelect(el, opts, current, placeholder, isElective) {
     el.innerHTML = '';
     var def = document.createElement('option');
     def.value = isElective ? ELECTIVE_NONE : '';
-    def.textContent = placeholder;
+    def.textContent = (isElective && !opts.length) ? 'Not Applicable This Semester' : placeholder;
+    if (isElective) el.disabled = !opts.length;
     el.appendChild(def);
     opts.forEach(function (v) {
       var o = document.createElement('option');
@@ -1915,18 +1940,13 @@ button,input,select{font:inherit}
     var target = String(current || (isElective ? ELECTIVE_NONE : ''));
     if ([].some.call(el.options, function (o) { return o.value === target; })) {
       el.value = target;
-    } else if (isElective && target !== ELECTIVE_NONE) {
-      var custom = document.createElement('option');
-      custom.value = target;
-      custom.textContent = target;
-      el.appendChild(custom);
-      el.value = target;
     } else {
       el.value = isElective ? ELECTIVE_NONE : '';
     }
   }
 
-  function syncSetupDropdowns() {
+  function syncSetupDropdowns(current) {
+    current = current || profile;
     var matchedCourse = findCourseOptionValue(profile.course);
     fillSelect(selCourse, ALL_DEGREE_COURSES, matchedCourse, 'Choose Course…', false);
     var sems = getSemestersForCourse(selCourse.value || matchedCourse);
@@ -1935,10 +1955,12 @@ button,input,select{font:inherit}
     fillSelect(selSem, sems, currentSem, selCourse.value ? 'Choose Semester…' : 'Select Course First', false);
     selSem.disabled = !selCourse.value;
 
-    fillSelect(selGe, getElectiveOptions('GE'), profile.ge, 'Not Selected', true);
-    fillSelect(selSec, getElectiveOptions('SEC'), profile.sec, 'Not Selected', true);
-    fillSelect(selVac, getElectiveOptions('VAC'), profile.vac, 'Not Selected', true);
-    fillSelect(selAec, getElectiveOptions('AEC'), profile.aec, 'Not Selected', true);
+    fillSelect(selGe, getElectiveOptions('GE', selCourse.value, selSem.value), current.ge, 'Not Selected', true);
+    fillSelect(selGel, getElectiveOptions('GEL', selCourse.value, selSem.value), current.gel, 'Not Selected', true);
+    selGelField.hidden = !isGelEligible(selCourse.value, selSem.value);
+    fillSelect(selSec, getElectiveOptions('SEC', selCourse.value, selSem.value), current.sec, 'Not Selected', true);
+    fillSelect(selVac, getElectiveOptions('VAC', selCourse.value, selSem.value), current.vac, 'Not Selected', true);
+    fillSelect(selAec, getElectiveOptions('AEC', selCourse.value, selSem.value), current.aec, 'Not Selected', true);
     if (modalError) modalError.hidden = true;
   }
 
@@ -1979,13 +2001,36 @@ button,input,select{font:inherit}
     }
   });
 
+
+  function showProfileCleanToast(cleared) {
+    if (!cleared.length) return;
+    var toast = document.createElement('div');
+    toast.textContent = 'New semester — please choose your new ' + cleared.join(' / ');
+    toast.setAttribute('role','status');
+    toast.style.cssText = 'position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;background:#121E2D;color:#fff;padding:12px 18px;border-radius:999px;font:600 14px system-ui;box-shadow:0 12px 32px rgba(0,0,0,.25);max-width:90vw;text-align:center';
+    document.body.appendChild(toast);
+    setTimeout(function(){ toast.remove(); }, 4200);
+  }
+  function refreshSetupElectives() {
+    var cur={ge:selGe.value,gel:selGel.value,sec:selSec.value,vac:selVac.value,aec:selAec.value};
+    var probe={course:selCourse.value,semester:Number(selSem.value),ge:cur.ge,gel:cur.gel,sec:cur.sec,vac:cur.vac,aec:cur.aec};
+    showProfileCleanToast(cleanProfileElectives(probe));
+    fillSelect(selGe,getElectiveOptions('GE',selCourse.value,selSem.value),probe.ge,'Not Selected',true);
+    fillSelect(selGel,getElectiveOptions('GEL',selCourse.value,selSem.value),probe.gel,'Not Selected',true);
+    selGelField.hidden=!isGelEligible(selCourse.value,selSem.value);
+    fillSelect(selSec,getElectiveOptions('SEC',selCourse.value,selSem.value),probe.sec,'Not Selected',true);
+    fillSelect(selVac,getElectiveOptions('VAC',selCourse.value,selSem.value),probe.vac,'Not Selected',true);
+    fillSelect(selAec,getElectiveOptions('AEC',selCourse.value,selSem.value),probe.aec,'Not Selected',true);
+  }
   selCourse.addEventListener('change', function () {
     var sems = getSemestersForCourse(selCourse.value);
-    fillSelect(selSem, sems, sems[0] || '', selCourse.value ? 'Choose Semester…' : 'Select Course First', false);
+    var prevSem = Number(selSem.value);
+    fillSelect(selSem, sems, sems.indexOf(prevSem)>-1?prevSem:(sems[0] || ''), selCourse.value ? 'Choose Semester…' : 'Select Course First', false);
     selSem.disabled = !selCourse.value;
+    refreshSetupElectives();
     if (modalError) modalError.hidden = true;
   });
-  selSem.addEventListener('change', function () { if (modalError) modalError.hidden = true; });
+  selSem.addEventListener('change', function () { refreshSetupElectives(); if (modalError) modalError.hidden = true; });
 
   /* Step 1 of Reset: Open centered popup warning */
   resetSetupBtn.addEventListener('click', openResetPopup);
@@ -1997,13 +2042,14 @@ button,input,select{font:inherit}
   /* Step 2 of Reset: Confirmed -> Clear everywhere & return to All Departments */
   if (confirmResetBtn) {
     confirmResetBtn.addEventListener('click', function () {
-      profile = { course: '', semester: '', ge: ELECTIVE_NONE, sec: ELECTIVE_NONE, vac: ELECTIVE_NONE, aec: ELECTIVE_NONE };
+      profile = { course: '', semester: '', ge: ELECTIVE_NONE, gel: ELECTIVE_NONE, sec: ELECTIVE_NONE, vac: ELECTIVE_NONE, aec: ELECTIVE_NONE };
       try {
         localStorage.removeItem(STORAGE_PROFILE_KEY);
         var st = JSON.parse(localStorage.getItem(STORAGE_STUDENT_KEY) || '{}');
         delete st.course;
         delete st.sem;
         delete st.ge;
+        delete st.gel;
         delete st.sec;
         delete st.vac;
         delete st.aec;
@@ -2026,6 +2072,7 @@ button,input,select{font:inherit}
       course: selCourse.value,
       semester: Number(selSem.value),
       ge: selGe.value || ELECTIVE_NONE,
+      gel: selGel.value || ELECTIVE_NONE,
       sec: selSec.value || ELECTIVE_NONE,
       vac: selVac.value || ELECTIVE_NONE,
       aec: selAec.value || ELECTIVE_NONE
@@ -2084,14 +2131,19 @@ button,input,select{font:inherit}
     titleEl.textContent = (realTodayShort === selectedDay) ? "Today's Schedule" : (dayObj.full + "'s Schedule");
 
     if (!course || !sem) {
+      /* Browse-all default: kuch select nahi hai toh bhi sab departments
+         ke timetable khule dikhenge — khaali screen nahi. */
       heroSub.textContent = 'Sri Venkateswara College • University of Delhi';
-      subEl.textContent = 'Tap Edit Subjects in the top bar to personalize your timetable';
+      subEl.textContent = 'Sab departments ke timetable available hain — select karne par tumhara schedule upar aayega';
       tl.innerHTML =
         '<div class="vs-tl-empty">' +
-          '<b>Set up your personal schedule</b>' +
-          '<p>Choose your Course, Even Semester, and optional electives to view your classes and department PDF here.</p>' +
+          '<b>Browse All Department Timetables</b>' +
+          '<p>Bina select kiye bhi saare departments ke timetable dekh sakte ho. Course select karne par tumhari personal classes yahan sabse upar dikhengi.</p>' +
+          '<button type="button" class="vs-btn-primary" id="inline-browse-depts-btn">All Departments Dekho</button> ' +
           '<button type="button" class="vs-btn-primary" id="inline-open-setup-btn">Select Course &amp; Subjects</button>' +
         '</div>';
+      var browseBtn = $('#inline-browse-depts-btn');
+      if (browseBtn) browseBtn.addEventListener('click', function () { switchTab('departments', true); });
       var inlineBtn = $('#inline-open-setup-btn');
       if (inlineBtn) inlineBtn.addEventListener('click', openSetupModal);
       renderMasterPdfBar('', '');
@@ -2117,7 +2169,7 @@ button,input,select{font:inherit}
     if (!enrolled.some(function (e) { return e.type === 'DSC' || e.type === 'DSE'; })) {
       enrolled = enrolled.concat(getFallbackDscEntries(profile.course, sem));
     }
-    ['GE', 'SEC', 'VAC', 'AEC'].forEach(function (elType) {
+    ['GE', 'GEL', 'SEC', 'VAC', 'AEC'].forEach(function (elType) {
       var chosenVal = profile[elType.toLowerCase()];
       if (chosenVal && chosenVal !== ELECTIVE_NONE) {
         var alreadyHas = enrolled.some(function (e) {
@@ -2991,7 +3043,16 @@ button,input,select{font:inherit}
     var evenSems = [2, 4, 6];
 
     var cardsHtml = '';
-    COURSE_ALIAS_MAP.forEach(function (item) {
+    /* Browse-all + personalised upar: sab departments, apna wala pehle */
+    var myCourseKey = normKey(profile.course || '');
+    var isMyDept = function (item) {
+      return Boolean(myCourseKey && (normKey(item.degree) === myCourseKey || normKey(item.dept) === myCourseKey
+        || myCourseKey.indexOf(normKey(item.dept)) !== -1));
+    };
+    var orderedDepts = COURSE_ALIAS_MAP.slice().sort(function (a, b) {
+      return (isMyDept(b) ? 1 : 0) - (isMyDept(a) ? 1 : 0);
+    });
+    orderedDepts.forEach(function (item) {
       var linksObj = TIMETABLE_LINKS[item.dept] || {};
       if (q && (item.dept + ' ' + item.degree).toLowerCase().indexOf(q) === -1) return;
 
@@ -3016,7 +3077,7 @@ button,input,select{font:inherit}
       cardsHtml +=
         '<article class="vs-dept-card">' +
           '<div>' +
-            '<h3 class="vs-dept-name">' + escHtml(item.dept) + '</h3>' +
+            '<h3 class="vs-dept-name">' + escHtml(item.dept) + (isMyDept(item) ? ' <span class="vs-sem-soon">★ Your Department</span>' : '') + '</h3>' +
             '<p class="vs-dept-deg">' + escHtml(item.degree) + '</p>' +
           '</div>' +
           '<div class="vs-dept-links">' + btnsHtml + '</div>' +

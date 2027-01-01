@@ -917,16 +917,19 @@ a{color:inherit;text-decoration:none}
             <option value="">Select your SVC course…</option>
             <option>B.Sc. (Hons.) Physics</option>
             <option>B.Sc. (Hons.) Chemistry</option>
-            <option>B.Sc. (Hons.) Mathematics</option>
+            <option>B.Sc. (Hons.) Mathematics (Section A)</option>
+            <option>B.Sc. (Hons.) Mathematics (Section B)</option>
             <option>B.Sc. (Hons.) Statistics</option>
             <option>B.Sc. (Hons.) Electronics</option>
             <option>B.Sc. (Hons.) Botany</option>
             <option>B.Sc. (Hons.) Zoology</option>
             <option>B.Sc. (Hons.) Biochemistry</option>
             <option>B.Sc. (Hons.) Biological Sciences</option>
-            <option>B.Sc. (Prog.) Life Sciences</option>
+            <option>B.Sc. (Programme) Life Science (Section A)</option>
+            <option>B.Sc. (Programme) Life Science (Section B)</option>
             <option>B.Com (Hons.)</option>
-            <option>B.Com (Programme)</option>
+            <option>B.Com. (Programme) (Section A)</option>
+            <option>B.Com. (Programme) (Section B)</option>
             <option>B.A. (Hons.) Economics</option>
             <option>B.A. (Hons.) English</option>
             <option>B.A. (Hons.) Hindi</option>
@@ -945,6 +948,7 @@ a{color:inherit;text-decoration:none}
             <option>B.A. (Prog.) Political Science + History</option>
             <option>B.A. (Prog.) Economics + Mathematics</option>
             <option>B.A. (Prog.) Economics + Statistics</option>
+            <option>B.A. (Prog.) Economics + English</option>
           </select>
         </div>
         <div class="vs-field">
@@ -960,11 +964,15 @@ a{color:inherit;text-decoration:none}
         </div>
       </div>
 
-      <div class="vs-form-section-title">My Electives (GE / SEC / VAC / AEC)</div>
+      <div class="vs-form-section-title">My Electives (GE / GEL / SEC / VAC / AEC)</div>
       <div class="vs-form-grid" style="margin-top:0">
         <div class="vs-field">
           <label for="st-ge">Generic Elective (GE)</label>
           <select class="vs-select" id="st-ge"></select>
+        </div>
+        <div class="vs-field" id="st-gel-field" hidden>
+          <label for="st-gel">Generic Elective Language (GEL) — BA / B.Com Programme Only</label>
+          <select class="vs-select" id="st-gel"></select>
         </div>
         <div class="vs-field">
           <label for="st-sec">Skill Enhancement (SEC)</label>
@@ -1113,7 +1121,7 @@ a{color:inherit;text-decoration:none}
     'Semester V': 5, 'Semester VI': 6, 'Semester VII': 7, 'Semester VIII': 8
   };
 
-  var ELECTIVE_OPTIONS = {
+  var ELECTIVE_OPTIONS_ODD_FALLBACK = {
     GE: [
       'Principles of Microeconomics I',
       'Fundamentals of Calculus',
@@ -1177,6 +1185,94 @@ a{color:inherit;text-decoration:none}
       'Basic Telugu / Translation & Interpretation'
     ]
   };
+
+  /* Semester-wise electives (Sem 2/4/6 = syllabus.html even-sem lists).
+     Odd sem GE/SEC/VAC ke liye purani list fallback hai. */
+  var AEC_SEM_1_2 = [
+    'Environmental Science: Theory into Practice - I',
+    'Hindi Bhasha: Sampreshan aur Sanchar (Hindi Ka)',
+    'Hindi Aupcharik Lekhan (Hindi Kha)',
+    'Social Media aur Blog Lekhan (Hindi Ga)',
+    'Hindi D (Special Course)',
+    'Hindi E अनिवार्य हिंदी पाठ्यक्रम',
+    'Sanskrit A: Advance Neeti Literature in Sanskrit',
+    'Sanskrit B: Introductory Upanishad and Geeta',
+    'Sanskrit C: Introduction to Sanskrit Language',
+    'AEC (A)-I: Translation and Interpretation in Tamil',
+    'AEC (B)-I: Basic Tamil',
+    'AEC (A)-I: Translation and Interpretation in Telugu',
+    'AEC (B)-I: Basic Telugu'
+  ];
+  var AEC_SEM_3_4 = [
+    'Environmental Science: Theory into Practice - II',
+    'व्यवहारिक हिंदी (हिन्दी क)',
+    'जनसंचार और रचनात्मक लेखन (हिन्दी ख)',
+    'हिंदी भाषा और तकनीकी (हिंदी ग)',
+    'Hindi D (Special Course)',
+    'Hindi E अनिवार्य हिंदी पाठ्यक्रम',
+    'Sanskrit A: Ancient Indian Economy',
+    "Sanskrit B: Intermediate Administrative Structure in Kautilya's Arthashastra",
+    'Sanskrit C: Introductory Cultural and Society',
+    'Journalistic Writing in Tamil (AEC A)',
+    'Intermediate Tamil (AEC B)',
+    'Journalistic Writing in Telugu (AEC A)',
+    'Intermediate Telugu (AEC B)'
+  ];
+
+  var ELECTIVE_OPTIONS_BY_SEM = {
+    1: { GE: ELECTIVE_OPTIONS_ODD_FALLBACK.GE, SEC: ELECTIVE_OPTIONS_ODD_FALLBACK.SEC, VAC: ELECTIVE_OPTIONS_ODD_FALLBACK.VAC, AEC: AEC_SEM_1_2, GEL: [] },
+    2: {
+      GE: ['Techniques in Biochemistry','Ethnobotany','Chemistry of O-containing functional groups and their applications to biology','Communication in Management','Principles of Macroeconomics','Data Visualization Techniques','Individual and Society','भाषा और समाज','Delhi Through the Ages','Introduction to Linear Algebra','Thermal Physics','Introduction to the Indian Constitution','Indian Aesthetics','Gender Power and Violence','Introductory Probability','Lifestyle Disorders','Stress Management'],
+      SEC: ['Basic Laboratory Techniques','Nursery, Gardening and Landscaping','Forensic Chemistry','Personal Financial Planning','Social Media Marketing','Basic IT Tools','Communication in Everyday Life','सृजनात्मक लेखन','Reading the Archives','LaTeX Typesetting for Beginners','Essentials of Python','Working with People','Yoga in Practice','Statistical Software Package','Healthy and Sustainable Food Choices'],
+      VAC: ['Ayurveda and Nutrition','Digital Empowerment','Emotional Intelligence','Envisaging Viksit Bharat: perspectives and challenges','Financial Literacy','Gandhi and Education','NCC-II','Sports for Life - I','Swachh Bharat','Vedic Mathematics-II','Yoga: Philosophy and Practice','साहित्य संस्कृति और सिनेमा'],
+      AEC: AEC_SEM_1_2,
+      GEL: ['English Language Through Literature I','हिंदी भाषा और साहित्य का उद्भव और विकास (क)','हिंदी भाषा और साहित्य का उद्भव और विकास (ख)','हिंदी भाषा और साहित्य का उद्भव और विकास (ग)','संस्कृत भाषा एवं साहित्य','Introduction to Comparative Studies in Tamil (Tamil A)','Pre-Intermediate Tamil (Tamil B)','Telugu Literature and History: An Introduction']
+    },
+    3: { GE: ELECTIVE_OPTIONS_ODD_FALLBACK.GE, SEC: ELECTIVE_OPTIONS_ODD_FALLBACK.SEC, VAC: ELECTIVE_OPTIONS_ODD_FALLBACK.VAC, AEC: AEC_SEM_3_4, GEL: [] },
+    4: {
+      GE: ['Nutrition and Food Science','Environmental Monitoring and Ecosystem Restoration','Molecules of Life','Basics of Organisational Behaviour','Indian Economy','Public Economics','Mobile Applications Development','Cinematic Adaptations of Literary Texts','ब्लॉग लेखन','Climate Change and Human History','Linear Programming','Elements of Real Analysis','Modern Physics','Parliamentary Procedures and Practices in India','Fundamentals of Indian Philosophy','Sociology of Fashion','Basics of Statistical Inference','Statistical Computing using R','Insect Vector and Disease','Yoga and Stress Management'],
+      SEC: ['Medical Diagnostics','Green Belt Development for Smart Cities','Basic IT Tools','Digital Marketing','IT Skills and Data Analysis - 1','Public Speaking in English and Leadership','रंगमंच','Museum and Museology','Back-End Web Development','Document Preparation and Presentation Software','Life Skill Education','Yoga in Practice','Negotiation and Leadership','IT Skills and Data Analysis - II','Healthy and Sustainable Food Choices'],
+      VAC: ['Culture and Communication','Digital Empowerment','Ecology and Literature','Emotional Intelligence','Ethics and Culture','Ethics and values in ancient Indian traditions','Financial Literacy','Fit India','Science and Society','The Art of Being Happy','Tribes of India','Yoga: Philosophy and Practice','भारतीय भक्ति परंपरा और मानव मूल्य'],
+      AEC: AEC_SEM_3_4,
+      GEL: ['English Language Through Literature II','हिंदी गद्य विकास के विविध चरण (क)','हिंदी गद्य विकास के विविध चरण (ख)','हिंदी गद्य विकास के विविध चरण (ग)','Essay Writing in Tamil (Tamil A)','Advance Tamil (Tamil B)','Telugu Sathaka Sahityam']
+    },
+    5: { GE: ELECTIVE_OPTIONS_ODD_FALLBACK.GE, SEC: ELECTIVE_OPTIONS_ODD_FALLBACK.SEC, VAC: ELECTIVE_OPTIONS_ODD_FALLBACK.VAC, AEC: [], GEL: [] },
+    6: {
+      GE: ['Tools in Genetic Engineering','Genomics, Proteomics and Metabolomics','Chemical Kinetics and Photochemistry','Leadership Development','Indian Economy','Health and Development','Neural Networks','Culture and Theory','भारतीय ज्ञान परंपरा','हिंदी साहित्य और भारतीय मूल्य बोध','Gender in Modern World','Introduction to Mathematical Modelling','Abstract Algebra','Discrete Dynamical System','Quantum Mechanics','Politics of Globalization','Ancient Indian Medicinal Science: Unveiling the Secrets of Ayurveda','Sociology of Tourism','Survey Sampling and Design of Experiments','Model Organisms in Research','Obesity and Weight Management'],
+      SEC: ['PCR and its Applications','Organic Farming','Basic IT Tools','Yoga in Practice','Finance for Everyone','Prospecting E Waste for Sustainability','Creative Writing','पटकथा लेखन','Life Skill Education','Network Flows','Introduction to Blockchain','Sustainability Reporting','Rangmanch','Social Media Marketing',"Statistics with 'R'"],
+      VAC: [],
+      AEC: [],
+      GEL: []
+    }
+  };
+
+  function isGelEligible(course, semLabel) {
+    var sem = SEM_NUM_MAP[semLabel] || 1;
+    if (sem !== 2 && sem !== 4) return false;
+    return String(course || '').indexOf('B.A. (Prog.)') === 0 ||
+           String(course || '').indexOf('B.Com. (Programme)') === 0;
+  }
+
+  function electiveListFor(key, course, semLabel) {
+    var sem = SEM_NUM_MAP[semLabel] || 1;
+    var bySem = ELECTIVE_OPTIONS_BY_SEM[sem] || ELECTIVE_OPTIONS_BY_SEM[1];
+    if (key === 'GEL') return isGelEligible(course, semLabel) ? (bySem.GEL || []) : [];
+    return bySem[key] || [];
+  }
+
+  /* Purana saved subject naye semester ki list mein nahi hai toh saaf karo */
+  function cleanElectives(p) {
+    var cleared = [];
+    ['GE', 'GEL', 'SEC', 'VAC', 'AEC'].forEach(function (key) {
+      var field = key.toLowerCase();
+      var val = p[field];
+      if (val && val !== ELECTIVE_NONE && electiveListFor(key, p.course, p.sem).indexOf(val) === -1) {
+        p[field] = ELECTIVE_NONE;
+        cleared.push(key);
+      }
+    });
+    return cleared;
+  }
 
   var DSC_CURRICULUM = {
     'bcomhons': {
@@ -1300,7 +1396,15 @@ a{color:inherit;text-decoration:none}
   };
 
   function normKey(s) {
-    return String(s || '').toLowerCase().replace(/honours/g, 'hons').replace(/programme/g, 'prog').replace(/[^a-z0-9]/g, '');
+    var k = String(s || '')
+      .replace(/\(Section [AB]\)/g, '')
+      .toLowerCase()
+      .replace(/honours/g, 'hons')
+      .replace(/programme/g, 'prog')
+      .replace(/life science(?!s)/g, 'life sciences')
+      .replace(/[^a-z0-9]/g, '');
+    if (k === 'bcomprog') return 'bcomprogramme';
+    return k;
   }
 
   function getDscSubjects(course, semLabel) {
@@ -1430,7 +1534,8 @@ a{color:inherit;text-decoration:none}
   /* ---------- Profile + RedNote Subject Cards ---------- */
   var modalBd = $('#edit-modal-backdrop');
   var stName = $('#st-name'), stCourse = $('#st-course'), stSem = $('#st-sem');
-  var stGe = $('#st-ge'), stSec = $('#st-sec'), stVac = $('#st-vac'), stAec = $('#st-aec');
+  var stGe = $('#st-ge'), stGel = $('#st-gel'), stGelField = $('#st-gel-field');
+  var stSec = $('#st-sec'), stVac = $('#st-vac'), stAec = $('#st-aec');
   var avSwatches = $$('.vs-swatch');
   var selectedAvatarColor = '#2B5FBA';
   var modalTrigger = null;
@@ -1439,7 +1544,7 @@ a{color:inherit;text-decoration:none}
     sel.innerHTML = '';
     var none = document.createElement('option');
     none.value = ELECTIVE_NONE;
-    none.textContent = 'Not Selected';
+    none.textContent = list.length ? 'Not Selected' : 'Not Applicable This Semester';
     sel.appendChild(none);
     list.forEach(function (item) {
       var o = document.createElement('option');
@@ -1447,13 +1552,22 @@ a{color:inherit;text-decoration:none}
       o.textContent = item;
       sel.appendChild(o);
     });
-    if (current && current !== ELECTIVE_NONE && list.indexOf(current) === -1) {
-      var custom = document.createElement('option');
-      custom.value = current;
-      custom.textContent = current;
-      sel.appendChild(custom);
-    }
-    sel.value = current || ELECTIVE_NONE;
+    sel.disabled = !list.length;
+    sel.value = (current && list.indexOf(current) !== -1) ? current : ELECTIVE_NONE;
+  }
+
+  function refreshElectiveDropdowns(course, semLabel, values) {
+    values = values || {};
+    populateElectiveDropdown(stGe, electiveListFor('GE', course, semLabel), values.ge);
+    populateElectiveDropdown(stGel, electiveListFor('GEL', course, semLabel), values.gel);
+    populateElectiveDropdown(stSec, electiveListFor('SEC', course, semLabel), values.sec);
+    populateElectiveDropdown(stVac, electiveListFor('VAC', course, semLabel), values.vac);
+    populateElectiveDropdown(stAec, electiveListFor('AEC', course, semLabel), values.aec);
+    if (stGelField) stGelField.hidden = !isGelEligible(course, semLabel);
+  }
+
+  function currentFormElectives() {
+    return { ge: stGe.value, gel: stGel.value, sec: stSec.value, vac: stVac.value, aec: stAec.value };
   }
 
   function getInitials(name) {
@@ -1474,12 +1588,22 @@ a{color:inherit;text-decoration:none}
       semLabel = 'Semester ' + (romanList[Number(tt.semester) - 1] || 'I');
     }
 
+    var courseName = p.course || tt.course || '';
+    /* Purane generic course naam -> Section A (student baad mein badal sakta hai) */
+    var COURSE_MIGRATION = {
+      'B.Sc. (Hons.) Mathematics': 'B.Sc. (Hons.) Mathematics (Section A)',
+      'B.Sc. (Prog.) Life Sciences': 'B.Sc. (Programme) Life Science (Section A)',
+      'B.Com (Programme)': 'B.Com. (Programme) (Section A)'
+    };
+    if (COURSE_MIGRATION[courseName]) courseName = COURSE_MIGRATION[courseName];
+
     return {
       name: p.name || '',
-      course: p.course || tt.course || '',
+      course: courseName,
       sem: semLabel || 'Semester I',
       avatarColor: p.avatarColor || '#2B5FBA',
       ge: p.ge || tt.ge || ELECTIVE_NONE,
+      gel: p.gel || tt.gel || ELECTIVE_NONE,
       sec: p.sec || tt.sec || ELECTIVE_NONE,
       vac: p.vac || tt.vac || ELECTIVE_NONE,
       aec: p.aec || tt.aec || ELECTIVE_NONE
@@ -1491,6 +1615,7 @@ a{color:inherit;text-decoration:none}
       course: data.course,
       semester: SEM_NUM_MAP[data.sem] || 1,
       ge: data.ge || ELECTIVE_NONE,
+      gel: data.gel || ELECTIVE_NONE,
       sec: data.sec || ELECTIVE_NONE,
       vac: data.vac || ELECTIVE_NONE,
       aec: data.aec || ELECTIVE_NONE
@@ -1506,7 +1631,7 @@ a{color:inherit;text-decoration:none}
     var subHead = $('#subjects-panel-sub');
     var countPill = $('#subjects-count-pill');
     var hasCourse = Boolean(p.course);
-    var hasAnyElective = [p.ge, p.sec, p.vac, p.aec].some(function (v) { return v && v !== ELECTIVE_NONE; });
+    var hasAnyElective = [p.ge, p.gel, p.sec, p.vac, p.aec].some(function (v) { return v && v !== ELECTIVE_NONE; });
 
     if (!hasCourse && !hasAnyElective) {
       subHead.textContent = 'Select your course and electives to view your RedNote subject cards.';
@@ -1528,10 +1653,14 @@ a{color:inherit;text-decoration:none}
     var dscList = getDscSubjects(p.course, p.sem);
     var electives = [
       { key: 'GE',  label: 'Generic Elective',    val: p.ge,  cls: 'ge',  focusId: 'st-ge'  },
+      { key: 'GEL', label: 'Generic Elective Language', val: p.gel, cls: 'ge', focusId: 'st-gel' },
       { key: 'SEC', label: 'Skill Enhancement',   val: p.sec, cls: 'sec', focusId: 'st-sec' },
       { key: 'VAC', label: 'Value Addition',      val: p.vac, cls: 'vac', focusId: 'st-vac' },
       { key: 'AEC', label: 'Ability Enhancement', val: p.aec, cls: 'aec', focusId: 'st-aec' }
     ];
+    if (!isGelEligible(p.course, p.sem) && !(p.gel && p.gel !== ELECTIVE_NONE)) {
+      electives = electives.filter(function (e) { return e.key !== 'GEL'; });
+    }
     var pickedElectivesCount = electives.filter(function (e) { return e.val && e.val !== ELECTIVE_NONE; }).length;
     var totalSubjects = dscList.length + pickedElectivesCount;
     if (countPill) countPill.textContent = totalSubjects + (totalSubjects === 1 ? ' Subject' : ' Subjects');
@@ -1577,7 +1706,7 @@ a{color:inherit;text-decoration:none}
 
     /* 2. Electives — RedNote 2-Column Mobile Cards (Tap unpicked to Personalise) */
     html += '<div>';
-    html += '<div class="vs-subj-block-title"><span>Electives (GE / SEC / VAC / AEC)</span><span>' + pickedElectivesCount + ' of 4 selected</span></div>';
+    html += '<div class="vs-subj-block-title"><span>Electives (GE / GEL / SEC / VAC / AEC)</span><span>' + pickedElectivesCount + ' of ' + electives.length + ' selected</span></div>';
     html += '<div class="vs-rn-grid">' + electives.map(function (el) {
       var picked = el.val && el.val !== ELECTIVE_NONE;
       return (
@@ -1626,15 +1755,17 @@ a{color:inherit;text-decoration:none}
 
   function loadProfile() {
     var p = getMergedProfile();
+    var cleared = cleanElectives(p);
+    if (cleared.length) {
+      saveMergedProfile(p);
+      showToast('New semester — please choose your new ' + cleared.join(' / '));
+    }
     stName.value = p.name;
     stCourse.value = p.course;
     stSem.value = p.sem;
     selectedAvatarColor = p.avatarColor;
 
-    populateElectiveDropdown(stGe, ELECTIVE_OPTIONS.GE, p.ge);
-    populateElectiveDropdown(stSec, ELECTIVE_OPTIONS.SEC, p.sec);
-    populateElectiveDropdown(stVac, ELECTIVE_OPTIONS.VAC, p.vac);
-    populateElectiveDropdown(stAec, ELECTIVE_OPTIONS.AEC, p.aec);
+    refreshElectiveDropdowns(p.course, p.sem, p);
 
     avSwatches.forEach(function (sw) {
       sw.setAttribute('aria-checked', sw.getAttribute('data-av') === selectedAvatarColor ? 'true' : 'false');
@@ -1673,6 +1804,19 @@ a{color:inherit;text-decoration:none}
     });
   });
 
+  function onCourseOrSemChange() {
+    var before = currentFormElectives();
+    var probe = { course: stCourse.value, sem: stSem.value,
+      ge: before.ge, gel: before.gel, sec: before.sec, vac: before.vac, aec: before.aec };
+    var cleared = cleanElectives(probe);
+    refreshElectiveDropdowns(stCourse.value, stSem.value, probe);
+    if (cleared.length) {
+      showToast('New semester — please choose your new ' + cleared.join(' / '));
+    }
+  }
+  stCourse.addEventListener('change', onCourseOrSemChange);
+  stSem.addEventListener('change', onCourseOrSemChange);
+
   $('#profile-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var data = {
@@ -1681,6 +1825,7 @@ a{color:inherit;text-decoration:none}
       sem: stSem.value,
       avatarColor: selectedAvatarColor,
       ge: stGe.value || ELECTIVE_NONE,
+      gel: stGel.value || ELECTIVE_NONE,
       sec: stSec.value || ELECTIVE_NONE,
       vac: stVac.value || ELECTIVE_NONE,
       aec: stAec.value || ELECTIVE_NONE
@@ -1700,6 +1845,7 @@ a{color:inherit;text-decoration:none}
       'Course: ' + (p.course || 'Not Set') + ' (' + (p.sem || 'Semester I') + ')'
     ];
     if (p.ge && p.ge !== ELECTIVE_NONE) lines.push('GE: ' + p.ge);
+    if (p.gel && p.gel !== ELECTIVE_NONE) lines.push('GEL: ' + p.gel);
     if (p.sec && p.sec !== ELECTIVE_NONE) lines.push('SEC: ' + p.sec);
     if (p.vac && p.vac !== ELECTIVE_NONE) lines.push('VAC: ' + p.vac);
     if (p.aec && p.aec !== ELECTIVE_NONE) lines.push('AEC: ' + p.aec);
@@ -1766,6 +1912,7 @@ a{color:inherit;text-decoration:none}
       sem: current.sem,
       avatarColor: current.avatarColor,
       ge: current.ge,
+      gel: current.gel,
       sec: current.sec,
       vac: current.vac,
       aec: current.aec
@@ -1780,6 +1927,7 @@ a{color:inherit;text-decoration:none}
         if (obj.course) { imported.course = matchSelectOption(stCourse, obj.course) || String(obj.course).trim(); matchedSomething = true; }
         if (obj.sem) { imported.sem = matchSelectOption(stSem, obj.sem) || imported.sem; matchedSomething = true; }
         if (obj.ge) { imported.ge = String(obj.ge).trim(); matchedSomething = true; }
+        if (obj.gel) { imported.gel = String(obj.gel).trim(); matchedSomething = true; }
         if (obj.sec) { imported.sec = String(obj.sec).trim(); matchedSomething = true; }
         if (obj.vac) { imported.vac = String(obj.vac).trim(); matchedSomething = true; }
         if (obj.aec) { imported.aec = String(obj.aec).trim(); matchedSomething = true; }
@@ -1811,6 +1959,8 @@ a{color:inherit;text-decoration:none}
           if (ms) { imported.sem = ms; matchedSomething = true; }
         } else if (key === 'ge') {
           imported.ge = val; matchedSomething = true;
+        } else if (key === 'gel') {
+          imported.gel = val; matchedSomething = true;
         } else if (key === 'sec') {
           imported.sec = val; matchedSomething = true;
         } else if (key === 'vac') {
@@ -1826,6 +1976,7 @@ a{color:inherit;text-decoration:none}
       return;
     }
 
+    cleanElectives(imported);
     saveMergedProfile(imported);
     loadProfile();
     closeImportModal();

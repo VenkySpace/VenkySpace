@@ -712,10 +712,10 @@ button,input,select{font:inherit}
           <div class="vs-field-head"><label for="es-course">Course</label></div>
           <select class="vs-select" id="es-course" required>
             <option value="">Select your course…</option>
-            <option>B.Sc. (Hons.) Physics</option><option>B.Sc. (Hons.) Chemistry</option><option>B.Sc. (Hons.) Mathematics</option>
+            <option>B.Sc. (Hons.) Physics</option><option>B.Sc. (Hons.) Chemistry</option><option>B.Sc. (Hons.) Mathematics (Section A)</option><option>B.Sc. (Hons.) Mathematics (Section B)</option>
             <option>B.Sc. (Hons.) Statistics</option><option>B.Sc. (Hons.) Electronics</option><option>B.Sc. (Hons.) Botany</option>
             <option>B.Sc. (Hons.) Zoology</option><option>B.Sc. (Hons.) Biochemistry</option><option>B.Sc. (Hons.) Biological Sciences</option>
-            <option>B.Sc. (Prog.) Life Sciences</option><option>B.Com (Hons.)</option><option>B.Com (Programme)</option>
+            <option>B.Sc. (Programme) Life Science (Section A)</option><option>B.Sc. (Programme) Life Science (Section B)</option><option>B.Com (Hons.)</option><option>B.Com. (Programme) (Section A)</option><option>B.Com. (Programme) (Section B)</option>
             <option>B.A. (Hons.) Economics</option><option>B.A. (Hons.) English</option><option>B.A. (Hons.) Hindi</option>
             <option>B.A. (Hons.) History</option><option>B.A. (Hons.) Political Science</option><option>B.A. (Hons.) Sanskrit</option>
             <option>B.A. (Hons.) Sociology</option>
@@ -725,6 +725,7 @@ button,input,select{font:inherit}
             <option>B.A. (Prog.) English + Economics</option><option>B.A. (Prog.) History + Political Science</option>
             <option>B.A. (Prog.) Political Science + History</option><option>B.A. (Prog.) Economics + Mathematics</option>
             <option>B.A. (Prog.) Economics + Statistics</option>
+            <option>B.A. (Prog.) Economics + English</option>
           </select>
         </div>
         <div class="vs-field">
@@ -735,6 +736,7 @@ button,input,select{font:inherit}
           </select>
         </div>
         <div class="vs-field"><div class="vs-field-head"><label for="es-ge">Generic Elective (GE)</label><button type="button" class="vs-browse-link" data-browse-cat="GE">Browse Papers</button></div><select class="vs-select" id="es-ge"></select></div>
+        <div class="vs-field" id="es-gel-field" hidden><div class="vs-field-head"><label for="es-gel">Generic Elective Language (GEL) — BA / B.Com Programme Only</label><button type="button" class="vs-browse-link" data-browse-cat="GEL">Browse Papers</button></div><select class="vs-select" id="es-gel"></select></div>
         <div class="vs-field"><div class="vs-field-head"><label for="es-sec">Skill Enhancement (SEC)</label><button type="button" class="vs-browse-link" data-browse-cat="SEC">Browse Papers</button></div><select class="vs-select" id="es-sec"></select></div>
         <div class="vs-field"><div class="vs-field-head"><label for="es-vac">Value Addition (VAC)</label><button type="button" class="vs-browse-link" data-browse-cat="VAC">Browse Papers</button></div><select class="vs-select" id="es-vac"></select></div>
         <div class="vs-field"><div class="vs-field-head"><label for="es-aec">Ability Enhancement (AEC)</label><button type="button" class="vs-browse-link" data-browse-cat="AEC">Browse Papers</button></div><select class="vs-select" id="es-aec"></select></div>
@@ -1003,6 +1005,158 @@ const PROFILE_ELECTIVE_OPTIONS = {
   VAC:['Constitutional Values and Fundamental Duties','Digital Empowerment','Yoga: Philosophy and Practice','Financial Literacy','Ayurveda and Nutrition','Ethics and Culture','The Art of Being Happy','Vedic Mathematics - I','National Cadet Corps - I','Sports for Life - I','भारतीय भक्ति परम्परा और मानव मूल्य'],
   AEC:['Environmental Science: Theory into Practice - I','Environmental Science: Theory into Practice - II','Hindi Bhasha: Sampreshan aur Sanchar (Hindi Ka)','Hindi Aupcharik Lekhan (Hindi Kha)','Social Media aur Blog Lekhan (Hindi Ga)','Sanskrit A: Advance Neeti Literature in Sanskrit','Sanskrit B: Introductory Upanishad and Geeta','Sanskrit C: Introduction to Sanskrit Language','AEC (A)-I: Translation and Interpretation in Tamil','AEC (B)-I: Basic Tamil','AEC (A)-I: Translation and Interpretation in Telugu','AEC (B)-I: Basic Telugu']
 };
+/* PROFILE.HTML EXACT SUBJECT LOGIC — single source of truth for Edit Subjects.
+   Syllabus browse cards may show the full repository, but profile selection
+   lists below must stay item-for-item identical to profile.html. */
+const PROFILE_ELECTIVE_OPTIONS_ODD_FALLBACK = {
+  GE: [
+    'Principles of Microeconomics I',
+    'Fundamentals of Calculus',
+    'Accounting for Everyone',
+    'Business Organisation',
+    'Ideas in Indian Political Thought',
+    'Molecules of Life',
+    'Biofertilizer',
+    'Atomic Structure and Chemical Bonding',
+    'Data Engineering and Analytics',
+    'Indian English Literature',
+    'Hindi Cinema or Uska Adhyan',
+    'Delhi Through the Ages',
+    'Mechanics',
+    'Nationalism in India',
+    'Sociology and Everyday Life',
+    'Basic Statistics for Economics',
+    'Fitness and Wellness'
+  ],
+  SEC: [
+    'Finance for Everyone',
+    'Analytics/Computing with Python',
+    'Programming using Python',
+    'Essentials of Python',
+    'Business Communication',
+    'Communication in Everyday Life',
+    'Personality Development and Communication',
+    'Creative Writing',
+    'Rachnatmak Lekhan',
+    'Digital Marketing',
+    'Basic IT Tools',
+    'Advanced Spreadsheet Tools',
+    'Essential Food Nutrients',
+    'Museum and Museology',
+    'Political Leadership and Communication',
+    'Yoga in Practice'
+  ],
+  VAC: [
+    'Constitutional Values and Fundamental Duties',
+    'Digital Empowerment',
+    'Yoga: Philosophy and Practice',
+    'Financial Literacy',
+    'Ayurveda and Nutrition',
+    'Ethics and Culture',
+    'The Art of Being Happy',
+    'Vedic Mathematics - I',
+    'National Cadet Corps - I',
+    'Sports for Life - I',
+    'भारतीय भक्ति परम्परा और मानव मूल्य'
+  ],
+  AEC: [
+    'Environmental Science: Theory into Practice - I',
+    'Environmental Science: Theory into Practice - II',
+    'Hindi Bhasha: Sampreshan aur Sanchar (Hindi A)',
+    'Hindi Aupcharik Lekhan (Hindi B)',
+    'Social Media aur Blog Lekhan (Hindi C)',
+    'Sanskrit A: Advance Neeti Literature',
+    'Sanskrit B: Introductory Upanishad and Geeta',
+    'Sanskrit C: Introduction to Sanskrit Language',
+    'Basic Tamil / Translation & Interpretation',
+    'Basic Telugu / Translation & Interpretation'
+  ]
+};
+
+/* Semester-wise electives (Sem 2/4/6 = syllabus.html even-sem lists).
+   Odd sem GE/SEC/VAC ke liye purani list fallback hai. */
+const PROFILE_AEC_SEM_1_2 = [
+  'Environmental Science: Theory into Practice - I',
+  'Hindi Bhasha: Sampreshan aur Sanchar (Hindi Ka)',
+  'Hindi Aupcharik Lekhan (Hindi Kha)',
+  'Social Media aur Blog Lekhan (Hindi Ga)',
+  'Hindi D (Special Course)',
+  'Hindi E अनिवार्य हिंदी पाठ्यक्रम',
+  'Sanskrit A: Advance Neeti Literature in Sanskrit',
+  'Sanskrit B: Introductory Upanishad and Geeta',
+  'Sanskrit C: Introduction to Sanskrit Language',
+  'AEC (A)-I: Translation and Interpretation in Tamil',
+  'AEC (B)-I: Basic Tamil',
+  'AEC (A)-I: Translation and Interpretation in Telugu',
+  'AEC (B)-I: Basic Telugu'
+];
+const PROFILE_AEC_SEM_3_4 = [
+  'Environmental Science: Theory into Practice - II',
+  'व्यवहारिक हिंदी (हिन्दी क)',
+  'जनसंचार और रचनात्मक लेखन (हिन्दी ख)',
+  'हिंदी भाषा और तकनीकी (हिंदी ग)',
+  'Hindi D (Special Course)',
+  'Hindi E अनिवार्य हिंदी पाठ्यक्रम',
+  'Sanskrit A: Ancient Indian Economy',
+  "Sanskrit B: Intermediate Administrative Structure in Kautilya's Arthashastra",
+  'Sanskrit C: Introductory Cultural and Society',
+  'Journalistic Writing in Tamil (AEC A)',
+  'Intermediate Tamil (AEC B)',
+  'Journalistic Writing in Telugu (AEC A)',
+  'Intermediate Telugu (AEC B)'
+];
+
+const PROFILE_ELECTIVE_OPTIONS_BY_SEM = {
+  1: { GE: PROFILE_ELECTIVE_OPTIONS_ODD_FALLBACK.GE, SEC: PROFILE_ELECTIVE_OPTIONS_ODD_FALLBACK.SEC, VAC: PROFILE_ELECTIVE_OPTIONS_ODD_FALLBACK.VAC, AEC: PROFILE_AEC_SEM_1_2, GEL: [] },
+  2: {
+    GE: ['Techniques in Biochemistry','Ethnobotany','Chemistry of O-containing functional groups and their applications to biology','Communication in Management','Principles of Macroeconomics','Data Visualization Techniques','Individual and Society','भाषा और समाज','Delhi Through the Ages','Introduction to Linear Algebra','Thermal Physics','Introduction to the Indian Constitution','Indian Aesthetics','Gender Power and Violence','Introductory Probability','Lifestyle Disorders','Stress Management'],
+    SEC: ['Basic Laboratory Techniques','Nursery, Gardening and Landscaping','Forensic Chemistry','Personal Financial Planning','Social Media Marketing','Basic IT Tools','Communication in Everyday Life','सृजनात्मक लेखन','Reading the Archives','LaTeX Typesetting for Beginners','Essentials of Python','Working with People','Yoga in Practice','Statistical Software Package','Healthy and Sustainable Food Choices'],
+    VAC: ['Ayurveda and Nutrition','Digital Empowerment','Emotional Intelligence','Envisaging Viksit Bharat: perspectives and challenges','Financial Literacy','Gandhi and Education','NCC-II','Sports for Life - I','Swachh Bharat','Vedic Mathematics-II','Yoga: Philosophy and Practice','साहित्य संस्कृति और सिनेमा'],
+    AEC: PROFILE_AEC_SEM_1_2,
+    GEL: ['English Language Through Literature I','हिंदी भाषा और साहित्य का उद्भव और विकास (क)','हिंदी भाषा और साहित्य का उद्भव और विकास (ख)','हिंदी भाषा और साहित्य का उद्भव और विकास (ग)','संस्कृत भाषा एवं साहित्य','Introduction to Comparative Studies in Tamil (Tamil A)','Pre-Intermediate Tamil (Tamil B)','Telugu Literature and History: An Introduction']
+  },
+  3: { GE: PROFILE_ELECTIVE_OPTIONS_ODD_FALLBACK.GE, SEC: PROFILE_ELECTIVE_OPTIONS_ODD_FALLBACK.SEC, VAC: PROFILE_ELECTIVE_OPTIONS_ODD_FALLBACK.VAC, AEC: PROFILE_AEC_SEM_3_4, GEL: [] },
+  4: {
+    GE: ['Nutrition and Food Science','Environmental Monitoring and Ecosystem Restoration','Molecules of Life','Basics of Organisational Behaviour','Indian Economy','Public Economics','Mobile Applications Development','Cinematic Adaptations of Literary Texts','ब्लॉग लेखन','Climate Change and Human History','Linear Programming','Elements of Real Analysis','Modern Physics','Parliamentary Procedures and Practices in India','Fundamentals of Indian Philosophy','Sociology of Fashion','Basics of Statistical Inference','Statistical Computing using R','Insect Vector and Disease','Yoga and Stress Management'],
+    SEC: ['Medical Diagnostics','Green Belt Development for Smart Cities','Basic IT Tools','Digital Marketing','IT Skills and Data Analysis - 1','Public Speaking in English and Leadership','रंगमंच','Museum and Museology','Back-End Web Development','Document Preparation and Presentation Software','Life Skill Education','Yoga in Practice','Negotiation and Leadership','IT Skills and Data Analysis - II','Healthy and Sustainable Food Choices'],
+    VAC: ['Culture and Communication','Digital Empowerment','Ecology and Literature','Emotional Intelligence','Ethics and Culture','Ethics and values in ancient Indian traditions','Financial Literacy','Fit India','Science and Society','The Art of Being Happy','Tribes of India','Yoga: Philosophy and Practice','भारतीय भक्ति परंपरा और मानव मूल्य'],
+    AEC: PROFILE_AEC_SEM_3_4,
+    GEL: ['English Language Through Literature II','हिंदी गद्य विकास के विविध चरण (क)','हिंदी गद्य विकास के विविध चरण (ख)','हिंदी गद्य विकास के विविध चरण (ग)','Essay Writing in Tamil (Tamil A)','Advance Tamil (Tamil B)','Telugu Sathaka Sahityam']
+  },
+  5: { GE: PROFILE_ELECTIVE_OPTIONS_ODD_FALLBACK.GE, SEC: PROFILE_ELECTIVE_OPTIONS_ODD_FALLBACK.SEC, VAC: PROFILE_ELECTIVE_OPTIONS_ODD_FALLBACK.VAC, AEC: [], GEL: [] },
+  6: {
+    GE: ['Tools in Genetic Engineering','Genomics, Proteomics and Metabolomics','Chemical Kinetics and Photochemistry','Leadership Development','Indian Economy','Health and Development','Neural Networks','Culture and Theory','भारतीय ज्ञान परंपरा','हिंदी साहित्य और भारतीय मूल्य बोध','Gender in Modern World','Introduction to Mathematical Modelling','Abstract Algebra','Discrete Dynamical System','Quantum Mechanics','Politics of Globalization','Ancient Indian Medicinal Science: Unveiling the Secrets of Ayurveda','Sociology of Tourism','Survey Sampling and Design of Experiments','Model Organisms in Research','Obesity and Weight Management'],
+    SEC: ['PCR and its Applications','Organic Farming','Basic IT Tools','Yoga in Practice','Finance for Everyone','Prospecting E Waste for Sustainability','Creative Writing','पटकथा लेखन','Life Skill Education','Network Flows','Introduction to Blockchain','Sustainability Reporting','Rangmanch','Social Media Marketing',"Statistics with 'R'"],
+    VAC: [],
+    AEC: [],
+    GEL: []
+  }
+};
+function isProfileGelEligible(courseName, semNum) {
+    const sem = Number(semNum);
+    if (sem !== 2 && sem !== 4) return false;
+    const course = String(courseName || '');
+    return course.indexOf('B.A. (Prog.)') === 0 || course.indexOf('B.Com. (Programme)') === 0;
+}
+function profileElectiveListFor(key, courseName, semNum) {
+    const sem = Number(semNum) || 1;
+    const bySem = PROFILE_ELECTIVE_OPTIONS_BY_SEM[sem] || PROFILE_ELECTIVE_OPTIONS_BY_SEM[1];
+    if (key === 'GEL') return isProfileGelEligible(courseName, sem) ? (bySem.GEL || []).slice() : [];
+    return (bySem[key] || []).slice();
+}
+function cleanProfileElectivesExact(profile) {
+    const cleared = [];
+    ['GE','GEL','SEC','VAC','AEC'].forEach(key => {
+        const field = key.toLowerCase();
+        const val = profile[field];
+        if (val && val !== ELECTIVE_NONE && profileElectiveListFor(key, profile.course, profile.semNum).indexOf(val) === -1) {
+            profile[field] = ELECTIVE_NONE;
+            cleared.push(key);
+        }
+    });
+    return cleared;
+}
+
 /* Odd-Sem Extra GE / SEC / VAC Papers */
 const EXTRA_SUBJECTS_BY_CATEGORY = {
   GE:[
@@ -1564,8 +1718,14 @@ function isBComProgramme(course, profileCourseName = "") {
     };
     return Boolean((course && check(`${course.name || ''} ${course.degree || ''}`)) || (profileCourseName && check(profileCourseName)));
 }
-function isGelEligibleCourse(course, profileCourseName = "") {
-    return isBAProgramme(course) || isBComProgramme(course, profileCourseName);
+function isGelEligibleCourse(course, profileCourseName = "", semNum = null) {
+    const sem = Number(semNum);
+    if (semNum !== null && sem !== 2 && sem !== 4) return false;
+    /* Browse-all: Programme department khola hai toh GEL category dikhegi,
+       chahe saved profile kisi aur course ka ho. Edit Subjects dropdown
+       phir bhi profile.html wali exact eligibility hi use karega. */
+    if (isBAProgramme(course) || isBComProgramme(course, '')) return true;
+    return isProfileGelEligible(profileCourseName, sem || 2);
 }
 function isSociologyCourse(courseName, profileCourseName) {
     const a = normalizeStr(courseName), b = normalizeStr(profileCourseName);
@@ -1623,20 +1783,26 @@ function readRawProfileObjects() {
     let p = {}, tt = {};
     try { p = JSON.parse(localStorage.getItem('venky-student-profile') || '{}'); } catch (e) {}
     try { tt = JSON.parse(localStorage.getItem('venky-personal-profile-v1') || '{}'); } catch (e) {}
-    return { p, tt, ge: p.ge || tt.ge || ELECTIVE_NONE, sec: p.sec || tt.sec || ELECTIVE_NONE, vac: p.vac || tt.vac || ELECTIVE_NONE, aec: p.aec || tt.aec || ELECTIVE_NONE };
+    return { p, tt, ge: p.ge || tt.ge || ELECTIVE_NONE, gel: p.gel || tt.gel || ELECTIVE_NONE, sec: p.sec || tt.sec || ELECTIVE_NONE, vac: p.vac || tt.vac || ELECTIVE_NONE, aec: p.aec || tt.aec || ELECTIVE_NONE };
 }
 function readSavedProfile() {
-    const { p, tt, ge, sec, vac, aec } = readRawProfileObjects();
+    const { p, tt, ge, gel, sec, vac, aec } = readRawProfileObjects();
     let semNum = Number(tt.semester) || 0;
     if (!semNum && p.sem) semNum = SEM_LABEL_TO_NUM[p.sem] || parseInt(String(p.sem).replace(/\D/g, ''), 10) || 1;
     if (semNum < 1 || semNum > 6) semNum = 1;
-    const course = (p.course || tt.course || '').trim();
+    const COURSE_MIGRATION={'B.Sc. (Hons.) Mathematics':'B.Sc. (Hons.) Mathematics (Section A)','B.Sc. (Prog.) Life Sciences':'B.Sc. (Programme) Life Science (Section A)','B.Com (Programme)':'B.Com. (Programme) (Section A)'}; const course = COURSE_MIGRATION[(p.course || tt.course || '').trim()] || (p.course || tt.course || '').trim();
     const semLabel = p.sem && SEM_LABEL_TO_NUM[p.sem] ? p.sem : NUM_TO_SEM_LABEL[semNum];
-    return { hasSavedSubjects:Boolean(course), name:p.name||'', roll:p.roll||'', stream:p.stream||'', avatarColor:p.avatarColor||'', course, semNum, semLabel, ge, sec, vac, aec };
+    const cleaned={course,semNum,ge,gel,sec,vac,aec}; const clearedElectives=cleanProfileElectivesExact(cleaned);
+    if (course && clearedElectives.length) {
+        try { localStorage.setItem('venky-student-profile', JSON.stringify(Object.assign({}, p, {course, sem:semLabel, ge:cleaned.ge, gel:cleaned.gel, sec:cleaned.sec, vac:cleaned.vac, aec:cleaned.aec}))); } catch (e) {}
+        try { localStorage.setItem('venky-personal-profile-v1', JSON.stringify(Object.assign({}, tt, {course, semester:semNum, ge:cleaned.ge, gel:cleaned.gel, sec:cleaned.sec, vac:cleaned.vac, aec:cleaned.aec}))); } catch (e) {}
+        if (!window.__venkyElectiveCleanToastShown) { window.__venkyElectiveCleanToastShown = true; setTimeout(() => showToast('New semester — please choose your new ' + clearedElectives.join(' / ')), 0); }
+    }
+    return { hasSavedSubjects:Boolean(course), name:p.name||'', roll:p.roll||'', stream:p.stream||'', avatarColor:p.avatarColor||'', course, semNum, semLabel, ge:cleaned.ge, gel:cleaned.gel, sec:cleaned.sec, vac:cleaned.vac, aec:cleaned.aec };
 }
 function getProfileSignature(p) {
     if (!p || !p.hasSavedSubjects) return '';
-    return [p.course, p.semNum, p.ge, p.sec, p.vac, p.aec].join('|');
+    return [p.course, p.semNum, p.ge, p.gel, p.sec, p.vac, p.aec].join('|');
 }
 function inferStreamForCourse(courseName) {
     const c = (courseName || '').toLowerCase();
@@ -1653,10 +1819,10 @@ function saveProfileEverywhere(formValues) {
     const studentProfile = Object.assign({}, existingProfile, {
         course: formValues.course, sem: semLabel,
         stream: existingProfile.stream && existingProfile.course === formValues.course ? existingProfile.stream : inferStreamForCourse(formValues.course),
-        ge: formValues.ge || ELECTIVE_NONE, sec: formValues.sec || ELECTIVE_NONE,
+        ge: formValues.ge || ELECTIVE_NONE, gel: formValues.gel || ELECTIVE_NONE, sec: formValues.sec || ELECTIVE_NONE,
         vac: formValues.vac || ELECTIVE_NONE, aec: formValues.aec || ELECTIVE_NONE
     });
-    const ttSync = { course:formValues.course, semester:semNum, ge:studentProfile.ge, sec:studentProfile.sec, vac:studentProfile.vac, aec:studentProfile.aec };
+    const ttSync = { course:formValues.course, semester:semNum, ge:studentProfile.ge, gel:studentProfile.gel, sec:studentProfile.sec, vac:studentProfile.vac, aec:studentProfile.aec };
     try {
         localStorage.setItem('venky-student-profile', JSON.stringify(studentProfile));
         localStorage.setItem('venky-personal-profile-v1', JSON.stringify(ttSync));
@@ -1670,7 +1836,7 @@ function resetProfileEverywhere() {
         const hasIdentity = Boolean((existingProfile.name || '').trim() || (existingProfile.roll || '').trim());
         if (hasIdentity) {
             localStorage.setItem('venky-student-profile', JSON.stringify(Object.assign({}, existingProfile, {
-                course:'', sem:'Semester I', stream:'All Streams', ge:ELECTIVE_NONE, sec:ELECTIVE_NONE, vac:ELECTIVE_NONE, aec:ELECTIVE_NONE
+                course:'', sem:'Semester I', stream:'All Streams', ge:ELECTIVE_NONE, gel:ELECTIVE_NONE, sec:ELECTIVE_NONE, vac:ELECTIVE_NONE, aec:ELECTIVE_NONE
             })));
         } else {
             localStorage.removeItem('venky-student-profile');
@@ -2194,7 +2360,7 @@ function renderPersonalizedDashboard() {
 
     const elecDefs = [
         { key:'GE',  label:'Generic Elective (GE)',     browseDesc:'Common college-wide GE papers',     themeClass:'cat-mustard',   icon:safeIcons.ge || '' },
-        ...((semNum === 2 || semNum === 4) && isGelEligibleCourse(state.course, savedProfile.course)
+        ...((semNum === 2 || semNum === 4) && isGelEligibleCourse(state.course, savedProfile.course, semNum)
             ? [{ key:'GEL', label:'Generic Elective - Language (GEL)', browseDesc:'Language GEL papers (Prog Only)', themeClass:'cat-mustard', icon:safeIcons.ge || '' }]
             : []),
         { key:'SEC', label:'Skill Enhancement (SEC)',   browseDesc:'Applied practical skill papers',    themeClass:'cat-royalblue', icon:safeIcons.sec || '' },
@@ -2203,13 +2369,13 @@ function renderPersonalizedDashboard() {
     ];
     elecDefs.forEach(el => {
         if (isSixthSem && (el.key === 'VAC' || el.key === 'AEC')) return;
-        const savedVal = (el.key === 'GEL') ? ELECTIVE_NONE : savedProfile[el.key.toLowerCase()];
+        const savedVal = savedProfile[el.key.toLowerCase()] || ELECTIVE_NONE;
         const hasSavedVal = Boolean(savedVal && savedVal !== ELECTIVE_NONE);
         if (!isFifthSem || hasSavedVal) catDefs.push(el);
     });
 
     catDefs.forEach(cat => {
-        const savedVal = (cat.key === 'DSE' || cat.key === 'GEL') ? ELECTIVE_NONE : (savedProfile[cat.key.toLowerCase()] || ELECTIVE_NONE);
+        const savedVal = (cat.key === 'DSE') ? ELECTIVE_NONE : (savedProfile[cat.key.toLowerCase()] || ELECTIVE_NONE);
         if (savedVal && savedVal !== ELECTIVE_NONE) {
             const evenMeta = (semNum % 2 === 0) ? lookupEvenSemElectiveMeta(cat.key, semNum, savedVal) : null;
             const aecObj = cat.key === 'AEC' ? [...AEC_EVS_PAPERS, ...AEC_SVC_LANGUAGES, ...AEC_CLUSTER_LANGUAGES].find(x => normalizeStr(x.title) === normalizeStr(savedVal)) : null;
@@ -2290,12 +2456,19 @@ function renderCourses(list, animate = false) {
     coursesGrid.classList.remove('is-animating');
     if (animate) { void coursesGrid.offsetWidth; coursesGrid.classList.add('is-animating'); }
     if (!list.length) { coursesGrid.innerHTML = `<div class="no-results-msg">No departments found matching your search.</div>`; return; }
-    list.forEach((c, i) => {
+    /* Browse-all + personalised upar: sab departments dikhenge,
+       saved profile wala department sabse pehle. */
+    const savedCourseObj = (savedProfile && savedProfile.hasSavedSubjects)
+        ? resolveCourseMatch(savedProfile.course).course : null;
+    const orderedCourses = savedCourseObj
+        ? [...list].sort((a, b) => (b === savedCourseObj ? 1 : 0) - (a === savedCourseObj ? 1 : 0))
+        : list;
+    orderedCourses.forEach((c, i) => {
         const card = document.createElement('div');
         card.className = 'bento-card'; card.tabIndex = 0;
         if (animate) card.style.animationDelay = `${Math.min(i * 20, 200)}ms`;
         const streamCls = c.stream.toLowerCase();
-        card.innerHTML = `<div class="card-body-top"><div class="card-top"><span class="card-icon-wrap is-${streamCls}">${c.icon}</span><div class="card-badges"><span class="card-stream-tag ${streamCls}">${escapeHtml(c.stream)}</span></div></div><div class="card-info"><h3>${escapeHtml(c.name)}</h3><p>${escapeHtml(c.degree)} Department</p></div></div><div class="card-footer-row"><span class="card-meta-detail">Select Department</span>${CHEV_PILL}</div>`;
+        card.innerHTML = `<div class="card-body-top"><div class="card-top"><span class="card-icon-wrap is-${streamCls}">${c.icon}</span><div class="card-badges"><span class="card-stream-tag ${streamCls}">${escapeHtml(c.stream)}</span>${c === savedCourseObj ? '<span class="card-stream-tag neutral">★ Your Department</span>' : ''}</div></div><div class="card-info"><h3>${escapeHtml(c.name)}</h3><p>${escapeHtml(c.degree)} Department</p></div></div><div class="card-footer-row"><span class="card-meta-detail">Select Department</span>${CHEV_PILL}</div>`;
         card.addEventListener('click', () => selectCourse(c));
         card.addEventListener('keydown', (e) => { if (e.key === 'Enter') selectCourse(c); });
         coursesGrid.appendChild(card);
@@ -2388,7 +2561,7 @@ function renderCategories() {
 
     categories.push(
         { key:'GE',  title:'Generic Elective (GE)', sub:'Common College-Wide Minor Papers', tag:'GE Minor', themeClass:'cat-mustard', icon:safeIcons.ge||'', foot:'Explore Subjects' },
-        ...((sem === 2 || sem === 4) && isGelEligibleCourse(state.course, savedProfile ? savedProfile.course : '')
+        ...((sem === 2 || sem === 4) && isGelEligibleCourse(state.course, savedProfile ? savedProfile.course : '', sem)
             ? [{ key:'GEL', title:'Generic Elective - Language (GEL)', sub:'Language GEL Papers (Prog Only)', tag:'GEL Language', themeClass:'cat-mustard', icon:safeIcons.ge||'', foot:'Explore Subjects' }]
             : []),
         { key:'SEC', title:'Skill Enhancement Course (SEC)', sub:'Applied Practical Skill Papers', tag:'Skill Paper', themeClass:'cat-royalblue', icon:safeIcons.sec||'', foot:'Explore Subjects' },
@@ -2557,6 +2730,13 @@ function renderSubjects(filterQuery = "", animate = false) {
     const list = getSubjectsForActiveCategory();
     const query = filterQuery.toLowerCase().trim();
     const filtered = list.filter(item => ((item.title||'') + ' ' + (item.tag||'') + ' ' + (item.dept||'') + ' ' + (item.audience||'') + ' ' + (item.upc||'') + ' ' + (item.minorNote||'') + ' ' + (item.criteria||'') + ' ' + (item.clusterCollege ? 'cluster college' : '') + ' ' + (item.serial||'')).toLowerCase().includes(query));
+    /* Browse-all + personalised upar: saare subjects dikhenge,
+       profile mein select kiya hua subject sabse pehle. */
+    const savedElectiveVal = (savedProfile && state.category)
+        ? (savedProfile[String(state.category).toLowerCase()] || '') : '';
+    const isMySubject = (item) => Boolean(savedElectiveVal && savedElectiveVal !== ELECTIVE_NONE
+        && normalizeStr(item.title || '') === normalizeStr(savedElectiveVal));
+    filtered.sort((a, b) => (isMySubject(b) ? 1 : 0) - (isMySubject(a) ? 1 : 0));
     if (badgeElem) badgeElem.textContent = `${filtered.length} Subject${filtered.length === 1 ? '' : 's'} Available`;
     if (!filtered.length) {
         const emptyMsg = document.createElement('div'); emptyMsg.className = 'no-results-msg';
@@ -2580,7 +2760,7 @@ function renderSubjects(filterQuery = "", animate = false) {
             title: sub.title,
             sub: cardSub,
             upc: cardUpc,
-            extraBadge: cardExtraBadge,
+            extraBadge: isMySubject(sub) ? '★ Your Subject' : cardExtraBadge,
             clusterCollege: Boolean(sub.clusterCollege),
             foot: 'View Syllabus',
             themeClass: getCategoryThemeClass(state.category, idx), icon: catIcon,
@@ -3173,6 +3353,8 @@ const esForm = document.getElementById('edit-subjects-form');
 const esCourse = document.getElementById('es-course');
 const esSem = document.getElementById('es-sem');
 const esGe = document.getElementById('es-ge');
+const esGel = document.getElementById('es-gel');
+const esGelField = document.getElementById('es-gel-field');
 const esSec = document.getElementById('es-sec');
 const esVac = document.getElementById('es-vac');
 const esAec = document.getElementById('es-aec');
@@ -3186,55 +3368,24 @@ const openEditSubjectsBtn = document.getElementById('open-edit-subjects-btn');
 let modalLastTrigger = null;
 
 function buildMergedElectivePool(key, semNum = 1, courseStr = '') {
-    let base = [];
-    let extraPool = [];
-
-    if (key === 'AEC') {
-        const courseObj = courseStr ? resolveCourseMatch(courseStr).course : null;
-        const aecItems = getAecSubjectsForCourseAndSem(semNum, courseObj, courseStr, 'all');
-        aecItems.forEach(item => { if (item && item.title) base.push(item.title); });
-        return Array.from(new Set(base));
-    }
-
-    base = (PROFILE_ELECTIVE_OPTIONS[key] || []).slice();
-    if (key === 'GE') {
-        const includeGel = Boolean(courseStr && isGelEligibleCourse(resolveCourseMatch(courseStr).course, courseStr));
-        extraPool = [
-            ...mergeCategorySubjects(typeof geSubjectsList !== 'undefined' ? geSubjectsList : [], EXTRA_SUBJECTS_BY_CATEGORY.GE),
-            ...(EVEN_SEM_GE_DATA[2] || []), ...(EVEN_SEM_GE_DATA[4] || []), ...(EVEN_SEM_GE_DATA[6] || []),
-            ...(includeGel ? [...(EVEN_SEM_GEL_DATA[2] || []), ...(EVEN_SEM_GEL_DATA[4] || [])] : [])
-        ];
-    } else if (key === 'SEC') {
-        extraPool = [
-            ...mergeCategorySubjects(typeof secSubjectsList !== 'undefined' ? secSubjectsList : [], EXTRA_SUBJECTS_BY_CATEGORY.SEC),
-            ...(EVEN_SEM_SEC_DATA[2] || []), ...(EVEN_SEM_SEC_DATA[4] || []), ...(EVEN_SEM_SEC_DATA[6] || [])
-        ];
-    } else if (key === 'VAC') {
-        extraPool = [
-            ...mergeCategorySubjects(typeof vacSubjectsList !== 'undefined' ? vacSubjectsList : [], EXTRA_SUBJECTS_BY_CATEGORY.VAC),
-            ...(EVEN_SEM_VAC_DATA[2] || []), ...(EVEN_SEM_VAC_DATA[4] || [])
-        ];
-    }
-    const seen = new Set(base.map(s => normalizeStr(s)));
-    extraPool.forEach(item => { if (item && item.title && !seen.has(normalizeStr(item.title))) { seen.add(normalizeStr(item.title)); base.push(item.title); } });
-    return base;
+    /* Exact profile.html list — no extra/browse subjects in Edit Subjects. */
+    return profileElectiveListFor(key, courseStr, semNum);
 }
 
 function populateEsSelect(sel, options, currentVal) {
     sel.innerHTML = '';
-    const none = document.createElement('option'); none.value = ELECTIVE_NONE; none.textContent = 'Not Selected';
+    const none = document.createElement('option'); none.value = ELECTIVE_NONE; none.textContent = options.length ? 'Not Selected' : 'Not Applicable This Semester';
     sel.appendChild(none);
     options.forEach(item => { const opt = document.createElement('option'); opt.value = item; opt.textContent = item; sel.appendChild(opt); });
-    if (currentVal && currentVal !== ELECTIVE_NONE && !options.includes(currentVal)) {
-        const custom = document.createElement('option'); custom.value = currentVal; custom.textContent = currentVal; sel.appendChild(custom);
-    }
-    sel.value = currentVal || ELECTIVE_NONE;
+    sel.disabled = !options.length;
+    sel.value = (currentVal && options.includes(currentVal)) ? currentVal : ELECTIVE_NONE;
 }
 
 function refreshModalElectiveDropdowns(preserveSelection = true) {
     const semNum = SEM_LABEL_TO_NUM[esSem.value] || 1;
     const courseStr = esCourse.value || '';
     const curGe = preserveSelection ? esGe.value : ELECTIVE_NONE;
+    const curGel = preserveSelection ? esGel.value : ELECTIVE_NONE;
     const curSec = preserveSelection ? esSec.value : ELECTIVE_NONE;
     const curVac = preserveSelection ? esVac.value : ELECTIVE_NONE;
     const curAec = preserveSelection ? esAec.value : ELECTIVE_NONE;
@@ -3242,9 +3393,12 @@ function refreshModalElectiveDropdowns(preserveSelection = true) {
     const aecPool = buildMergedElectivePool('AEC', semNum, courseStr);
     const validAec = aecPool.includes(curAec) ? curAec : ELECTIVE_NONE;
 
-    populateEsSelect(esGe, buildMergedElectivePool('GE', semNum, courseStr), curGe);
-    populateEsSelect(esSec, buildMergedElectivePool('SEC', semNum, courseStr), curSec);
-    populateEsSelect(esVac, buildMergedElectivePool('VAC', semNum, courseStr), curVac);
+    const pools={GE:buildMergedElectivePool('GE',semNum,courseStr),GEL:buildMergedElectivePool('GEL',semNum,courseStr),SEC:buildMergedElectivePool('SEC',semNum,courseStr),VAC:buildMergedElectivePool('VAC',semNum,courseStr),AEC:aecPool}; const cleared=[['GE',curGe],['GEL',curGel],['SEC',curSec],['VAC',curVac],['AEC',curAec]].filter(([k,v])=>v&&v!==ELECTIVE_NONE&&!pools[k].includes(v)).map(([k])=>k); if(cleared.length) showToast('New semester — please choose your new '+cleared.join(' / '));
+    populateEsSelect(esGe, pools.GE, curGe);
+    populateEsSelect(esGel, pools.GEL, curGel);
+    esGelField.hidden = !pools.GEL.length;
+    populateEsSelect(esSec, pools.SEC, curSec);
+    populateEsSelect(esVac, pools.VAC, curVac);
     populateEsSelect(esAec, aecPool, validAec);
 
     esVac.disabled = (semNum === 5 || semNum === 6);
@@ -3256,14 +3410,12 @@ function openEditSubjectsModal(trigger, focusFieldId = 'es-course') {
     modalLastTrigger = trigger || openEditSubjectsBtn;
     const p = readSavedProfile();
     esResetConfirm.hidden = true;
-    if (p.course && !Array.from(esCourse.options).some(o => o.value === p.course || o.text === p.course)) {
-        const opt = document.createElement('option'); opt.value = p.course; opt.textContent = p.course; esCourse.appendChild(opt);
-    }
     esCourse.value = p.course || '';
     esSem.value = p.semLabel || 'Semester I';
 
     const semNum = SEM_LABEL_TO_NUM[esSem.value] || 1;
     populateEsSelect(esGe, buildMergedElectivePool('GE', semNum, esCourse.value), p.ge);
+    const gelPool=buildMergedElectivePool('GEL', semNum, esCourse.value); populateEsSelect(esGel, gelPool, p.gel); esGelField.hidden=!gelPool.length;
     populateEsSelect(esSec, buildMergedElectivePool('SEC', semNum, esCourse.value), p.sec);
     populateEsSelect(esVac, buildMergedElectivePool('VAC', semNum, esCourse.value), p.vac);
     populateEsSelect(esAec, buildMergedElectivePool('AEC', semNum, esCourse.value), p.aec);
@@ -3291,7 +3443,7 @@ document.querySelectorAll('[data-browse-cat]').forEach(btn => {
     btn.addEventListener('click', () => {
         const cat = btn.getAttribute('data-browse-cat');
         if (!esCourse.value) { showToast('Please select your course first'); esCourse.focus(); return; }
-        saveProfileEverywhere({ course: esCourse.value, semLabel: esSem.value, ge: esGe.value, sec: esSec.value, vac: esVac.value, aec: esAec.value });
+        saveProfileEverywhere({ course: esCourse.value, semLabel: esSem.value, ge: esGe.value, gel: esGel.value, sec: esSec.value, vac: esVac.value, aec: esAec.value });
         savedProfile = readSavedProfile();
         const resolved = resolveCourseMatch(savedProfile.course);
         state.personalizedMode = true; state.course = resolved.course; state.combo = resolved.combo; state.semester = savedProfile.semNum;
@@ -3303,13 +3455,13 @@ esResetBtn.addEventListener('click', () => { esResetConfirm.hidden = false; setT
 esResetCancelBtn.addEventListener('click', () => { esResetConfirm.hidden = true; esResetBtn.focus(); });
 esResetConfirmBtn.addEventListener('click', () => {
     resetProfileEverywhere();
-    esCourse.value = ''; esSem.value = 'Semester I'; esGe.value = ELECTIVE_NONE; esSec.value = ELECTIVE_NONE; esVac.value = ELECTIVE_NONE; esAec.value = ELECTIVE_NONE;
+    esCourse.value = ''; esSem.value = 'Semester I'; esGe.value = ELECTIVE_NONE; esGel.value = ELECTIVE_NONE; esSec.value = ELECTIVE_NONE; esVac.value = ELECTIVE_NONE; esAec.value = ELECTIVE_NONE;
     closeEditSubjectsModal(); goToCourses(); showToast('Course & subjects reset across VenkySpace');
 });
 esForm.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!esCourse.value) { showToast('Please select your course first'); esCourse.focus(); return; }
-    saveProfileEverywhere({ course: esCourse.value, semLabel: esSem.value, ge: esGe.value, sec: esSec.value, vac: esVac.value, aec: esAec.value });
+    saveProfileEverywhere({ course: esCourse.value, semLabel: esSem.value, ge: esGe.value, gel: esGel.value, sec: esSec.value, vac: esVac.value, aec: esAec.value });
     closeEditSubjectsModal(); renderPersonalizedDashboard(); showToast('Subjects saved & synced across VenkySpace');
 });
 
